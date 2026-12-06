@@ -800,7 +800,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 /* --- ana ekran tek ekrana sığsın (telefon ve tablet) --- */
 .setbanner.nextu .nxt{flex:1;min-width:0}.setbanner.nextu .nxb button{min-height:0;line-height:1.2;box-shadow:none;width:auto;flex:none}
 @media(max-width:999px){
-#app.r-home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#app.r-home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;min-height:min(var(--ah,100dvh),100dvh)}
 .r-home .split{flex:1;display:flex;flex-direction:column}
 .r-home .split>main{flex:1;display:flex;flex-direction:column}
 .r-home .ulist{flex:1;grid-template-rows:repeat(5,minmax(0,1fr))}
@@ -945,7 +945,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 .uhl,.dmini{display:none}
 .drow{cursor:pointer;border-radius:10px}.drow:hover{background:rgba(255,255,255,.06)}
 @media(max-width:999px){
-#app.r-unit{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#app.r-unit{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;min-height:min(var(--ah,100dvh),100dvh)}
 .r-unit .top{margin-bottom:8px}
 .r-unit .split{flex:1;display:flex;flex-direction:column}
 .r-unit .split>aside{display:flex;flex-direction:column;gap:8px}
@@ -1048,7 +1048,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 .mode .mi{display:flex;flex-direction:inherit;align-items:inherit;gap:inherit;width:100%;min-width:0}
 /* ünite sayfası: kesin tek ekran (yükseklik sabit, kutular küçülür) */
 @media(max-width:999px){
-#app.r-unit{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#app.r-unit{height:100vh;height:100dvh;height:min(var(--ah,100dvh),100dvh);min-height:0;overflow:hidden}
 .r-unit .split{min-height:0}
 .r-unit .split>main{min-height:0}
 .r-unit .modes.mg7,.r-unit .modes.mg5{grid-auto-rows:minmax(0,1fr);min-height:0}
@@ -1064,7 +1064,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 }
 @media(max-width:999px) and (max-height:700px){.dmh{display:none!important}.r-unit .mgh{margin:5px 2px 3px!important;font-size:11px}.r-unit .uhead .row>div:first-child{font-size:26px!important}}
 @media(min-width:1000px) and (max-height:900px){
-#app.r-unit{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-top:14px;padding-bottom:14px}
+#app.r-unit{height:100vh;height:100dvh;height:min(var(--ah,100dvh),100dvh);overflow:hidden;display:flex;flex-direction:column;padding-top:14px;padding-bottom:14px}
 #app.r-unit .top{margin-bottom:8px}
 #app.r-unit .split{flex:1;min-height:0!important;height:auto}
 #app.r-unit .split>aside{height:100%!important;position:static}
@@ -1188,7 +1188,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 .unum{line-height:1;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em;aspect-ratio:1;box-sizing:border-box;padding:0;text-box:trim-both cap alphabetic}
 /* ana ekran: kısayoldan/uygulama olarak açılınca da kesin tek ekran */
 @media(max-width:999px) and (min-height:540px){
-#app.r-home{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#app.r-home{height:100vh;height:100dvh;height:min(var(--ah,100dvh),100dvh);min-height:0;overflow:hidden}
 .r-home .split,.r-home .split>main{min-height:0}
 .r-home .ulist{min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))!important}
 .r-home .urow{min-height:0;container-type:size}
@@ -1197,13 +1197,14 @@ textarea.winp{resize:vertical;font-family:inherit}
 @container (max-height:40px){.r-home .urow .ubr{display:none}.r-home .urow .unum{width:24px;height:24px;font-size:13px}}
 }
 @media(min-width:1000px) and (min-height:540px){
-#app.r-home{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+#app.r-home{height:100vh;height:100dvh;height:min(var(--ah,100dvh),100dvh);overflow:hidden;display:flex;flex-direction:column}
 #app.r-home .split{flex:1;min-height:0!important}
 #app.r-home .split>aside,#app.r-home .split>main{height:100%!important;min-height:0}
 #app.r-home .ulist{min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))!important}
 #app.r-home .urow{min-height:0}
 }
 </style>
+<script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
 <body>
 <div id="app"></div>
