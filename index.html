@@ -902,6 +902,44 @@ textarea.winp{resize:vertical;font-family:inherit}
 .stcols{grid-template-columns:1fr 1fr 1fr;gap:18px}.stcol{gap:18px}
 .stcol.st3{grid-column:auto;display:flex}
 }
+.sttabs{display:none}.stswitch i,.stswitch em,.stedit em{font-style:normal}
+@media(max-width:999px){
+.r-settings{max-width:760px}
+.stwrap{gap:10px}
+.stcols{grid-template-columns:1fr!important;gap:10px}.stcol,.stcol.st3{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}
+.stwrap.tab-l .stcard:not(.t-l),.stwrap.tab-s .stcard:not(.t-s),.stwrap.tab-b .stcard:not(.t-b),.stwrap.tab-m .stcard:not(.t-m){display:none}
+.stprof{grid-template-columns:auto 1fr auto;padding:12px 14px;gap:10px 12px;border-radius:20px}
+.stav{width:58px;height:58px;font-size:34px;border-radius:16px}.stname h2{font-size:20px}
+.ststats{grid-column:1/-1;gap:6px}.ststats div{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;border-radius:11px}.ststats b{font-size:14px}.ststats small{font-size:10.5px}
+.stswitch{grid-column:3;grid-row:1;flex-direction:column;gap:1px;padding:7px 12px;font-size:12px;border-radius:14px;line-height:1.1}
+.stswitch i{font-style:normal;font-size:20px}.stswitch em{font-style:normal}.stswitch span{display:none}
+.sttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.14);padding:5px;border-radius:18px;position:sticky;top:6px;z-index:5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sttabs button{border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:14px;border-radius:13px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.sttabs button span{font-size:22px;line-height:1}
+.sttabs button.on{background:#fff;color:#5b21b6;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.stcard{border-radius:20px}.stcard h3,.stcard summary{padding:13px 16px 10px;font-size:16px}
+.strow{padding:13px 16px;gap:12px}.stic{width:42px;height:42px;font-size:21px}.sttx>b{font-size:16px}.sttx small{font-size:13px}
+.strow.wrapct{flex-wrap:wrap}.strow.wrapct .stct{width:100%;padding-left:54px}.strow.wrapct .stbtn{flex:1;padding:11px 12px;font-size:14px}
+.stseg button{font-size:15px;padding:11px 4px}.stseg button small{font-size:11px}
+.stpad{padding:0 16px 16px}.stsub{padding:12px 16px 16px}.stsub>b{font-size:15px}
+.stunit{padding:12px 14px}.stunit .unum{width:34px;height:34px;font-size:16px}.stunit .uem{font-size:28px}.stunit .utx b{font-size:18px}
+.sttile{padding:16px 14px}.sttile span{font-size:28px}.sttile b{font-size:16px}
+.r-settings .note{margin-top:2px}
+}
+@media(max-width:640px){
+.stprof{padding:10px 12px;gap:8px 10px}.stav{width:50px;height:50px;font-size:30px;border-radius:14px}.stav span{width:20px;height:20px;font-size:10px}
+.stname h2{font-size:18px}.stedit em{display:none}.stedit{padding:3px 8px}.stlvl{font-size:12px}
+.ststats div{flex-direction:column;gap:0;padding:5px 2px}.ststats b{font-size:13px}.ststats small{font-size:9.5px}
+.stswitch{padding:6px 9px;font-size:11px}
+.sttabs button{font-size:12.5px;padding:7px 2px}.sttabs button span{font-size:20px}
+.stcard h3,.stcard summary{padding:11px 14px 9px;font-size:15px}
+.strow{padding:11px 14px;gap:10px}.stic{width:36px;height:36px;font-size:18px}.sttx>b{font-size:15px}.sttx small{font-size:12px}
+.strow.wrapct .stct{padding-left:46px}
+.stseg button{font-size:14px;padding:10px 2px}
+.stpad{padding:0 14px 14px}.stsub{padding:10px 14px 14px}
+}
+@media(min-width:641px) and (max-width:999px){.sttabs button{font-size:16px;padding:10px 4px}.sttabs button span{font-size:26px}.stseg button{font-size:16px;padding:12px 4px}}
 </style>
 </head>
 <body>
@@ -1126,7 +1164,7 @@ function renderMix(){const cnt=W.filter(w=>mixSel.includes(w.u)).length;app.inne
  <main><div class="sect" style="margin-top:4px">2️⃣ Modu seç</div>${mixSel.length?modeTiles(mixSel,["mix"]):`<div class="empty">En az bir ünite seç 👆</div>`}</main></div>`}
 function togMix(i){mixSel=mixSel.includes(i)?mixSel.filter(x=>x!==i):[...mixSel,i].sort((a,b)=>a-b);render()}
 
-let avOpen=false;
+let avOpen=false,stTab="l";
 function seg(opts,cur,fn){return `<div class="seg">${opts.map(([v,t])=>`<button class="${Math.abs(v-cur)<.001?"on":""}" onclick="${fn}(${v})">${t}</button>`).join("")}</div>`}
 function sRow(ic,bg,title,sub,ctrl,extra){return `<div class="srow${extra?" "+extra:""}"><div class="sic" style="background:${bg}">${ic}</div><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div><div class="sct">${ctrl}</div></div>`}
 function setRate(v){S.set.rate=v;save();render();speak("Hello, how are you today?")}
@@ -1151,28 +1189,30 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
  const row=(ic,bg,title,sub,ctrl,cls)=>`<div class="strow${cls?" "+cls:""}"><div class="stic" style="background:${bg}">${ic}</div><div class="sttx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${ctrl?`<div class="stct">${ctrl}</div>`:""}</div>`;
  const opt=(opts,cur,fn)=>`<div class="stseg">${opts.map(([v,t,s])=>`<button class="${Math.abs(v-cur)<.001?"on":""}" onclick="${fn}(${v})">${t}${s?`<small>${s}</small>`:""}</button>`).join("")}</div>`;
  const prof=`<section class="stprof"><button class="stav" onclick="avOpen=!avOpen;render()" title="Karakteri değiştir">${pr.av||"🙂"}<span>✎</span></button>
-  <div class="stpi"><div class="stname"><h2>${esc(S.name)}</h2><button class="stedit" onclick="renameMe()">✎ Adı düzenle</button></div><div class="stlvl">Seviye ${n} · ${TITLES[Math.min(n-1,TITLES.length-1)]} <span>${S.xp-a} / ${b-a} XP</span></div><div class="stbar"><i style="width:${pct}%"></i></div></div>
+  <div class="stpi"><div class="stname"><h2>${esc(S.name)}</h2><button class="stedit" onclick="renameMe()">✎ <em>Adı düzenle</em></button></div><div class="stlvl">Seviye ${n} · ${TITLES[Math.min(n-1,TITLES.length-1)]} <span>${S.xp-a} / ${b-a} XP</span></div><div class="stbar"><i style="width:${pct}%"></i></div></div>
   <div class="ststats"><div><b>⭐ ${S.xp}</b><small>Toplam XP</small></div><div><b>🔥 ${S.streak}</b><small>Gün serisi</small></div><div><b>📗 ${learnedCount()}</b><small>Öğrenilen</small></div><div><b>🏅 ${Object.keys(S.badges).length}</b><small>Rozet</small></div></div>
-  <button class="stswitch" onclick="switchProfile()">⇄ Oyuncu değiştir <span>${P.list.length} oyuncu</span></button>
+  <button class="stswitch" onclick="switchProfile()"><i>⇄</i> <em>Oyuncu değiştir</em> <span>${P.list.length} oyuncu</span></button>
   ${avOpen?`<div class="stavpick"><small>Karakterini seç</small><div>${AVATARS.map(x=>`<button class="${x===pr.av?"on":""}" onclick="setAv('${x}')">${x}</button>`).join("")}</div></div>`:""}</section>`;
- const learn=`<section class="stcard o1"><h3><span>📚</span>Öğrenme</h3>
+ const learn=`<section class="stcard o1 t-l"><h3><span>📚</span>Öğrenme</h3>
   ${row("🎯","#dbeafe","Günlük hedef",`Bugün <b>${S.todayXp}</b> / ${S.goal} XP`,"","")}
   <div class="stpad"><div class="stprog"><i style="width:${gp}%"></i></div>${opt([[50,"50","Hafif"],[100,"100","Normal"],[150,"150","Çalışkan"],[200,"200","Şampiyon"]],S.goal,"setGoal")}</div>
   ${row("🏫","#ffedd5","Okulda hangi ünitedesin?",U?"Günün Kartları'nda yeni kelimeler 1. üniteden bu üniteye kadar gelir.":"Seçilmedi · yeni kelimeler bütün ünitelerden gelir.","","")}
   <div class="stpad">${U?`<button class="stunit" style="--c1:${U.c[0]};--c2:${U.c[1]}" onclick="unitPicker()"><span class="unum">${S.curUnit}</span><span class="uem">${U.e}</span><span class="utx"><b>${U.n}</b><small>${U.tr}</small></span><span class="stchg">Değiştir</span></button><p class="sthint">⏭️ Okulda sonraki üniteye geçince uygulama ana ekranda sorar; buradan da istediğin zaman değiştirebilirsin.</p>`:`<button class="stbig" onclick="unitPicker()">🏫 Ünite seç</button>`}</div></section>`;
- const sound=`<section class="stcard o2"><h3><span>🔊</span>Ses ve Seslendirme</h3>
+ const sound=`<section class="stcard o2 t-s"><h3><span>🔊</span>Ses ve Seslendirme</h3>
   ${row("🎵","#fce7f3","Ses efektleri","Doğru, yanlış ve kutlama sesleri",`<button class="sw ${S.set.sound?"on":""}" onclick="S.set.sound=!S.set.sound;save();render()" aria-label="Ses efektleri"></button>`)}
   ${row("🎙️","#ede9fe","Seslendiren",voice?`${vg==="m"?"👨 ":vg==="f"?"👩 ":""}${esc(voice.name)} · ${vAcc(voice)}`:"Bu cihazda İngilizce ses bulunamadı",`${voice?`<button class="stbtn" onclick="testVoice('${encodeURIComponent(voice.voiceURI)}')">▶ Dinle</button>`:""}<button class="stbtn p" onclick="go('voices')">Değiştir</button>`,"wrapct")}
   <div class="stsub"><b>🐢 Okuma hızı</b>${opt([[.7,"Yavaş"],[.85,"Normal"],[1,"Hızlı"]],S.set.rate,"setRate")}</div>
   <div class="stsub"><b>🎚️ Ses tonu</b><small>Kalın ton sesi erkeksi yapar</small>${opt([[.75,"Kalın"],[1,"Normal"],[1.25,"İnce"]],S.set.pitch||1,"setPitch")}</div></section>`;
- const backup=`<section class="stcard o3"><h3><span>💾</span>Yedekleme</h3><p class="stnote">İlerleme yalnızca bu cihazda saklanır. Cihaz değiştirirken yedek al, diğer cihazda geri yükle.</p>
+ const backup=`<section class="stcard o3 t-b"><h3><span>💾</span>Yedekleme</h3><p class="stnote">İlerleme yalnızca bu cihazda saklanır. Cihaz değiştirirken yedek al, diğer cihazda geri yükle.</p>
   <div class="sttiles"><button class="sttile g" onclick="backup()"><span>⬇️</span><b>Yedek al</b><small>${esc(S.name)} için dosya indir</small></button><button class="sttile b" onclick="$('#rf').click()"><span>⬆️</span><b>Geri yükle</b><small>Yedek dosyasını seç</small></button></div><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></section>`;
- const teacher=`<section class="stcard o4"><h3><span>🛠️</span>Öğretmen / Veli</h3>
+ const teacher=`<section class="stcard o4 t-m"><h3><span>🛠️</span>Öğretmen / Veli</h3>
   ${row("📚","#e0e7ff","Kelime Yönetimi",`${W.length} kelime · ${hasDraft()?"⚠️ yayınlanmamış değişiklik var":"liste güncel"}`,`<button class="stbtn p" onclick="openWordsAdmin()">🔒 Aç</button>`)}</section>`;
- const danger=`<details class="stcard stdanger o5"><summary><span>⚠️</span>Tehlikeli işlemler<i>▾</i></summary>
+ const danger=`<details class="stcard stdanger o5 t-m"><summary><span>⚠️</span>Tehlikeli işlemler<i>▾</i></summary>
   ${row("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="stbtn r" onclick="askConfirm({icon:'↺',danger:1,title:'İlerleme sıfırlansın mı?',text:'Bu oyuncunun XP, rozet ve kelime ilerlemesi silinir. Geri alınamaz.',yes:'Sıfırla'}).then(ok=>{if(ok){const n=S.name;S=defState();S.name=n;save();go('home')}})">Sıfırla</button>`)}
   ${row("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="stbtn r" onclick="deleteProfile()">Sil</button>`)}</details>`;
- app.innerHTML=topBar("Ayarlar")+`<div class="stwrap">${prof}<div class="stcols"><div class="stcol">${learn}${teacher}</div><div class="stcol">${sound}</div><div class="stcol st3">${backup}${danger}</div></div><p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></div>`}
+ const tabs=[["l","🎯","Öğrenme"],["s","🔊","Ses"],["b","💾","Yedek"],["m","⚙️","Diğer"]];
+ const nav=`<nav class="sttabs">${tabs.map(([k,i,t])=>`<button class="${stTab===k?"on":""}" onclick="stTab='${k}';render()"><span>${i}</span>${t}</button>`).join("")}</nav>`;
+ app.innerHTML=topBar("Ayarlar")+`<div class="stwrap tab-${stTab}">${prof}${nav}<div class="stcols"><div class="stcol">${learn}${teacher}</div><div class="stcol">${sound}</div><div class="stcol st3">${backup}${danger}</div></div><p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></div>`}
 let vFilter="all";
 function renderVoices(){pickVoiceList();const L=EN_VOICES.filter(v=>vFilter==="all"||vGender(v)===vFilter);const nm=EN_VOICES.filter(v=>vGender(v)==="m").length,nf=EN_VOICES.filter(v=>vGender(v)==="f").length;const pt=S.set.pitch||1;
  app.innerHTML=topBar("Seslendiren Seç")+`<div class="empty" style="text-align:left;padding:14px 16px;margin-bottom:12px;font-size:14px">🎧 Sesler cihazının kendi İngilizce seslerinden gelir. Telefonda, tablette ve bilgisayarda farklı sesler görebilirsin. ▶ ile dinle, beğendiğini seç.</div>
