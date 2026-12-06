@@ -785,6 +785,53 @@ textarea.winp{resize:vertical;font-family:inherit}
 .upc{flex:none;font-weight:800;font-size:13px;background:rgba(0,0,0,.2);padding:3px 8px;border-radius:99px}
 @media(max-width:640px){.ulist{gap:8px}.urow{gap:8px;padding:9px 10px;border-radius:16px;align-items:flex-start}.unum{width:26px;height:26px;font-size:14px;margin-top:1px}.uem{display:none}.utx b{font-size:14px}.utx b em{font-size:9px}.utx small{font-size:11.5px}.ucn{display:none}.upc{display:none}.upc2{display:block}.ubar{height:5px}}
 @media(min-width:1000px){.r-home .ulist{flex:1;grid-template-rows:repeat(5,1fr);gap:14px}.r-home .urow{padding:14px 18px;gap:14px;border-radius:22px}.r-home .unum{width:40px;height:40px;font-size:20px}.r-home .uem{font-size:40px}.r-home .utx b{font-size:21px}.r-home .utx small{font-size:14px}.r-home .ubar{height:9px;margin-top:8px}.r-home .upc{font-size:15px;padding:4px 10px}}
+.curchip{margin-left:auto;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;cursor:pointer}.curchip i{font-style:normal;opacity:.75;font-weight:600;margin-left:4px}
+.setbanner.nextu{flex-wrap:wrap;gap:6px;text-align:left}.nxb{display:flex;gap:6px}.nxb button{border:0;font:inherit;font-weight:700;font-size:12px;border-radius:10px;padding:5px 10px;background:#ea580c;color:#fff;cursor:pointer}.nxb button.nxl{background:#fed7aa;color:#9a3412}
+.upick{align-items:flex-end;padding:20px 10px 0}.upbox{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:88vh;overflow:auto;animation:cpop .25s ease-out}
+@media(min-width:700px){.upick{align-items:center}.upbox{border-radius:24px}}
+.uph{display:flex;align-items:center;justify-content:space-between;gap:10px}.uph b{font-size:18px}.upx{border:0;background:#f3f4f6;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.upbox p{color:#6b7280;font-size:13px;margin:6px 0 12px}
+.uplist{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:8px}
+.upi{display:flex;align-items:center;gap:8px;border:0;border-radius:16px;padding:9px 10px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-align:left;font:inherit;cursor:pointer;min-width:0;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.upi .unum{width:26px;height:26px;font-size:14px}.upi .uem{font-size:20px}.upi .utx b{font-size:14px}.upi .utx small{font-size:11px}
+.upi.on{outline:3px solid #111827;outline-offset:2px}.upok{margin-left:auto;font-weight:800;font-size:18px}
+.upclr{display:block;width:100%;margin-top:12px;border:0;background:#f3f4f6;color:#374151;font:inherit;font-weight:700;border-radius:12px;padding:10px;cursor:pointer}
+@media(max-width:380px){.upi .uem{display:none}}
+/* --- ana ekran tek ekrana sığsın (telefon ve tablet) --- */
+.setbanner.nextu .nxt{flex:1;min-width:0}.setbanner.nextu .nxb button{min-height:0;line-height:1.2;box-shadow:none;width:auto;flex:none}
+@media(max-width:999px){
+#app.r-home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.r-home .split{flex:1;display:flex;flex-direction:column}
+.r-home .split>main{flex:1;display:flex;flex-direction:column}
+.r-home .ulist{flex:1;grid-template-rows:repeat(5,minmax(0,1fr))}
+.r-home .note{display:none}
+.r-home .urow{position:relative}.r-home .utx b em{position:absolute;top:-7px;right:10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.r-home .quick{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:641px) and (max-width:999px){
+.r-home .hero{padding:14px 18px}.r-home .hero h2{font-size:22px}.r-home .lvl{margin-top:8px}.r-home .goal{margin-top:8px}.r-home .goalbox{padding:6px 12px}
+.r-home .sect{margin:12px 2px 8px;font-size:16px}
+.r-home .qbtn{padding:10px 12px;font-size:15px;gap:8px}.r-home .qbtn span{font-size:24px}.r-home .qbtn small{font-size:11px}
+.r-home .exhome{margin-top:10px;padding:10px 14px}
+.r-home .ulist{gap:10px}.r-home .urow{padding:8px 14px}.r-home .unum{width:34px;height:34px;font-size:17px}.r-home .uem{font-size:30px}.r-home .utx b{font-size:18px}.r-home .utx small{font-size:13px}
+}
+@media(max-width:640px){
+.r-home .hero .sub{display:none}
+.r-home .hero h2{font-size:17px}
+.r-home .lvl{margin-top:6px}.r-home .lvlbadge{width:34px;height:34px;font-size:16px;border-radius:10px}
+.r-home .goal{margin-top:6px}.r-home .goalbox{padding:4px 8px}.r-home .goalbox b{font-size:15px}.r-home .goalbox small{font-size:10px}
+.r-home .sect{margin:8px 2px 6px;font-size:14px}
+.r-home .split>aside>.sect{display:none}.r-home .quick{margin-top:8px}
+.r-home .qbtn{padding:7px 4px;font-size:11px}.r-home .qbtn span{font-size:20px}
+.r-home .exhome{margin-top:8px;padding:8px 12px}.r-home .exhome .exi{width:38px;height:38px;font-size:22px}
+.r-home .setbanner{margin-top:8px;padding:6px 10px;font-size:12px}
+.r-home .ulist{gap:7px}.r-home .urow{padding:6px 9px;align-items:center}.r-home .unum{margin-top:0}
+.r-home .utx{gap:1px}.r-home .utx b{font-size:13.5px}.r-home .utx small{font-size:11px}.r-home .ubr{margin-top:2px}
+}
+@media(max-width:640px) and (max-height:700px){.r-home .goal{display:none}.r-home .lvl{margin-top:4px}.r-home .qbtn small{display:none}.r-home .exhome small{display:none}.r-home .urow{padding:4px 8px}}
+@media(min-width:1000px) and (max-height:820px){
+.r-home .urow{padding:8px 16px;gap:12px}.r-home .unum{width:34px;height:34px;font-size:17px}.r-home .uem{font-size:30px}.r-home .utx b{font-size:18px}.r-home .utx small{font-size:13px}.r-home .ubar{margin-top:4px;height:7px}.r-home .ulist{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -967,7 +1014,7 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
  app.innerHTML=topBar()+`<div class="split"><aside><div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
  <div class="lvl"><div class="lvlbadge">${n}</div><div class="sp"><div class="row" style="justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px"><span>${TITLES[Math.min(n-1,TITLES.length-1)]}</span><span>${S.xp-a} / ${b-a} XP</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>
  <div class="goal"><div class="goalbox"><small>Günlük hedef</small><b>${S.todayXp}/${S.goal}</b><div class="bar" style="height:8px;margin-top:6px"><i style="width:${gp}%"></i></div></div><div class="goalbox"><small>Öğrenilen kelime</small><b>${learnedCount()}</b><small>/ ${W.length}</small></div><div class="goalbox"><small>Seri</small><b>🔥 ${S.streak}</b><small>gün</small></div></div></div>
- ${S.curUnit?"":`<button class="setbanner" onclick="go('settings')">🏫 Okulda hangi ünitedesin? <b>Seç ›</b></button>`}<div class="sect">⚡ Hızlı Başla</div>
+ ${curBanner()}<div class="sect">⚡ Hızlı Başla</div>
  <div class="quick">
   <button class="qbtn" style="${grad(["#f59e0b","#ea580c"])}" onclick="go('mix')"><span>🎲</span><div>Karışık Tekrar<small>Üniteleri karıştır</small></div></button>
   <button class="qbtn" style="${grad(["#f43f5e","#be123c"])}" onclick="go('wrong')"><span>🩹</span><div>Yanlışlarım<small>${wc} kelime bekliyor</small></div></button>
@@ -975,7 +1022,7 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
   <button class="qbtn" style="${grad(["#10b981","#047857"])}" onclick="go('badges')"><span>🏅</span><div>Rozetlerim<small>${Object.keys(S.badges).length}/${BADGES.length} kazanıldı</small></div></button>
  </div>
  ${examHomeCard()}
- </aside><main><div class="sect">📚 Üniteler</div>
+ </aside><main><div class="sect">📚 Üniteler${S.curUnit?`<button class="curchip" onclick="unitPicker()">🏫 Okulda: ${S.curUnit}. ünite <i>Değiştir</i></button>`:""}</div>
  <div class="ulist">${UNITS.map((U,i)=>{const p=unitPct(i),n=W.filter(w=>w.u===i).length;return `<button class="urow" style="--c1:${U.c[0]};--c2:${U.c[1]}" onclick="go('unit',${i})"><span class="unum">${i+1}</span><span class="uem">${U.e}</span><span class="utx"><b>${U.n}${S.curUnit===i+1?`<em>📍 Okulda</em>`:""}</b><small>${U.tr}<span class="ucn"> · ${n} kelime</span></small><span class="ubr"><i class="ubar"><u style="width:${p}%"></u></i><span class="upc2">${p===100?"🏆":p+"%"}</span></span></span><span class="upc">${p===100?"🏆":p+"%"}</span></button>`}).join("")}</div>
  <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p></main></div>`}
 
@@ -1013,7 +1060,19 @@ let avOpen=false;
 function seg(opts,cur,fn){return `<div class="seg">${opts.map(([v,t])=>`<button class="${Math.abs(v-cur)<.001?"on":""}" onclick="${fn}(${v})">${t}</button>`).join("")}</div>`}
 function sRow(ic,bg,title,sub,ctrl,extra){return `<div class="srow${extra?" "+extra:""}"><div class="sic" style="background:${bg}">${ic}</div><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div><div class="sct">${ctrl}</div></div>`}
 function setRate(v){S.set.rate=v;save();render();speak("Hello, how are you today?")}
-function setCurUnit(v){S.curUnit=S.curUnit===v?0:v;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];save();SFX.tap();render()}
+/* ---------- okuldaki ünite: seçim penceresi ve ünite geçişi ---------- */
+function pickCurUnit(v){S.curUnit=v;S.curSince=today();S.curAsk=0;mixSel=v?Array.from({length:v},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];save();SFX.tap();render()}
+function curPromptKind(){if(!S.curUnit)return"pick";if(S.curUnit>=10)return"";const t=today();if(!S.curSince){S.curSince=t;save();return""}if(S.curAsk&&t<S.curAsk)return"";return(t-S.curSince>=21||unitPct(S.curUnit-1)>=80)?"next":""}
+function curBanner(){const k=curPromptKind();if(k==="pick")return`<button class="setbanner" onclick="unitPicker()">🏫 Okulda hangi ünitedesin? <b>Seç ›</b></button>`;
+ if(k==="next"){const N=UNITS[S.curUnit];return`<div class="setbanner nextu"><span class="nxt">🏫 Okulda <strong>${S.curUnit+1}. üniteye</strong> (${esc(N.n)}) geçtiniz mi?</span><span class="nxb"><button onclick="curNext()">Geçtik ✓</button><button class="nxl" onclick="curLater()">Henüz değil</button></span></div>`}return""}
+function curNext(){const v=Math.min(10,S.curUnit+1);pickCurUnit(v);toast(`🏫 Okulda artık ${v}. ünite: ${UNITS[v-1].n}`)}
+function curLater(){S.curAsk=today()+7;save();SFX.tap();render();toast("Tamam, bir hafta sonra tekrar soracağım",1600)}
+function unitPicker(){const m=document.createElement("div");m.className="cmodal upick";
+ m.innerHTML=`<div class="upbox"><div class="uph"><b>🏫 Okulda hangi ünitedesin?</b><button class="upx" aria-label="Kapat">✕</button></div><p>Günün Kartları'ndaki yeni kelimeler 1. üniteden seçtiğin üniteye kadar gelir.</p><div class="uplist">${UNITS.map((U,i)=>`<button class="upi${S.curUnit===i+1?" on":""}" style="--c1:${U.c[0]};--c2:${U.c[1]}" data-u="${i+1}"><span class="unum">${i+1}</span><span class="uem">${U.e}</span><span class="utx"><b>${U.n}</b><small>${U.tr}</small></span>${S.curUnit===i+1?'<span class="upok">✓</span>':""}</button>`).join("")}</div>${S.curUnit?'<button class="upclr">Seçimi kaldır</button>':""}</div>`;
+ const close=()=>{m.classList.add("out");setTimeout(()=>m.remove(),180)};
+ m.onclick=e=>{if(e.target===m||e.target.closest(".upx"))return close();const b=e.target.closest(".upi");if(b){close();pickCurUnit(+b.dataset.u);toast(`🏫 Okulda ${b.dataset.u}. ünite seçildi`);return}if(e.target.closest(".upclr")){close();pickCurUnit(0)}};
+ document.body.appendChild(m);SFX.tap()}
+function setCurUnit(v){S.curUnit=S.curUnit===v?0:v;S.curSince=today();S.curAsk=0;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];save();SFX.tap();render()}
 function setGoal(v){S.goal=v;save();render()}
 function setAv(a){curProf().av=a;savePP();avOpen=false;SFX.tap();render()}
 function renameMe(){const v=prompt("Yeni adın",S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);curProf().name=S.name;savePP();save();render()}}
