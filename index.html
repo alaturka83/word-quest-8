@@ -246,8 +246,29 @@ const BADGES=[
 const KEY="wq8_v1";
 let S;
 function defState(){return{name:"",xp:0,streak:0,last:-1,today:-1,todayXp:0,goal:100,w:{},wrong:{},badges:{},st:{sessions:0,combo:0,voice:0,fixed:0},set:{sound:true,rate:.85}}}
-function load(){try{S=Object.assign(defState(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=defState()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const PKEY="wq8_profiles";let P={active:null,list:[]};
+const AVATARS=["🦊","🐼","🦁","🐯","🐸","🐧","🦄","🐙","🐵","🐨","🦖","🐬"];
+function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.isArray(p.list))P=p}catch(e){}
+ if(!P.list.length){try{const old=localStorage.getItem(KEY);const o=old&&JSON.parse(old);if(o&&o.name){const id="p"+Date.now();P.list.push({id,name:o.name,av:"🦊"});localStorage.setItem("wq8_p_"+id,old);localStorage.removeItem(KEY)}}catch(e){}}
+ P.active=P.list.length===1?P.list[0].id:null;savePP()}
+function savePP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorage.getItem("wq8_p_"+id))||{})}catch(e){return defState()}}
+function curProf(){return P.list.find(x=>x.id===P.active)||{}}
+function load(){S=readProf(P.active)}
+function save(){if(!P.active||!S)return;try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}}
+function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home")}
+function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
+let newAv=AVATARS[0];
+function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:900;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
+ <div class="badges" style="margin-top:20px">${P.list.map(p=>{const st=readProf(p.id);const n=lvlOf(st.xp);return `<button class="bdg" onclick="selectProfile('${p.id}')"><div class="e" style="font-size:48px">${p.av}</div><b style="font-size:16px">${esc(p.name)}</b><small>Seviye ${n} · ⭐ ${st.xp}</small><small>🔥 ${st.streak} gün</small></button>`}).join("")}
+ ${P.list.length<8?`<button class="bdg" style="background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.5)" onclick="newAv=AVATARS[P.list.length%AVATARS.length];renderNewProfile()"><div class="e" style="font-size:48px">➕</div><b style="font-size:16px">Yeni Oyuncu</b><small style="color:#fff;opacity:.8">Profil ekle</small></button>`:""}</div></div>`}
+function renderNewProfile(){app.innerHTML=`<div style="padding-top:5vh;text-align:center"><div style="font-size:84px" class="pop" id="avbig">${newAv}</div><h1 style="font-size:30px;font-weight:900;margin-top:6px">${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p style="opacity:.9;font-weight:600">8. sınıf İngilizce kelime macerası<br>10 ünite · ${W.length} kelime</p>
+<div class="mbox" style="margin:20px auto 0"><h3>Adın ne?</h3><input id="nm" class="inp" maxlength="16" placeholder="Adını yaz">
+<p style="margin:14px 0 8px">Bir karakter seç</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${AVATARS.map(a=>`<button onclick="newAv='${a}';renderNewProfileKeep()" style="font-size:30px;padding:6px 0;border-radius:12px;background:${a===newAv?"#ede9fe":"transparent"};border:2px solid ${a===newAv?"#7c3aed":"transparent"}">${a}</button>`).join("")}</div>
+<button class="next bigbtn" onclick="createProfile()">Maceraya Başla 🎮</button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
+function renderNewProfileKeep(){const v=$("#nm").value;renderNewProfile();$("#nm").value=v}
+function createProfile(){const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v;save();SFX.win();confetti(80);go("home")}
+function deleteProfile(){const p=curProf();if(!confirm(`${p.name} profili ve tüm ilerlemesi silinsin mi? Bu geri alınamaz.`))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function ws(id){return S.w[id]||{b:0,d:0}}
 function box(id){return ws(id).b}
@@ -273,7 +294,7 @@ if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function sayText(en){return en.replace(/\bsb\b/g,"somebody").replace(/\bsth\b/g,"something").replace(/\s*\/\s*/g,", ").replace(/\.\.\./g,"").replace(/[()]/g,"")}
 function speak(en,slow){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayText(en));u.lang="en-US";if(voice)u.voice=voice;u.rate=slow?.55:S.set.rate;speechSynthesis.speak(u)}
 let AC;
-function tone(seq){if(!S.set.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d,type])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
+function tone(seq){if(!S||!S.set.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d,type])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
 const SFX={ok:()=>tone([[660,.1],[880,.16]]),bad:()=>tone([[220,.18,"square"],[160,.22,"square"]]),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.3]]),tap:()=>tone([[520,.05]]),lvl:()=>tone([[392,.12],[523,.12],[659,.12],[784,.12],[1047,.4]])};
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -303,16 +324,10 @@ function go(...r){route=r;render();scrollTo(0,0)}
 function back(){if(route[0]==="game"&&G&&!G.done){if(!confirm("Turdan çıkmak istiyor musun? İlerlemen kaydedildi."))return}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
 history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({},"");if(route[0]!=="home")back()});history.pushState({},"");
 
-function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<div class="chip">👋 ${esc(S.name||"Oyuncu")}</div>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:900">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
+function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<button class="chip" onclick="switchProfile()">${curProf().av||"👋"} ${esc(S.name||"Oyuncu")} <span style="opacity:.7">⇄</span></button>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:900">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
 
-function render(){rollDay();const r=route[0];
- if(!S.name){renderName();return}
+function render(){if(!P.active||!S){if(P.list.length)renderProfiles();else renderNewProfile();return}rollDay();const r=route[0];
  if(r==="home")renderHome();else if(r==="unit")renderUnit(route[1]);else if(r==="list")renderList(route[1]);else if(r==="wrong")renderWrong();else if(r==="badges")renderBadges();else if(r==="mix")renderMix();else if(r==="settings")renderSettings();else if(r==="game")G.render()}
-
-function renderName(){app.innerHTML=`<div style="padding-top:8vh;text-align:center"><div style="font-size:84px" class="pop">🚀</div><h1 style="font-size:34px;font-weight:900;margin-top:6px">Word Quest 8</h1><p style="opacity:.9;font-weight:600">8. sınıf İngilizce kelime macerası<br>10 ünite · ${W.length} kelime</p>
-<div class="mbox" style="margin:24px auto 0"><h3>Adın ne?</h3><p>Seni nasıl çağıralım?</p><input id="nm" class="inp" maxlength="16" placeholder="Adını yaz"><button class="next bigbtn" onclick="setName()">Maceraya Başla 🎮</button></div></div>`;
- setTimeout(()=>$("#nm")&&$("#nm").focus(),100)}
-function setName(){const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}S.name=v;save();SFX.win();confetti(80);go("home")}
 
 function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round((S.xp-a)/(b-a)*100);const gp=Math.min(100,Math.round(S.todayXp/S.goal*100));const wc=Object.keys(S.wrong).length;const all=[0,1,2,3,4,5,6,7,8,9];const due=dueCount(all);
  app.innerHTML=topBar()+`<div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
@@ -357,14 +372,16 @@ function renderSettings(){app.innerHTML=topBar("Ayarlar")+`
  <div class="setrow"><div class="sp">Ses efektleri<small>Doğru/yanlış sesleri</small></div><button class="sw ${S.set.sound?"on":""}" onclick="S.set.sound=!S.set.sound;save();render()"></button></div>
  <div class="setrow"><div class="sp">Okuma hızı<small>${S.set.rate<.8?"Yavaş":S.set.rate<.95?"Normal":"Hızlı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="S.set.rate=S.set.rate<.8?.85:S.set.rate<.95?1:.7;save();render();speak('Hello, how are you?')">Değiştir</button></div>
  <div class="setrow"><div class="sp">Günlük hedef<small>${S.goal} XP</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="S.goal=S.goal>=200?50:S.goal+50;save();render()">Değiştir</button></div>
- <div class="setrow"><div class="sp">Adım<small>${esc(S.name)}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="const v=prompt('Yeni adın',S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);save();render()}">Değiştir</button></div>
- <div class="setrow"><div class="sp">Yedek al<small>İlerlemeni dosya olarak indir</small></div><button class="tool" style="background:#dcfce7;color:#166534" onclick="backup()">İndir</button></div>
+ <div class="setrow"><div class="sp">Adım<small>${esc(S.name)}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="const v=prompt('Yeni adın',S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);curProf().name=S.name;savePP();save();render()}">Değiştir</button></div>
+ <div class="setrow"><div class="sp">Oyuncu değiştir<small>${P.list.length} oyuncu kayıtlı</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="switchProfile()">${curProf().av||""} ⇄</button></div>
+ <div class="setrow"><div class="sp">Yedek al<small>${esc(S.name)} için ilerlemeyi indir</small></div><button class="tool" style="background:#dcfce7;color:#166534" onclick="backup()">İndir</button></div>
  <div class="setrow"><div class="sp">Yedeği geri yükle<small>Başka cihaza taşımak için</small></div><button class="tool" style="background:#dbeafe;color:#1e40af" onclick="$('#rf').click()">Yükle</button><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></div>
  <div class="setrow"><div class="sp">Sesi dene<small>${voice?esc(voice.name):"İngilizce ses bulunamadı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="speak('Welcome to Word Quest')">🔊</button></div>
- <div class="setrow"><div class="sp">Her şeyi sıfırla<small>Tüm ilerleme silinir</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="if(confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')){S=defState();save();go('home')}">Sıfırla</button></div>
+ <div class="setrow"><div class="sp">İlerlemeyi sıfırla<small>${esc(S.name)} sıfırdan başlar</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="if(confirm('Bu oyuncunun tüm ilerlemesi silinsin mi? Bu geri alınamaz.')){const n=S.name;S=defState();S.name=n;save();go('home')}">Sıfırla</button></div>
+ <div class="setrow"><div class="sp">Bu oyuncuyu sil<small>Profil ve ilerlemesi tamamen silinir</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="deleteProfile()">Sil</button></div>
  <p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p>`}
-function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-yedek-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
+function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
 
 /* ---------- game engine ---------- */
 let G=null;
@@ -485,7 +502,7 @@ function skipVoice(){if(rec)try{rec.abort()}catch(e){}G.combo=0;nextQ()}
 function selfVoice(ok){const w=G.cur.w;$("#pa").innerHTML="";if(ok){G.ok++;G.xp+=5;SFX.ok();$("#fb").innerHTML=fb(true,w,"<br><small>+5 XP</small>")}else{G.bad++;G.combo=0;if(!G.missed.includes(w.id))G.missed.push(w.id);$("#fb").innerHTML=fb(false,w,"<br><small>Birkaç kez daha dinleyip tekrar et</small>")}}
 
 /* ---------- boot ---------- */
-load();rollDay();render();
+loadP();if(P.active){load();rollDay()}render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
