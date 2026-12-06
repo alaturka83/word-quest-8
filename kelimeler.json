@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "updated": "2026-12-06",
  "count": 1381,
  "units": [
@@ -7,697 +7,1670 @@
    {
     "id": "0-0",
     "en": "accept",
-    "tr": "kabul etmek"
+    "tr": "kabul etmek",
+    "ex": "I was so happy, so I [accepted] her invitation.",
+    "exTr": "Çok mutluydum, bu yüzden onun davetini kabul ettim.",
+    "dis": [
+     "apologized",
+     "survived",
+     "argued"
+    ]
    },
    {
     "id": "0-1",
     "en": "advice",
-    "tr": "tavsiye"
+    "tr": "tavsiye",
+    "ex": "My teacher gave me good [advice] about my exams.",
+    "exTr": "Öğretmenim sınavlarım hakkında bana iyi bir tavsiye verdi.",
+    "dis": [
+     "ticket",
+     "snack",
+     "guest"
+    ]
    },
    {
     "id": "0-2",
     "en": "amusing",
-    "tr": "eğlenceli"
+    "tr": "eğlenceli",
+    "ex": "Tom tells [amusing] stories, and everyone laughs.",
+    "exTr": "Tom eğlenceli hikâyeler anlatır ve herkes güler.",
+    "dis": [
+     "selfish",
+     "thirsty",
+     "serious"
+    ]
    },
    {
     "id": "0-3",
     "en": "apologize",
-    "tr": "özür dilemek"
+    "tr": "özür dilemek",
+    "ex": "I broke your glass, so I want to [apologize].",
+    "exTr": "Bardağını kırdım, bu yüzden özür dilemek istiyorum.",
+    "dis": [
+     "accept",
+     "survive",
+     "celebrate"
+    ]
    },
    {
     "id": "0-4",
     "en": "argue",
-    "tr": "tartışmak"
+    "tr": "tartışmak",
+    "ex": "They always [argue] because they never agree.",
+    "exTr": "Hiç anlaşamadıkları için sürekli tartışırlar.",
+    "dis": [
+     "share",
+     "relax",
+     "help"
+    ]
    },
    {
     "id": "0-5",
     "en": "attend / join",
-    "tr": "katılmak"
+    "tr": "katılmak",
+    "ex": "Do you want to [join] our sports club?",
+    "exTr": "Spor kulübümüze katılmak ister misin?",
+    "dis": [
+     "survive",
+     "apologize",
+     "occur"
+    ]
    },
    {
     "id": "0-6",
     "en": "awesome",
-    "tr": "müthiş, harika"
+    "tr": "müthiş, harika",
+    "ex": "The concert was [awesome]! I loved every song.",
+    "exTr": "Konser müthişti! Her şarkıya bayıldım.",
+    "dis": [
+     "terrible",
+     "boring",
+     "selfish"
+    ]
    },
    {
     "id": "0-7",
     "en": "back (sb) up / support",
-    "tr": "desteklemek"
+    "tr": "desteklemek",
+    "ex": "True friends always [support] each other.",
+    "exTr": "Gerçek arkadaşlar her zaman birbirini destekler.",
+    "dis": [
+     "hurt",
+     "ignore",
+     "forget"
+    ]
    },
    {
     "id": "0-8",
     "en": "be interested in",
-    "tr": "ilgi duymak"
+    "tr": "ilgi duymak",
+    "ex": "I [am interested in] science, so I read books about it.",
+    "exTr": "Bilime ilgi duyuyorum, bu yüzden onunla ilgili kitaplar okurum.",
+    "dis": [
+     "am bored with",
+     "am afraid of",
+     "am tired of"
+    ]
    },
    {
     "id": "0-9",
     "en": "belongings",
-    "tr": "kişisel eşyalar"
+    "tr": "kişisel eşyalar",
+    "ex": "Please take all your [belongings] when you leave the bus.",
+    "exTr": "Otobüsten inerken lütfen bütün eşyalarınızı alın.",
+    "dis": [
+     "promises",
+     "secrets",
+     "relationships"
+    ]
    },
    {
     "id": "0-10",
     "en": "best friend",
-    "tr": "en iyi arkadaş"
+    "tr": "en iyi arkadaş",
+    "ex": "Ayşe is my [best friend], so we share everything.",
+    "exTr": "Ayşe en iyi arkadaşım, bu yüzden her şeyi paylaşırız.",
+    "dis": [
+     "enemy",
+     "stranger",
+     "rival"
+    ]
    },
    {
     "id": "0-11",
     "en": "birthday party",
-    "tr": "doğum günü partisi"
+    "tr": "doğum günü partisi",
+    "ex": "I'm turning fourteen, so I'm having a [birthday party].",
+    "exTr": "On dört yaşına giriyorum, bu yüzden doğum günü partisi veriyorum.",
+    "dis": [
+     "football match",
+     "math exam",
+     "city hall"
+    ]
    },
    {
     "id": "0-12",
     "en": "bond",
-    "tr": "bağ, ilişki"
+    "tr": "bağ, ilişki",
+    "ex": "There is a strong [bond] between the two sisters.",
+    "exTr": "İki kız kardeş arasında güçlü bir bağ var.",
+    "dis": [
+     "snack",
+     "ticket",
+     "exam"
+    ]
    },
    {
     "id": "0-13",
     "en": "break a promise",
-    "tr": "sözünü tutmamak"
+    "tr": "sözünü tutmamak",
+    "ex": "A good friend never [breaks a promise].",
+    "exTr": "İyi bir arkadaş asla sözünü bozmaz.",
+    "dis": [
+     "tells the truth",
+     "keeps a promise",
+     "helps a friend"
+    ]
    },
    {
     "id": "0-14",
     "en": "buddy / friend / mate",
-    "tr": "arkadaş"
+    "tr": "arkadaş",
+    "ex": "Can is my [buddy], and we play football every day.",
+    "exTr": "Can benim arkadaşım ve her gün futbol oynarız.",
+    "dis": [
+     "enemy",
+     "stranger",
+     "snack"
+    ]
    },
    {
     "id": "0-15",
     "en": "busy",
-    "tr": "meşgul, yoğun"
+    "tr": "meşgul, yoğun",
+    "ex": "Sorry, I can't come. I'm very [busy] today.",
+    "exTr": "Üzgünüm, gelemem. Bugün çok meşgulüm.",
+    "dis": [
+     "free",
+     "available",
+     "relaxed"
+    ]
    },
    {
     "id": "0-16",
     "en": "calm",
-    "tr": "sakin"
+    "tr": "sakin",
+    "ex": "Don't panic! Stay [calm] and listen to me.",
+    "exTr": "Paniğe kapılma! Sakin ol ve beni dinle.",
+    "dis": [
+     "crazy",
+     "angry",
+     "nervous"
+    ]
    },
    {
     "id": "0-17",
     "en": "caring",
-    "tr": "sevecen, şefkatli"
+    "tr": "sevecen, şefkatli",
+    "ex": "My mom is very [caring], and she always looks after us.",
+    "exTr": "Annem çok sevecendir ve bize her zaman özen gösterir.",
+    "dis": [
+     "selfish",
+     "rude",
+     "lazy"
+    ]
    },
    {
     "id": "0-18",
     "en": "choose",
-    "tr": "seçmek"
+    "tr": "seçmek",
+    "ex": "You can [choose] one game from the list.",
+    "exTr": "Listeden bir oyun seçebilirsin.",
+    "dis": [
+     "survive",
+     "occur",
+     "apologize"
+    ]
    },
    {
     "id": "0-19",
     "en": "city hall",
-    "tr": "belediye binası"
+    "tr": "belediye binası",
+    "ex": "The mayor works at the [city hall].",
+    "exTr": "Belediye başkanı belediye binasında çalışır.",
+    "dis": [
+     "movie theatre",
+     "sports club",
+     "birthday party"
+    ]
    },
    {
     "id": "0-20",
     "en": "close friend",
-    "tr": "yakın arkadaş"
+    "tr": "yakın arkadaş",
+    "ex": "She is a [close friend], so I tell her all my secrets.",
+    "exTr": "O yakın bir arkadaşım, bu yüzden ona bütün sırlarımı anlatırım.",
+    "dis": [
+     "stranger",
+     "rude person",
+     "liar"
+    ]
    },
    {
     "id": "0-21",
     "en": "come over",
-    "tr": "uğramak, ziyaret etmek"
+    "tr": "uğramak, ziyaret etmek",
+    "ex": "Can you [come over] to my house after school?",
+    "exTr": "Okuldan sonra bize uğrayabilir misin?",
+    "dis": [
+     "give up",
+     "run away",
+     "fall down"
+    ]
    },
    {
     "id": "0-22",
     "en": "cool",
-    "tr": "havalı, çok iyi"
+    "tr": "havalı, çok iyi",
+    "ex": "Your new sneakers look really [cool]!",
+    "exTr": "Yeni spor ayakkabıların gerçekten havalı görünüyor!",
+    "dis": [
+     "hungry",
+     "thirsty",
+     "selfish"
+    ]
    },
    {
     "id": "0-23",
     "en": "count on / rely on / trust",
-    "tr": "güvenmek"
+    "tr": "güvenmek",
+    "ex": "Don't worry, you can always [count on] me.",
+    "exTr": "Merak etme, bana her zaman güvenebilirsin.",
+    "dis": [
+     "argue with",
+     "lie to",
+     "laugh at"
+    ]
    },
    {
     "id": "0-24",
     "en": "crazy",
-    "tr": "çılgın"
+    "tr": "çılgın",
+    "ex": "Jumping from that high wall is a [crazy] idea!",
+    "exTr": "O yüksek duvardan atlamak çılgınca bir fikir!",
+    "dis": [
+     "safe",
+     "calm",
+     "sensible"
+    ]
    },
    {
     "id": "0-25",
     "en": "cycling",
-    "tr": "bisiklete binme"
+    "tr": "bisiklete binme",
+    "ex": "I love [cycling], so I ride my bike every weekend.",
+    "exTr": "Bisiklete binmeyi severim, bu yüzden her hafta sonu bisiklet sürerim.",
+    "dis": [
+     "swimming",
+     "cooking",
+     "reading"
+    ]
    },
    {
     "id": "0-26",
     "en": "date",
-    "tr": "tarih"
+    "tr": "tarih",
+    "ex": "What is the [date] of the party? It's on the 5th of May.",
+    "exTr": "Partinin tarihi ne? 5 Mayıs'ta.",
+    "dis": [
+     "place",
+     "price",
+     "name"
+    ]
    },
    {
     "id": "0-27",
     "en": "decide",
-    "tr": "karar vermek"
+    "tr": "karar vermek",
+    "ex": "I can't [decide]. Should I eat pizza or pasta?",
+    "exTr": "Karar veremiyorum. Pizza mı yesem makarna mı?",
+    "dis": [
+     "survive",
+     "apologize",
+     "occur"
+    ]
    },
    {
     "id": "0-28",
     "en": "different",
-    "tr": "farklı"
+    "tr": "farklı",
+    "ex": "We are twins, but we have [different] hobbies.",
+    "exTr": "İkiziz ama farklı hobilerimiz var.",
+    "dis": [
+     "similar",
+     "the same",
+     "identical"
+    ]
    },
    {
     "id": "0-29",
     "en": "dishonesty",
-    "tr": "dürüst olmama"
+    "tr": "dürüst olmama",
+    "ex": "I hate [dishonesty], so please always tell me the truth.",
+    "exTr": "Dürüst olmamaktan nefret ederim, bu yüzden lütfen bana her zaman doğruyu söyle.",
+    "dis": [
+     "loyalty",
+     "friendship",
+     "patience"
+    ]
    },
    {
     "id": "0-30",
     "en": "do sports",
-    "tr": "spor yapmak"
+    "tr": "spor yapmak",
+    "ex": "I [do sports] every day to stay healthy.",
+    "exTr": "Sağlıklı kalmak için her gün spor yaparım.",
+    "dis": [
+     "eat snacks",
+     "play computer games",
+     "sleep late"
+    ]
    },
    {
     "id": "0-31",
     "en": "eat out",
-    "tr": "dışarıda yemek yemek"
+    "tr": "dışarıda yemek yemek",
+    "ex": "We don't want to cook tonight, so let's [eat out].",
+    "exTr": "Bu akşam yemek yapmak istemiyoruz, hadi dışarıda yiyelim.",
+    "dis": [
+     "stay home",
+     "do homework",
+     "go to bed"
+    ]
    },
    {
     "id": "0-32",
     "en": "event",
-    "tr": "organizasyon, etkinlik"
+    "tr": "organizasyon, etkinlik",
+    "ex": "The school concert was a great [event].",
+    "exTr": "Okul konseri harika bir etkinlikti.",
+    "dis": [
+     "snack",
+     "ticket",
+     "bond"
+    ]
    },
    {
     "id": "0-33",
     "en": "exam",
-    "tr": "sınav"
+    "tr": "sınav",
+    "ex": "I must study tonight because I have a math [exam] tomorrow.",
+    "exTr": "Bu akşam çalışmalıyım çünkü yarın matematik sınavım var.",
+    "dis": [
+     "party",
+     "picnic",
+     "snack"
+    ]
    },
    {
     "id": "0-34",
     "en": "fair",
-    "tr": "adil"
+    "tr": "adil",
+    "ex": "The referee was [fair] and treated both teams the same.",
+    "exTr": "Hakem adildi ve iki takıma da eşit davrandı.",
+    "dis": [
+     "selfish",
+     "rude",
+     "crazy"
+    ]
    },
    {
     "id": "0-35",
     "en": "fashionable",
-    "tr": "modaya uygun"
+    "tr": "modaya uygun",
+    "ex": "She loves new trends, so she always wears [fashionable] clothes.",
+    "exTr": "Yeni modaları sever, bu yüzden her zaman modaya uygun kıyafetler giyer.",
+    "dis": [
+     "old-fashioned",
+     "dirty",
+     "boring"
+    ]
    },
    {
     "id": "0-36",
     "en": "friendship",
-    "tr": "arkadaşlık"
+    "tr": "arkadaşlık",
+    "ex": "Our [friendship] started at primary school.",
+    "exTr": "Arkadaşlığımız ilkokulda başladı.",
+    "dis": [
+     "exam",
+     "snack",
+     "ticket"
+    ]
    },
    {
     "id": "0-37",
     "en": "full / stuffed",
-    "tr": "tok"
+    "tr": "tok",
+    "ex": "No more pizza, thanks. I'm [full].",
+    "exTr": "Daha fazla pizza istemem, teşekkürler. Tokum.",
+    "dis": [
+     "hungry",
+     "thirsty",
+     "starving"
+    ]
    },
    {
     "id": "0-38",
     "en": "fun",
-    "tr": "eğlenceli"
+    "tr": "eğlenceli",
+    "ex": "The picnic was really [fun], and we laughed a lot.",
+    "exTr": "Piknik gerçekten eğlenceliydi ve çok güldük.",
+    "dis": [
+     "boring",
+     "sad",
+     "terrible"
+    ]
    },
    {
     "id": "0-39",
     "en": "funny",
-    "tr": "eğlenceli, komik"
+    "tr": "eğlenceli, komik",
+    "ex": "Ali is so [funny] that his jokes make everyone laugh.",
+    "exTr": "Ali o kadar komik ki şakaları herkesi güldürür.",
+    "dis": [
+     "serious",
+     "solemn",
+     "boring"
+    ]
    },
    {
     "id": "0-40",
     "en": "generation",
-    "tr": "nesil, kuşak"
+    "tr": "nesil, kuşak",
+    "ex": "My grandparents are from a different [generation].",
+    "exTr": "Büyükannem ve büyükbabam farklı bir kuşaktan.",
+    "dis": [
+     "snack",
+     "ticket",
+     "secret"
+    ]
    },
    {
     "id": "0-41",
     "en": "generous",
-    "tr": "cömert"
+    "tr": "cömert",
+    "ex": "He is very [generous] and always shares his food.",
+    "exTr": "O çok cömerttir ve yemeğini her zaman paylaşır.",
+    "dis": [
+     "selfish",
+     "rude",
+     "lazy"
+    ]
    },
    {
     "id": "0-42",
     "en": "get on well with sb",
-    "tr": "biriyle iyi anlaşmak / geçinmek"
+    "tr": "biriyle iyi anlaşmak / geçinmek",
+    "ex": "I [get on well with] my classmates, and we never fight.",
+    "exTr": "Sınıf arkadaşlarımla iyi geçinirim ve hiç kavga etmeyiz.",
+    "dis": [
+     "argue with",
+     "lie to",
+     "laugh at"
+    ]
    },
    {
     "id": "0-43",
     "en": "give a reason",
-    "tr": "neden bildirmek"
+    "tr": "neden bildirmek",
+    "ex": "If you can't come, please [give a reason].",
+    "exTr": "Gelemezsen lütfen bir neden bildir.",
+    "dis": [
+     "tell a lie",
+     "make a joke",
+     "break a promise"
+    ]
    },
    {
     "id": "0-44",
     "en": "give an explanation",
-    "tr": "açıklama yapmak"
+    "tr": "açıklama yapmak",
+    "ex": "You were late again. Can you [give an explanation]?",
+    "exTr": "Yine geç kaldın. Bir açıklama yapabilir misin?",
+    "dis": [
+     "make a joke",
+     "tell a lie",
+     "break a promise"
+    ]
    },
    {
     "id": "0-45",
     "en": "go camping",
-    "tr": "kampa gitmek"
+    "tr": "kampa gitmek",
+    "ex": "We will [go camping] and sleep in a tent.",
+    "exTr": "Kampa gidip çadırda uyuyacağız.",
+    "dis": [
+     "go shopping",
+     "go to the cinema",
+     "eat out"
+    ]
    },
    {
     "id": "0-46",
     "en": "go for a walk",
-    "tr": "yürüyüşe çıkmak"
+    "tr": "yürüyüşe çıkmak",
+    "ex": "The weather is nice, so let's [go for a walk] in the park.",
+    "exTr": "Hava güzel, hadi parkta yürüyüşe çıkalım.",
+    "dis": [
+     "go to the cinema",
+     "study",
+     "sleep"
+    ]
    },
    {
     "id": "0-47",
     "en": "go hiking",
-    "tr": "kır yürüyüşüne gitmek"
+    "tr": "kır yürüyüşüne gitmek",
+    "ex": "We [go hiking] in the mountains every summer.",
+    "exTr": "Her yaz dağlarda doğa yürüyüşüne gideriz.",
+    "dis": [
+     "go shopping",
+     "eat out",
+     "play chess"
+    ]
    },
    {
     "id": "0-48",
     "en": "go on a picnic",
-    "tr": "pikniğe gitmek"
+    "tr": "pikniğe gitmek",
+    "ex": "Let's take sandwiches and [go on a picnic] by the lake.",
+    "exTr": "Hadi sandviç alıp göl kenarında pikniğe gidelim.",
+    "dis": [
+     "go to the cinema",
+     "play chess",
+     "do homework"
+    ]
    },
    {
     "id": "0-49",
     "en": "go out",
-    "tr": "dışarı çıkmak"
+    "tr": "dışarı çıkmak",
+    "ex": "It's raining, so we can't [go out].",
+    "exTr": "Yağmur yağıyor, bu yüzden dışarı çıkamayız.",
+    "dis": [
+     "stay inside",
+     "watch TV",
+     "read books"
+    ]
    },
    {
     "id": "0-50",
     "en": "go shopping",
-    "tr": "alışverişe gitmek"
+    "tr": "alışverişe gitmek",
+    "ex": "I need new shoes, so I will [go shopping] tomorrow.",
+    "exTr": "Yeni ayakkabıya ihtiyacım var, bu yüzden yarın alışverişe gideceğim.",
+    "dis": [
+     "go camping",
+     "play chess",
+     "go hiking"
+    ]
    },
    {
     "id": "0-51",
     "en": "go to the cinema",
-    "tr": "sinemaya gitmek"
+    "tr": "sinemaya gitmek",
+    "ex": "There is a new film, so let's [go to the cinema].",
+    "exTr": "Yeni bir film var, hadi sinemaya gidelim.",
+    "dis": [
+     "go camping",
+     "go shopping",
+     "do sports"
+    ]
    },
    {
     "id": "0-52",
     "en": "go to the concert",
-    "tr": "konsere gitmek"
+    "tr": "konsere gitmek",
+    "ex": "My favourite band is in town, so I will [go to the concert].",
+    "exTr": "En sevdiğim grup şehirde, bu yüzden konsere gideceğim.",
+    "dis": [
+     "go camping",
+     "play chess",
+     "go hiking"
+    ]
    },
    {
     "id": "0-53",
     "en": "guest",
-    "tr": "konuk, misafir"
+    "tr": "konuk, misafir",
+    "ex": "We have a [guest] for dinner tonight.",
+    "exTr": "Bu akşam yemeğe bir misafirimiz var.",
+    "dis": [
+     "ticket",
+     "secret",
+     "exam"
+    ]
    },
    {
     "id": "0-54",
     "en": "guitar performance",
-    "tr": "gitar performansı"
+    "tr": "gitar performansı",
+    "ex": "Everyone clapped after his [guitar performance].",
+    "exTr": "Onun gitar performansından sonra herkes alkışladı.",
+    "dis": [
+     "math exam",
+     "dishonesty",
+     "homework"
+    ]
    },
    {
     "id": "0-55",
     "en": "have a barbecue party",
-    "tr": "barbekü partisi yapmak"
+    "tr": "barbekü partisi yapmak",
+    "ex": "Let's [have a barbecue party] in the garden and cook meat.",
+    "exTr": "Hadi bahçede barbekü partisi yapıp et pişirelim.",
+    "dis": [
+     "have a gaming party",
+     "go to the cinema",
+     "play chess"
+    ]
    },
    {
     "id": "0-56",
     "en": "have a gaming party",
-    "tr": "oyun partisi yapmak"
+    "tr": "oyun partisi yapmak",
+    "ex": "Bring your controllers because we'll [have a gaming party]!",
+    "exTr": "Oyun kumandalarını getir çünkü oyun partisi yapacağız!",
+    "dis": [
+     "go hiking",
+     "have a barbecue party",
+     "go camping"
+    ]
    },
    {
     "id": "0-57",
     "en": "have a movie / film night",
-    "tr": "film gecesi yapmak"
+    "tr": "film gecesi yapmak",
+    "ex": "Let's [have a movie night] with popcorn on Friday.",
+    "exTr": "Cuma günü patlamış mısırla film gecesi yapalım.",
+    "dis": [
+     "go hiking",
+     "go camping",
+     "play chess"
+    ]
    },
    {
     "id": "0-58",
     "en": "have a welcome party",
-    "tr": "hoş geldin partisi yapmak"
+    "tr": "hoş geldin partisi yapmak",
+    "ex": "Our new neighbours have arrived, so let's [have a welcome party].",
+    "exTr": "Yeni komşularımız geldi, hadi hoş geldin partisi yapalım.",
+    "dis": [
+     "tell a lie",
+     "break a promise",
+     "make an excuse"
+    ]
    },
    {
     "id": "0-59",
     "en": "have fun",
-    "tr": "eğlenmek"
+    "tr": "eğlenmek",
+    "ex": "Enjoy the trip and [have fun]!",
+    "exTr": "Gezinin tadını çıkar ve iyi eğlen!",
+    "dis": [
+     "have a fight",
+     "panic",
+     "get bored"
+    ]
    },
    {
     "id": "0-60",
     "en": "have in common",
-    "tr": "ortak noktası olmak"
+    "tr": "ortak noktası olmak",
+    "ex": "Ali and I [have a lot in common], like music and sports.",
+    "exTr": "Ali'yle müzik ve spor gibi pek çok ortak noktamız var.",
+    "dis": [
+     "argue a lot",
+     "tell lies",
+     "make excuses"
+    ]
    },
    {
     "id": "0-61",
     "en": "have similar interests",
-    "tr": "benzer ilgi alanlarına sahip olmak"
+    "tr": "benzer ilgi alanlarına sahip olmak",
+    "ex": "We [have similar interests] because we both love chess.",
+    "exTr": "Benzer ilgi alanlarımız var çünkü ikimiz de satrancı seviyoruz.",
+    "dis": [
+     "have different ideas",
+     "never agree",
+     "argue a lot"
+    ]
    },
    {
     "id": "0-62",
     "en": "help",
-    "tr": "yardım etmek"
+    "tr": "yardım etmek",
+    "ex": "Can you [help] me carry these bags?",
+    "exTr": "Bu çantaları taşımama yardım eder misin?",
+    "dis": [
+     "refuse",
+     "argue",
+     "panic"
+    ]
    },
    {
     "id": "0-63",
     "en": "helpful",
-    "tr": "yardımsever"
+    "tr": "yardımsever",
+    "ex": "Thanks for your support. You are very [helpful].",
+    "exTr": "Desteğin için teşekkürler. Çok yardımseversin.",
+    "dis": [
+     "selfish",
+     "rude",
+     "lazy"
+    ]
    },
    {
     "id": "0-64",
     "en": "helpmate",
-    "tr": "can yoldaşı"
+    "tr": "can yoldaşı",
+    "ex": "My grandparents have helped each other for fifty years, so they are true [helpmates].",
+    "exTr": "Büyükannemle büyükbabam elli yıldır birbirlerine yardım ediyor, yani onlar gerçek can yoldaşları.",
+    "dis": [
+     "enemies",
+     "strangers",
+     "rivals"
+    ]
    },
    {
     "id": "0-65",
     "en": "honest",
-    "tr": "dürüst"
+    "tr": "dürüst",
+    "ex": "He is [honest] and never tells lies.",
+    "exTr": "O dürüsttür ve asla yalan söylemez.",
+    "dis": [
+     "selfish",
+     "rude",
+     "lazy"
+    ]
    },
    {
     "id": "0-66",
     "en": "however",
-    "tr": "ancak, ama"
+    "tr": "ancak, ama",
+    "ex": "I wanted to come. [However], I was ill.",
+    "exTr": "Gelmek istedim. Ancak hastaydım.",
+    "dis": [
+     "Because",
+     "So",
+     "Also"
+    ]
    },
    {
     "id": "0-67",
     "en": "hungry",
-    "tr": "aç"
+    "tr": "aç",
+    "ex": "I didn't eat breakfast, so I'm very [hungry].",
+    "exTr": "Kahvaltı yapmadım, bu yüzden çok açım.",
+    "dis": [
+     "full",
+     "stuffed",
+     "punctual"
+    ]
    },
    {
     "id": "0-68",
     "en": "important",
-    "tr": "önemli"
+    "tr": "önemli",
+    "ex": "Friendship is very [important] to me.",
+    "exTr": "Arkadaşlık benim için çok önemlidir.",
+    "dis": [
+     "thirsty",
+     "hungry",
+     "punctual"
+    ]
    },
    {
     "id": "0-69",
     "en": "in times of trouble",
-    "tr": "zor zamanlarda"
+    "tr": "zor zamanlarda",
+    "ex": "A true friend helps you [in times of trouble].",
+    "exTr": "Gerçek bir arkadaş zor zamanlarında sana yardım eder.",
+    "dis": [
+     "only for money",
+     "once a year",
+     "only when he is bored"
+    ]
    },
    {
     "id": "0-70",
     "en": "invitation",
-    "tr": "davet, davetiye"
+    "tr": "davet, davetiye",
+    "ex": "Thank you for the [invitation]. I'd love to come to your party.",
+    "exTr": "Davetin için teşekkürler. Partine gelmeyi çok isterim.",
+    "dis": [
+     "exam",
+     "argument",
+     "excuse"
+    ]
    },
    {
     "id": "0-71",
     "en": "invite",
-    "tr": "davet etmek"
+    "tr": "davet etmek",
+    "ex": "I want to [invite] all my friends to my birthday party.",
+    "exTr": "Bütün arkadaşlarımı doğum günü partime davet etmek istiyorum.",
+    "dis": [
+     "refuse",
+     "apologize",
+     "argue"
+    ]
    },
    {
     "id": "0-72",
     "en": "kind",
-    "tr": "kibar, nazik"
+    "tr": "kibar, nazik",
+    "ex": "She is very [kind] and always helps old people.",
+    "exTr": "Çok naziktir ve yaşlılara her zaman yardım eder.",
+    "dis": [
+     "rude",
+     "selfish",
+     "mean"
+    ]
    },
    {
     "id": "0-73",
     "en": "laid-back",
-    "tr": "gamsız umursamayan"
+    "tr": "gamsız umursamayan",
+    "ex": "My brother is so [laid-back] that he never worries about anything.",
+    "exTr": "Erkek kardeşim o kadar gamsız ki hiçbir şeyi dert etmez.",
+    "dis": [
+     "nervous",
+     "stressed",
+     "worried"
+    ]
    },
    {
     "id": "0-74",
     "en": "look after",
-    "tr": "bakmak, ilgilenmek"
+    "tr": "bakmak, ilgilenmek",
+    "ex": "Can you [look after] my cat while I am on holiday?",
+    "exTr": "Ben tatildeyken kedime bakabilir misin?",
+    "dis": [
+     "argue with",
+     "apologize to",
+     "lie to"
+    ]
    },
    {
     "id": "0-75",
     "en": "loyal",
-    "tr": "sadık, vefalı"
+    "tr": "sadık, vefalı",
+    "ex": "A [loyal] friend never leaves you alone.",
+    "exTr": "Sadık bir arkadaş seni asla yalnız bırakmaz.",
+    "dis": [
+     "selfish",
+     "dishonest",
+     "rude"
+    ]
    },
    {
     "id": "0-76",
     "en": "loyalty",
-    "tr": "sadakat, bağlılık"
+    "tr": "sadakat, bağlılık",
+    "ex": "Dogs are famous for their [loyalty] to people.",
+    "exTr": "Köpekler insanlara olan sadakatleriyle ünlüdür.",
+    "dis": [
+     "dishonesty",
+     "selfishness",
+     "exam"
+    ]
    },
    {
     "id": "0-77",
     "en": "mail",
-    "tr": "e-posta göndermek"
+    "tr": "e-posta göndermek",
+    "ex": "I will [mail] you the photos tonight.",
+    "exTr": "Fotoğrafları bu akşam sana e-postayla göndereceğim.",
+    "dis": [
+     "refuse",
+     "argue",
+     "panic"
+    ]
    },
    {
     "id": "0-78",
     "en": "make a joke",
-    "tr": "şaka yapmak"
+    "tr": "şaka yapmak",
+    "ex": "He likes to [make a joke] when we feel sad.",
+    "exTr": "Üzgün olduğumuzda şaka yapmayı sever.",
+    "dis": [
+     "tell a lie",
+     "break a promise",
+     "start a fight"
+    ]
    },
    {
     "id": "0-79",
     "en": "make an excuse",
-    "tr": "mazeret bildirmek"
+    "tr": "mazeret bildirmek",
+    "ex": "She didn't want to come, so she [made an excuse].",
+    "exTr": "Gelmek istemedi, bu yüzden bir mazeret uydurdu.",
+    "dis": [
+     "accepted the invitation",
+     "came early",
+     "said yes"
+    ]
    },
    {
     "id": "0-80",
     "en": "match",
-    "tr": "maç"
+    "tr": "maç",
+    "ex": "Let's watch the football [match] on TV tonight.",
+    "exTr": "Bu akşam televizyonda futbol maçını izleyelim.",
+    "dis": [
+     "snack",
+     "guest",
+     "secret"
+    ]
    },
    {
     "id": "0-81",
     "en": "meet friends",
-    "tr": "arkadaşlarla buluşmak"
+    "tr": "arkadaşlarla buluşmak",
+    "ex": "I usually [meet friends] at the café on Saturdays.",
+    "exTr": "Cumartesileri genellikle kafede arkadaşlarımla buluşurum.",
+    "dis": [
+     "take exams",
+     "go camping",
+     "go hiking"
+    ]
    },
    {
     "id": "0-82",
     "en": "miss",
-    "tr": "kaçırmak"
+    "tr": "kaçırmak",
+    "ex": "Hurry up, or we will [miss] the bus!",
+    "exTr": "Acele et, yoksa otobüsü kaçıracağız!",
+    "dis": [
+     "catch",
+     "enjoy",
+     "invite"
+    ]
    },
    {
     "id": "0-83",
     "en": "movie theatre",
-    "tr": "sinema"
+    "tr": "sinema",
+    "ex": "We bought tickets for the new film at the [movie theatre].",
+    "exTr": "Yeni film için biletleri sinemadan aldık.",
+    "dis": [
+     "city hall",
+     "library",
+     "bakery"
+    ]
    },
    {
     "id": "0-84",
     "en": "mutual",
-    "tr": "karşılıklı"
+    "tr": "karşılıklı",
+    "ex": "Friendship needs [mutual] respect.",
+    "exTr": "Arkadaşlık karşılıklı saygı gerektirir.",
+    "dis": [
+     "selfish",
+     "crazy",
+     "thirsty"
+    ]
    },
    {
     "id": "0-85",
     "en": "neighbour",
-    "tr": "komşu"
+    "tr": "komşu",
+    "ex": "The person who lives next door is your [neighbour].",
+    "exTr": "Yan kapıda oturan kişi senin komşundur.",
+    "dis": [
+     "guest",
+     "teacher",
+     "mate"
+    ]
    },
    {
     "id": "0-86",
     "en": "occur",
-    "tr": "meydana gelmek"
+    "tr": "meydana gelmek",
+    "ex": "Accidents can [occur] when people drive too fast.",
+    "exTr": "İnsanlar çok hızlı araç kullandığında kazalar meydana gelebilir.",
+    "dis": [
+     "apologize",
+     "decide",
+     "promise"
+    ]
    },
    {
     "id": "0-87",
     "en": "offer",
-    "tr": "öneri / öneride bulunmak"
+    "tr": "öneri / öneride bulunmak",
+    "ex": "She [offered] to help me with my homework.",
+    "exTr": "Ödevime yardım etmeyi teklif etti.",
+    "dis": [
+     "survived",
+     "occurred",
+     "argued"
+    ]
    },
    {
     "id": "0-88",
     "en": "organize",
-    "tr": "düzenlemek"
+    "tr": "düzenlemek",
+    "ex": "Let's [organize] a surprise party for Elif.",
+    "exTr": "Hadi Elif için sürpriz bir parti düzenleyelim.",
+    "dis": [
+     "refuse",
+     "miss",
+     "survive"
+    ]
    },
    {
     "id": "0-89",
     "en": "outgoing",
-    "tr": "dışa dönük, cana yakın"
+    "tr": "dışa dönük, cana yakın",
+    "ex": "She is very [outgoing] and makes new friends easily.",
+    "exTr": "Çok dışa dönüktür ve kolayca yeni arkadaşlar edinir.",
+    "dis": [
+     "shy",
+     "selfish",
+     "serious"
+    ]
    },
    {
     "id": "0-90",
     "en": "panic",
-    "tr": "paniğe kapılmak"
+    "tr": "paniğe kapılmak",
+    "ex": "There is a fire! Don't [panic] and walk out slowly.",
+    "exTr": "Yangın var! Paniğe kapılma ve yavaşça dışarı çık.",
+    "dis": [
+     "smile",
+     "share",
+     "study"
+    ]
    },
    {
     "id": "0-91",
     "en": "patience",
-    "tr": "sabır"
+    "tr": "sabır",
+    "ex": "Learning a new language takes time and [patience].",
+    "exTr": "Yeni bir dil öğrenmek zaman ve sabır ister.",
+    "dis": [
+     "dishonesty",
+     "laziness",
+     "anger"
+    ]
    },
    {
     "id": "0-92",
     "en": "patient",
-    "tr": "sabırlı"
+    "tr": "sabırlı",
+    "ex": "Our teacher is very [patient] and explains things again and again.",
+    "exTr": "Öğretmenimiz çok sabırlıdır ve konuları tekrar tekrar anlatır.",
+    "dis": [
+     "rude",
+     "selfish",
+     "angry"
+    ]
    },
    {
     "id": "0-93",
     "en": "place",
-    "tr": "yer"
+    "tr": "yer",
+    "ex": "This café is my favourite [place] to meet friends.",
+    "exTr": "Bu kafe, arkadaşlarla buluşmak için en sevdiğim yer.",
+    "dis": [
+     "time",
+     "date",
+     "reason"
+    ]
    },
    {
     "id": "0-94",
     "en": "play chess",
-    "tr": "satranç oynamak"
+    "tr": "satranç oynamak",
+    "ex": "My grandpa and I [play chess] at home, and he always wins with his queen.",
+    "exTr": "Dedemle evde satranç oynarız ve o her zaman veziriyle kazanır.",
+    "dis": [
+     "go shopping",
+     "eat out",
+     "go camping"
+    ]
    },
    {
     "id": "0-95",
     "en": "play computer games",
-    "tr": "bilgisayar oyunları oynamak"
+    "tr": "bilgisayar oyunları oynamak",
+    "ex": "My brother [plays computer games] on his laptop all day.",
+    "exTr": "Erkek kardeşim bütün gün dizüstü bilgisayarında bilgisayar oyunları oynar.",
+    "dis": [
+     "goes hiking",
+     "goes camping",
+     "eats out"
+    ]
    },
    {
     "id": "0-96",
     "en": "play online games",
-    "tr": "internette oyun oynamak"
+    "tr": "internette oyun oynamak",
+    "ex": "I [play online games] with friends from other countries.",
+    "exTr": "Başka ülkelerden arkadaşlarla internette oyun oynarım.",
+    "dis": [
+     "go camping",
+     "eat out",
+     "go hiking"
+    ]
    },
    {
     "id": "0-97",
     "en": "prefer",
-    "tr": "tercih etmek"
+    "tr": "tercih etmek",
+    "ex": "I [prefer] tea to coffee.",
+    "exTr": "Çayı kahveye tercih ederim.",
+    "dis": [
+     "refuse",
+     "offer",
+     "invite"
+    ]
    },
    {
     "id": "0-98",
     "en": "prepare",
-    "tr": "hazırlamak"
+    "tr": "hazırlamak",
+    "ex": "Mom is in the kitchen. She is [preparing] dinner.",
+    "exTr": "Annem mutfakta. Akşam yemeğini hazırlıyor.",
+    "dis": [
+     "refusing",
+     "missing",
+     "inviting"
+    ]
    },
    {
     "id": "0-99",
     "en": "priceless",
-    "tr": "paha biçilmez"
+    "tr": "paha biçilmez",
+    "ex": "True friendship is [priceless] because you can't buy it.",
+    "exTr": "Gerçek arkadaşlık paha biçilmezdir çünkü onu satın alamazsın.",
+    "dis": [
+     "cheap",
+     "boring",
+     "selfish"
+    ]
    },
    {
     "id": "0-100",
     "en": "promise",
-    "tr": "söz vermek"
+    "tr": "söz vermek",
+    "ex": "I [promise] I will keep your secret.",
+    "exTr": "Sırrını saklayacağıma söz veriyorum.",
+    "dis": [
+     "refuse",
+     "argue",
+     "panic"
+    ]
    },
    {
     "id": "0-101",
     "en": "punctual",
-    "tr": "dakik"
+    "tr": "dakik",
+    "ex": "She is always [punctual], so she is never late.",
+    "exTr": "Her zaman dakiktir, bu yüzden asla geç kalmaz.",
+    "dis": [
+     "late",
+     "lazy",
+     "careless"
+    ]
    },
    {
     "id": "0-102",
     "en": "quality",
-    "tr": "nitelik, vasıf"
+    "tr": "nitelik, vasıf",
+    "ex": "Honesty is the most important [quality] of a friend.",
+    "exTr": "Dürüstlük bir arkadaşın en önemli niteliğidir.",
+    "dis": [
+     "ticket",
+     "snack",
+     "match"
+    ]
    },
    {
     "id": "0-103",
     "en": "refuse",
-    "tr": "reddetmek"
+    "tr": "reddetmek",
+    "ex": "I'm sorry, but I have to [refuse] your invitation because I am ill.",
+    "exTr": "Üzgünüm ama davetini reddetmek zorundayım çünkü hastayım.",
+    "dis": [
+     "accept",
+     "enjoy",
+     "organize"
+    ]
    },
    {
     "id": "0-104",
     "en": "relationship",
-    "tr": "ilişki, bağ"
+    "tr": "ilişki, bağ",
+    "ex": "They have a good [relationship] and trust each other.",
+    "exTr": "Aralarında iyi bir ilişki var ve birbirlerine güvenirler.",
+    "dis": [
+     "exam",
+     "snack",
+     "ticket"
+    ]
    },
    {
     "id": "0-105",
     "en": "relaxed",
-    "tr": "sakin, rahat"
+    "tr": "sakin, rahat",
+    "ex": "After the exams, I feel [relaxed] and happy.",
+    "exTr": "Sınavlardan sonra kendimi rahat ve mutlu hissediyorum.",
+    "dis": [
+     "stressed",
+     "nervous",
+     "worried"
+    ]
    },
    {
     "id": "0-106",
     "en": "reliable",
-    "tr": "güvenilir"
+    "tr": "güvenilir",
+    "ex": "He is [reliable] and always does what he says.",
+    "exTr": "O güvenilirdir ve söylediğini her zaman yapar.",
+    "dis": [
+     "dishonest",
+     "selfish",
+     "lazy"
+    ]
    },
    {
     "id": "0-107",
     "en": "remain",
-    "tr": "kalmak"
+    "tr": "kalmak",
+    "ex": "Please [remain] in your seats until the bus stops.",
+    "exTr": "Lütfen otobüs durana kadar yerlerinizde kalın.",
+    "dis": [
+     "panic",
+     "argue",
+     "jump"
+    ]
    },
    {
     "id": "0-108",
     "en": "respect",
-    "tr": "saygı / saygı duymak"
+    "tr": "saygı / saygı duymak",
+    "ex": "We should [respect] older people.",
+    "exTr": "Yaşlılara saygı duymalıyız.",
+    "dis": [
+     "ignore",
+     "laugh at",
+     "argue with"
+    ]
    },
    {
     "id": "0-109",
     "en": "respectful",
-    "tr": "saygılı"
+    "tr": "saygılı",
+    "ex": "Be [respectful] to your teachers and classmates.",
+    "exTr": "Öğretmenlerine ve sınıf arkadaşlarına karşı saygılı ol.",
+    "dis": [
+     "rude",
+     "selfish",
+     "dishonest"
+    ]
    },
    {
     "id": "0-110",
     "en": "same",
-    "tr": "aynı"
+    "tr": "aynı",
+    "ex": "We are in the [same] class, so we see each other every day.",
+    "exTr": "Aynı sınıftayız, bu yüzden her gün birbirimizi görüyoruz.",
+    "dis": [
+     "different",
+     "other",
+     "far"
+    ]
    },
    {
     "id": "0-111",
     "en": "secret",
-    "tr": "sır"
+    "tr": "sır",
+    "ex": "Can you keep a [secret]? Don't tell anyone!",
+    "exTr": "Sır tutabilir misin? Kimseye söyleme!",
+    "dis": [
+     "snack",
+     "ticket",
+     "match"
+    ]
    },
    {
     "id": "0-112",
     "en": "self-disciplined",
-    "tr": "disiplinli"
+    "tr": "disiplinli",
+    "ex": "She is [self-disciplined] and studies every day without any help.",
+    "exTr": "Disiplinlidir ve hiç yardım almadan her gün ders çalışır.",
+    "dis": [
+     "lazy",
+     "careless",
+     "selfish"
+    ]
    },
    {
     "id": "0-113",
     "en": "selfish",
-    "tr": "bencil"
+    "tr": "bencil",
+    "ex": "He is [selfish] and never shares anything.",
+    "exTr": "Bencildir ve hiçbir şeyi paylaşmaz.",
+    "dis": [
+     "generous",
+     "kind",
+     "helpful"
+    ]
    },
    {
     "id": "0-114",
     "en": "serious",
-    "tr": "ciddi"
+    "tr": "ciddi",
+    "ex": "Please stop laughing. This is a [serious] problem.",
+    "exTr": "Lütfen gülmeyi bırak. Bu ciddi bir sorun.",
+    "dis": [
+     "funny",
+     "amusing",
+     "fun"
+    ]
    },
    {
     "id": "0-115",
     "en": "share",
-    "tr": "paylaşmak"
+    "tr": "paylaşmak",
+    "ex": "Let's [share] this pizza because it's too big for me.",
+    "exTr": "Hadi bu pizzayı paylaşalım çünkü benim için çok büyük.",
+    "dis": [
+     "refuse",
+     "hide",
+     "miss"
+    ]
    },
    {
     "id": "0-116",
     "en": "snack",
-    "tr": "atıştırmalık, ara öğün"
+    "tr": "atıştırmalık, ara öğün",
+    "ex": "I always take a [snack] like an apple to school.",
+    "exTr": "Okula her zaman elma gibi bir atıştırmalık götürürüm.",
+    "dis": [
+     "exam",
+     "guest",
+     "secret"
+    ]
    },
    {
     "id": "0-117",
     "en": "solemn",
-    "tr": "ciddi, ağırbaşlı"
+    "tr": "ciddi, ağırbaşlı",
+    "ex": "Everyone was quiet and [solemn] at the ceremony.",
+    "exTr": "Törende herkes sessiz ve ağırbaşlıydı.",
+    "dis": [
+     "crazy",
+     "funny",
+     "noisy"
+    ]
    },
    {
     "id": "0-118",
     "en": "spend time with sb",
-    "tr": "birisiyle vakit geçirmek"
+    "tr": "birisiyle vakit geçirmek",
+    "ex": "I like to [spend time with] my family at weekends.",
+    "exTr": "Hafta sonları ailemle vakit geçirmeyi severim.",
+    "dis": [
+     "argue with",
+     "lie to",
+     "run away from"
+    ]
    },
    {
     "id": "0-119",
     "en": "sports club",
-    "tr": "spor kulübü"
+    "tr": "spor kulübü",
+    "ex": "I joined a [sports club] to play basketball.",
+    "exTr": "Basketbol oynamak için bir spor kulübüne katıldım.",
+    "dis": [
+     "city hall",
+     "movie theatre",
+     "birthday party"
+    ]
    },
    {
     "id": "0-120",
     "en": "study",
-    "tr": "ders çalışmak"
+    "tr": "ders çalışmak",
+    "ex": "I need to [study] hard for the exam.",
+    "exTr": "Sınav için çok çalışmam gerekiyor.",
+    "dis": [
+     "panic",
+     "argue",
+     "eat out"
+    ]
    },
    {
     "id": "0-121",
     "en": "supportive",
-    "tr": "destekleyici, arka çıkan"
+    "tr": "destekleyici, arka çıkan",
+    "ex": "My parents are very [supportive] and always encourage me.",
+    "exTr": "Ailem çok destekleyicidir ve beni her zaman cesaretlendirir.",
+    "dis": [
+     "selfish",
+     "rude",
+     "dishonest"
+    ]
    },
    {
     "id": "0-122",
     "en": "survive",
-    "tr": "hayatta kalmak"
+    "tr": "hayatta kalmak",
+    "ex": "Plants can't [survive] without water.",
+    "exTr": "Bitkiler su olmadan hayatta kalamaz.",
+    "dis": [
+     "argue",
+     "apologize",
+     "decide"
+    ]
    },
    {
     "id": "0-123",
     "en": "teenager",
-    "tr": "genç, ergen"
+    "tr": "genç, ergen",
+    "ex": "My sister is a [teenager]. She is fifteen years old.",
+    "exTr": "Kız kardeşim bir ergen. On beş yaşında.",
+    "dis": [
+     "baby",
+     "grandmother",
+     "toddler"
+    ]
    },
    {
     "id": "0-124",
     "en": "tell a lie",
-    "tr": "yalan söylemek"
+    "tr": "yalan söylemek",
+    "ex": "Don't [tell a lie]. Always be honest.",
+    "exTr": "Yalan söyleme. Her zaman dürüst ol.",
+    "dis": [
+     "tell the truth",
+     "help",
+     "share"
+    ]
    },
    {
     "id": "0-125",
     "en": "tell the truth",
-    "tr": "doğruyu söylemek"
+    "tr": "doğruyu söylemek",
+    "ex": "An honest person always [tells the truth].",
+    "exTr": "Dürüst bir insan her zaman doğruyu söyler.",
+    "dis": [
+     "tells a lie",
+     "breaks a promise",
+     "makes an excuse"
+    ]
    },
    {
     "id": "0-126",
     "en": "text",
-    "tr": "mesaj atmak (cep telefonundan)"
+    "tr": "mesaj atmak (cep telefonundan)",
+    "ex": "I will [text] you when I arrive home.",
+    "exTr": "Eve vardığımda sana mesaj atacağım.",
+    "dis": [
+     "refuse",
+     "argue",
+     "panic"
+    ]
    },
    {
     "id": "0-127",
     "en": "thirsty",
-    "tr": "susamış"
+    "tr": "susamış",
+    "ex": "It's very hot, and I'm [thirsty]. Can I have some water?",
+    "exTr": "Hava çok sıcak ve susadım. Biraz su alabilir miyim?",
+    "dis": [
+     "full",
+     "stuffed",
+     "punctual"
+    ]
    },
    {
     "id": "0-128",
     "en": "thrilling",
-    "tr": "heyecan verici"
+    "tr": "heyecan verici",
+    "ex": "The roller coaster ride was [thrilling], and I screamed with excitement!",
+    "exTr": "Hız treni yolculuğu heyecan vericiydi ve heyecandan çığlık attım!",
+    "dis": [
+     "boring",
+     "relaxing",
+     "calm"
+    ]
    },
    {
     "id": "0-129",
     "en": "ticket",
-    "tr": "bilet"
+    "tr": "bilet",
+    "ex": "You need a [ticket] to enter the concert.",
+    "exTr": "Konsere girmek için bilete ihtiyacın var.",
+    "dis": [
+     "secret",
+     "snack",
+     "excuse"
+    ]
    },
    {
     "id": "0-130",
     "en": "time",
-    "tr": "zaman"
+    "tr": "zaman",
+    "ex": "What [time] does the film start? At 8 p.m.",
+    "exTr": "Film saat kaçta başlıyor? Akşam 8'de.",
+    "dis": [
+     "place",
+     "reason",
+     "ticket"
+    ]
    },
    {
     "id": "0-131",
     "en": "together",
-    "tr": "birlikte"
+    "tr": "birlikte",
+    "ex": "Let's do our homework [together].",
+    "exTr": "Hadi ödevimizi birlikte yapalım.",
+    "dis": [
+     "alone",
+     "never",
+     "selfish"
+    ]
    },
    {
     "id": "0-132",
     "en": "treasure",
-    "tr": "hazine"
+    "tr": "hazine",
+    "ex": "A true friend is a [treasure].",
+    "exTr": "Gerçek bir arkadaş bir hazinedir.",
+    "dis": [
+     "problem",
+     "enemy",
+     "danger"
+    ]
    },
    {
     "id": "0-133",
     "en": "true friend",
-    "tr": "gerçek arkadaş"
+    "tr": "gerçek arkadaş",
+    "ex": "A [true friend] stays with you in good and bad times.",
+    "exTr": "Gerçek bir arkadaş iyi ve kötü günlerde yanında olur.",
+    "dis": [
+     "stranger",
+     "liar",
+     "rival"
+    ]
    },
    {
     "id": "0-134",
     "en": "unconditional",
-    "tr": "koşulsuz"
+    "tr": "koşulsuz",
+    "ex": "A mother's love is [unconditional].",
+    "exTr": "Bir annenin sevgisi koşulsuzdur.",
+    "dis": [
+     "selfish",
+     "fake",
+     "thirsty"
+    ]
    },
    {
     "id": "0-135",
     "en": "understand",
-    "tr": "anlamak"
+    "tr": "anlamak",
+    "ex": "Can you speak slowly? I don't [understand].",
+    "exTr": "Yavaş konuşabilir misin? Anlamıyorum.",
+    "dis": [
+     "apologize",
+     "survive",
+     "prefer"
+    ]
    },
    {
     "id": "0-136",
     "en": "understanding",
-    "tr": "anlayışlı, hoşgörülü"
+    "tr": "anlayışlı, hoşgörülü",
+    "ex": "She is very [understanding] and listens to my problems.",
+    "exTr": "Çok anlayışlıdır ve sorunlarımı dinler.",
+    "dis": [
+     "selfish",
+     "rude",
+     "impatient"
+    ]
    },
    {
     "id": "0-137",
     "en": "visit sb",
-    "tr": "birisini ziyaret etmek"
+    "tr": "birisini ziyaret etmek",
+    "ex": "I [visit] my grandparents every weekend.",
+    "exTr": "Her hafta sonu büyükannemle büyükbabamı ziyaret ederim.",
+    "dis": [
+     "argue",
+     "refuse",
+     "panic"
+    ]
    },
    {
     "id": "0-138",
     "en": "yummy",
-    "tr": "lezzetli, nefis"
+    "tr": "lezzetli, nefis",
+    "ex": "This cake is [yummy]! Can I have another piece?",
+    "exTr": "Bu kek nefis! Bir dilim daha alabilir miyim?",
+    "dis": [
+     "terrible",
+     "disgusting",
+     "awful"
+    ]
    }
   ],
   [

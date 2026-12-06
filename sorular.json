@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "updated": "2026-12-06",
+ "units": [
+  [
+   {
+    "id": "q0-1",
+    "ctx": "Mert: Would you like to come to my birthday party on Saturday?\nKerem: ______ I have to visit my grandparents.",
+    "q": "Which of the following best completes the dialogue?",
+    "opts": [
+     "Sure, I'd love to.",
+     "Sorry, I can't.",
+     "Yes, of course.",
+     "That sounds great!"
+    ],
+    "a": 1,
+    "exp": "Kerem büyükanne ve büyükbabasını ziyaret etmek zorunda olduğunu söylüyor, yani daveti reddediyor. Reddederken \"Sorry, I can't.\" kullanılır; diğer şıklar daveti kabul etme ifadeleridir."
+   },
+   {
+    "id": "q0-2",
+    "ctx": "Elif: I'm having a pyjama party on Friday. Can you join us?\nZeynep: ______ What time does it start?",
+    "q": "Which of the following best completes the dialogue?",
+    "opts": [
+     "Sorry, I'm busy.",
+     "I'd love to!",
+     "Maybe another time.",
+     "I'm afraid I can't."
+    ],
+    "a": 1,
+    "exp": "Zeynep partinin saatini soruyor, yani gelmeye niyetli. Daveti kabul ederken \"I'd love to!\" denir. Diğer üç şık daveti reddetme ifadesidir."
+   },
+   {
+    "id": "q0-3",
+    "q": "Which of the following is NOT a quality of a true friend?",
+    "opts": [
+     "being loyal",
+     "telling the truth",
+     "breaking promises",
+     "being supportive"
+    ],
+    "a": 2,
+    "exp": "\"Breaking promises\" sözünü tutmamak demektir ve iyi bir arkadaşın özelliği değildir. Sadık olmak, doğruyu söylemek ve destekleyici olmak gerçek bir arkadaşın nitelikleridir."
+   },
+   {
+    "id": "q0-4",
+    "ctx": "Hi Can,\nThanks for the invitation to the concert. I'd really like to come, but I have a guitar lesson at that time. Maybe next time!\nEfe",
+    "q": "What is Efe doing in this message?",
+    "opts": [
+     "accepting an invitation",
+     "refusing an invitation and giving a reason",
+     "inviting Can to a concert",
+     "asking for advice"
+    ],
+    "a": 1,
+    "exp": "Efe gelmek istediğini ama o saatte gitar dersi olduğunu söylüyor. Yani daveti reddediyor ve bir neden bildiriyor (give a reason)."
+   },
+   {
+    "id": "q0-5",
+    "q": "Ayşe keeps her friends' secrets and never tells lies. She is ______.",
+    "opts": [
+     "honest and reliable",
+     "selfish and rude",
+     "laid-back and funny",
+     "outgoing and fashionable"
+    ],
+    "a": 0,
+    "exp": "Sır tutan ve asla yalan söylemeyen biri dürüst (honest) ve güvenilirdir (reliable). Diğer şıklardaki sıfatlar bu davranışları anlatmaz."
+   },
+   {
+    "id": "q0-6",
+    "ctx": "What is the most important quality of a friend?\n(Answers of 100 students)\n• Honest: 40\n• Loyal: 30\n• Funny: 20\n• Generous: 10",
+    "q": "According to the chart, which of the following is TRUE?",
+    "opts": [
+     "Most students think a friend should be funny.",
+     "Loyalty is more important than honesty for the students.",
+     "Generosity is the least important quality for them.",
+     "Honesty and loyalty have the same number of answers."
+    ],
+    "a": 2,
+    "exp": "Cömertlik (generous) yalnızca 10 öğrenci tarafından seçilmiş; en az seçilen özellik bu. En çok seçilen dürüstlüktür (40), sadakat (30) ondan sonra gelir."
+   },
+   {
+    "id": "q0-7",
+    "q": "Your friend is upset because you broke your promise. What do you say to him?",
+    "opts": [
+     "I'm really sorry. It won't happen again.",
+     "Congratulations!",
+     "Can you come over?",
+     "Have fun!"
+    ],
+    "a": 0,
+    "exp": "Sözünüzü tutmadığınız için arkadaşınız üzgün; bu durumda özür dilenir (apologize). \"I'm really sorry. It won't happen again.\" bir özür cümlesidir."
+   },
+   {
+    "id": "q0-8",
+    "ctx": "Burak: I can't come to the cinema tonight.\nDeniz: Why not?\nBurak: ______",
+    "q": "Which of the following best completes the dialogue?",
+    "opts": [
+     "Because I have to study for my exam.",
+     "I'd love to come.",
+     "Yes, let's go together.",
+     "It sounds amazing."
+    ],
+    "a": 0,
+    "exp": "Deniz \"Why not?\" diye neden soruyor. Burak'ın bir neden bildirmesi gerekir: \"Because I have to study for my exam.\""
+   },
+   {
+    "id": "q0-9",
+    "q": "My best friend and I like the same music, books and sports. We ______.",
+    "opts": [
+     "have a lot in common",
+     "break promises",
+     "argue all the time",
+     "make excuses"
+    ],
+    "a": 0,
+    "exp": "Aynı şeyleri seven iki kişinin ortak noktaları çoktur: \"have a lot in common\"."
+   },
+   {
+    "id": "q0-10",
+    "ctx": "WELCOME PARTY 🎉\nfor our new classmate Sena!\nDate: Friday, 15th March\nTime: 3 p.m.\nPlace: School garden\nBring: snacks and drinks",
+    "q": "Which question CAN'T be answered by using the invitation card?",
+    "opts": [
+     "Where is the party?",
+     "Who is the party for?",
+     "What time does the party start?",
+     "How many people are coming?"
+    ],
+    "a": 3,
+    "exp": "Davetiyede yer (school garden), kimin için olduğu (Sena) ve saat (3 p.m.) yazıyor. Kaç kişinin geleceği ise yazmıyor."
+   },
+   {
+    "id": "q0-11",
+    "ctx": "Kaan: Do you want to go hiking this weekend?\nOzan: ______ I'm not good at long walks. How about a chess game at my house?",
+    "q": "Which of the following best completes the dialogue?",
+    "opts": [
+     "That's a great idea!",
+     "Thanks, but I prefer something different.",
+     "Sure, I'm free.",
+     "I'd love to."
+    ],
+    "a": 1,
+    "exp": "Ozan uzun yürüyüşlerde iyi olmadığını söyleyip başka bir şey (satranç) öneriyor. Bu yüzden kibarca reddedip tercihini belirtir: \"Thanks, but I prefer something different.\""
+   },
+   {
+    "id": "q0-12",
+    "ctx": "Defne is my close friend. She is always on time and never forgets our meetings. She studies every day without anyone telling her.",
+    "q": "Which words describe Defne best?",
+    "opts": [
+     "punctual and self-disciplined",
+     "selfish and lazy",
+     "generous and funny",
+     "laid-back and crazy"
+    ],
+    "a": 0,
+    "exp": "Her zaman zamanında gelen biri dakiktir (punctual). Kimse söylemeden her gün çalışan biri de disiplinlidir (self-disciplined)."
+   },
+   {
+    "id": "q0-13",
+    "q": "Which sentence gives ADVICE?",
+    "opts": [
+     "You should tell the truth to your friend.",
+     "I'm sorry, I can't come.",
+     "Would you like to join us?",
+     "I'd love to."
+    ],
+    "a": 0,
+    "exp": "Tavsiye verirken \"should\" kullanılır: \"You should tell the truth…\" Diğerleri reddetme, davet etme ve kabul etme cümleleridir."
+   },
+   {
+    "id": "q0-14",
+    "ctx": "Sinan: I'm so sorry I missed your match yesterday. My mom was ill, and I had to look after her.",
+    "q": "Why did Sinan miss the match?",
+    "opts": [
+     "He was ill.",
+     "He had to look after his mother.",
+     "He forgot it.",
+     "He had an exam."
+    ],
+    "a": 1,
+    "exp": "Sinan annesinin hasta olduğunu ve ona bakmak (look after) zorunda kaldığını söylüyor."
+   },
+   {
+    "id": "q0-15",
+    "q": "\"A friend in need is a friend indeed.\" What does this saying mean?",
+    "opts": [
+     "A true friend helps you in times of trouble.",
+     "Friends always need money.",
+     "You should have a lot of friends.",
+     "Friends never argue."
+    ],
+    "a": 0,
+    "exp": "Bu söz \"Dost kara günde belli olur\" anlamına gelir: gerçek arkadaş zor zamanlarda (in times of trouble) yanınızda olandır."
+   },
+   {
+    "id": "q0-16",
+    "ctx": "Arda: ______\nMelis: It's next Sunday at 2 p.m.",
+    "q": "Which question did Arda ask?",
+    "opts": [
+     "Where is the party?",
+     "When is the party?",
+     "Who is coming to the party?",
+     "What should I bring?"
+    ],
+    "a": 1,
+    "exp": "Melis bir gün ve saat söylüyor (next Sunday at 2 p.m.). Bu yüzden soru \"When…?\" ile sorulmuş olmalı."
+   }
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ]
+}
