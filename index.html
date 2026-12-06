@@ -328,6 +328,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
  .r-unit .modes>.mode:first-child .ic,.r-mix .modes>.mode:first-child .ic{width:96px;height:96px;font-size:56px;border-radius:26px}
  .r-unit .modes>.mode:first-child b,.r-mix .modes>.mode:first-child b{font-size:26px}
 }
+
+.pk.pt{background:#ede9fe;color:#5b21b6;border:2px solid transparent}.pk.pt.on{background:#fff;border-color:#7c3aed}
+.vlist .li.von{background:#f5f3ff}
+.vlist .vsel{background:#ede9fe;color:#5b21b6;flex:none}
+.vlist .li.von .vsel{background:var(--ok);color:#fff}
+.vlist .li .sb{background:#7c3aed;color:#fff}
+@media(min-width:1000px){.r-voices{max-width:980px!important}.r-voices .vlist{display:grid;grid-template-columns:1fr 1fr}.r-voices .vlist .li{border-right:1px solid #eee}}
 </style>
 </head>
 <body>
@@ -390,7 +397,7 @@ function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.
 function savePP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
 function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorage.getItem("wq8_p_"+id))||{})}catch(e){return defState()}}
 function curProf(){return P.list.find(x=>x.id===P.active)||{}}
-function load(){S=readProf(P.active)}
+function load(){S=readProf(P.active);if(typeof pickVoice==="function")pickVoice()}
 function save(){if(!P.active||!S)return;try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}}
 function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home")}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
@@ -423,12 +430,19 @@ function learnedCount(u){return W.filter(w=>(u==null||w.u===u)&&box(w.id)>=3).le
 function dueCount(units){const t=today();return W.filter(w=>units.includes(w.u)&&box(w.id)>0&&ws(w.id).d<=t).length}
 
 /* ---------- audio ---------- */
-let voice=null;
-function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
- voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/en-GB/i.test(x.lang))||v[0]||null}
+let voice=null,EN_VOICES=[];
+const MALE=/\b(male|man|david|mark|guy|ryan|daniel|alex|fred|aaron|arthur|george|james|thomas|oliver|rishi|tom|eddy|reed|rocko|grandpa|ralph|albert|bruce|junior|lee|gordon|brian|christopher|eric|roger|steffan|william|liam|andrew|brandon|christopher|davis|jason|tony|connor|mitchell|prabhat|ravi|sean|luke|noah|evan|wayne)\b/i;
+const FEMALE=/\b(female|woman|zira|aria|jenny|samantha|karen|moira|tessa|fiona|victoria|susan|serena|kate|martha|catherine|allison|ava|nicky|veena|sonia|libby|hazel|heera|emma|michelle|ana|sara|jane|nancy|amber|ashley|cora|elizabeth|monica|natasha|clara|neerja|molly|maisie|emily|isla|kathy|flo|grandma|sandy|shelley|joanna|salli|kimberly|ivy|kendra)\b/i;
+function vGender(v){const n=v.name;if(/female|woman/i.test(n))return"f";if(/\bmale\b|\bman\b/i.test(n))return"m";if(MALE.test(n))return"m";if(FEMALE.test(n))return"f";return"?"}
+const ACC={"en-US":"🇺🇸 Amerikan","en-GB":"🇬🇧 İngiliz","en-AU":"🇦🇺 Avustralya","en-IN":"🇮🇳 Hint","en-CA":"🇨🇦 Kanada","en-IE":"🇮🇪 İrlanda","en-ZA":"🇿🇦 Güney Afrika","en-NZ":"🇳🇿 Yeni Zelanda","en-SG":"🇸🇬 Singapur"};
+function vAcc(v){const l=v.lang.replace("_","-");return ACC[l]||("🌐 "+l)}
+function pickVoice(){if(!("speechSynthesis" in window))return;const order=["en-US","en-GB","en-AU","en-CA","en-IE","en-NZ","en-IN","en-ZA"];
+ EN_VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>{const ia=order.indexOf(a.lang.replace("_","-")),ib=order.indexOf(b.lang.replace("_","-"));return (ia<0?99:ia)-(ib<0?99:ib)||a.name.localeCompare(b.name)});
+ const want=S&&S.set&&S.set.voice;voice=(want&&EN_VOICES.find(x=>x.voiceURI===want))||EN_VOICES.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(x.name))||EN_VOICES.find(x=>/en-US/i.test(x.lang))||EN_VOICES[0]||null;
+ try{if(route[0]==="voices"&&S)render()}catch(e){}}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function sayText(en){return en.replace(/\bsb\b/g,"somebody").replace(/\bsth\b/g,"something").replace(/\s*\/\s*/g,", ").replace(/\.\.\./g,"").replace(/[()]/g,"")}
-function speak(en,slow){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayText(en));u.lang="en-US";if(voice)u.voice=voice;u.rate=slow?.55:S.set.rate;speechSynthesis.speak(u)}
+function speak(en,slow){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayText(en));if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=slow?.55:S.set.rate;u.pitch=S.set.pitch||1;speechSynthesis.speak(u)}
 let AC;
 function tone(seq){if(!S||!S.set.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d,type])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
 const SFX={ok:()=>tone([[660,.1],[880,.16]]),bad:()=>tone([[220,.18,"square"],[160,.22,"square"]]),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.3]]),tap:()=>tone([[520,.05]]),lvl:()=>tone([[392,.12],[523,.12],[659,.12],[784,.12],[1047,.4]])};
@@ -457,13 +471,13 @@ function markWrong(id){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);s.b=1;
 /* ---------- navigation ---------- */
 let route=["home"];
 function go(...r){route=r;render();scrollTo(0,0)}
-function back(){if(route[0]==="game"&&G&&!G.done){if(!confirm("Turdan çıkmak istiyor musun? İlerlemen kaydedildi."))return}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
+function back(){if(route[0]==="voices"){go("settings");return}if(route[0]==="game"&&G&&!G.done){if(!confirm("Turdan çıkmak istiyor musun? İlerlemen kaydedildi."))return}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
 history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({},"");if(route[0]!=="home")back()});history.pushState({},"");
 
 function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<button class="chip" onclick="switchProfile()">${curProf().av||"👋"} ${esc(S.name||"Oyuncu")} <span style="opacity:.7">⇄</span></button>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:900">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
 
 function render(){app.className="r-"+(P.active&&S?route[0]:"prof");if(!P.active||!S){if(P.list.length)renderProfiles();else renderNewProfile();return}rollDay();const r=route[0];
- if(r==="home")renderHome();else if(r==="unit")renderUnit(route[1]);else if(r==="list")renderList(route[1]);else if(r==="wrong")renderWrong();else if(r==="badges")renderBadges();else if(r==="mix")renderMix();else if(r==="settings")renderSettings();else if(r==="game")G.render()}
+ if(r==="home")renderHome();else if(r==="unit")renderUnit(route[1]);else if(r==="list")renderList(route[1]);else if(r==="wrong")renderWrong();else if(r==="badges")renderBadges();else if(r==="mix")renderMix();else if(r==="voices")renderVoices();else if(r==="settings")renderSettings();else if(r==="game")G.render()}
 
 function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round((S.xp-a)/(b-a)*100);const gp=Math.min(100,Math.round(S.todayXp/S.goal*100));const wc=Object.keys(S.wrong).length;const all=[0,1,2,3,4,5,6,7,8,9];const due=dueCount(all);
  app.innerHTML=topBar()+`<div class="split"><aside><div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
@@ -516,10 +530,22 @@ function renderSettings(){app.innerHTML=topBar("Ayarlar")+`
  <div class="setrow"><div class="sp">Oyuncu değiştir<small>${P.list.length} oyuncu kayıtlı</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="switchProfile()">${curProf().av||""} ⇄</button></div>
  <div class="setrow"><div class="sp">Yedek al<small>${esc(S.name)} için ilerlemeyi indir</small></div><button class="tool" style="background:#dcfce7;color:#166534" onclick="backup()">İndir</button></div>
  <div class="setrow"><div class="sp">Yedeği geri yükle<small>Başka cihaza taşımak için</small></div><button class="tool" style="background:#dbeafe;color:#1e40af" onclick="$('#rf').click()">Yükle</button><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></div>
- <div class="setrow"><div class="sp">Sesi dene<small>${voice?esc(voice.name):"İngilizce ses bulunamadı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="speak('Welcome to Word Quest')">🔊</button></div>
+ <div class="setrow"><div class="sp">🎙️ Seslendiren<small>${voice?`${vGender(voice)==="m"?"👨 ":vGender(voice)==="f"?"👩 ":""}${esc(voice.name)} · ${vAcc(voice)}`:"İngilizce ses bulunamadı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="go('voices')">Değiştir</button></div>
  <div class="setrow"><div class="sp">İlerlemeyi sıfırla<small>${esc(S.name)} sıfırdan başlar</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="if(confirm('Bu oyuncunun tüm ilerlemesi silinsin mi? Bu geri alınamaz.')){const n=S.name;S=defState();S.name=n;save();go('home')}">Sıfırla</button></div>
  <div class="setrow"><div class="sp">Bu oyuncuyu sil<small>Profil ve ilerlemesi tamamen silinir</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="deleteProfile()">Sil</button></div>
  <p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p>`}
+let vFilter="all";
+function renderVoices(){pickVoiceList();const L=EN_VOICES.filter(v=>vFilter==="all"||vGender(v)===vFilter);const nm=EN_VOICES.filter(v=>vGender(v)==="m").length,nf=EN_VOICES.filter(v=>vGender(v)==="f").length;const pt=S.set.pitch||1;
+ app.innerHTML=topBar("Seslendiren Seç")+`<div class="empty" style="text-align:left;padding:14px 16px;margin-bottom:12px;font-size:14px">🎧 Sesler cihazının kendi İngilizce seslerinden gelir. Telefonda, tablette ve bilgisayarda farklı sesler görebilirsin. ▶ ile dinle, beğendiğini seç.</div>
+ <div class="pick" style="margin-bottom:12px"><button class="pk ${vFilter==="all"?"on":""}" onclick="vFilter='all';render()">Tümü (${EN_VOICES.length})</button><button class="pk ${vFilter==="m"?"on":""}" onclick="vFilter='m';render()">👨 Erkek (${nm})</button><button class="pk ${vFilter==="f"?"on":""}" onclick="vFilter='f';render()">👩 Kadın (${nf})</button></div>
+ <div class="list vlist">${L.length?L.map(v=>{const on=voice&&v.voiceURI===voice.voiceURI;const g=vGender(v);return `<div class="li ${on?"von":""}"><button class="sb" onclick="testVoice('${encodeURIComponent(v.voiceURI)}')">▶</button><div class="w"><b>${g==="m"?"👨 ":g==="f"?"👩 ":"🔈 "}${esc(v.name)}</b><span>${vAcc(v)}${v.localService===false?" · internet gerekir":""}</span></div><button class="tool vsel" onclick="setVoice('${encodeURIComponent(v.voiceURI)}')">${on?"✓ Seçili":"Seç"}</button></div>`}).join(""):`<div class="li"><div class="w"><b>${vFilter==="m"?"Bu cihazda erkek ses bulunamadı":"Ses bulunamadı"}</b><span>${vFilter==="m"?"Aşağıdaki 'Ses tonu' ayarıyla sesi kalınlaştırabilirsin.":"Cihazın konuşma (TTS) ayarlarından İngilizce ses paketi indirilebilir."}</span></div></div>`}</div>
+ <div class="setrow" style="margin-top:14px"><div class="sp">Ses tonu<small>${pt<.9?"Kalın":pt>1.1?"İnce":"Normal"}</small></div><div class="pick">${[[.75,"Kalın"],[1,"Normal"],[1.25,"İnce"]].map(([v,t])=>`<button class="pk pt ${Math.abs(pt-v)<.01?"on":""}" onclick="setPitch(${v})">${t}</button>`).join("")}</div></div>
+ <p class="note">Seçtiğin ses yalnızca bu oyuncu için kaydedilir.</p>`}
+function pickVoiceList(){if(!EN_VOICES.length)pickVoice()}
+function vByUri(u){u=decodeURIComponent(u);return EN_VOICES.find(v=>v.voiceURI===u)}
+function testVoice(u){const v=vByUri(u);if(!v)return;speechSynthesis.cancel();const x=new SpeechSynthesisUtterance("Hello! Let's learn new words together. Friendship, adventure, science.");x.voice=v;x.lang=v.lang;x.rate=S.set.rate;x.pitch=S.set.pitch||1;speechSynthesis.speak(x)}
+function setVoice(u){const v=vByUri(u);if(!v)return;S.set.voice=v.voiceURI;voice=v;save();testVoice(u);render()}
+function setPitch(p){S.set.pitch=p;save();render();speak("Welcome to Word Quest")}
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
 
