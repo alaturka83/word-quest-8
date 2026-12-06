@@ -1203,6 +1203,10 @@ textarea.winp{resize:vertical;font-family:inherit}
 #app.r-home .ulist{min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))!important}
 #app.r-home .urow{min-height:0}
 }
+.katool.xl{grid-column:1/-1;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;flex-direction:row;justify-content:center;gap:10px;padding:11px 12px;box-shadow:0 4px 0 #14532d}
+.katool.xl small{color:rgba(255,255,255,.88)}
+@media(max-width:640px){.katool.xl small{display:inline;font-size:10px}.katool.xl{flex-wrap:wrap;column-gap:8px}.katool.xl b{font-size:13px}}
+@media(min-width:1000px){.katool.xl{display:grid;justify-content:start;padding:12px 14px}.katool.xl b{font-size:15px;white-space:nowrap}}
 </style>
 <script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
@@ -1617,6 +1621,7 @@ function renderWordsAdmin(){if(!adminOk){go("settings");return}
   :`<div class="kastat ok"><span class="kasi">✅</span><div class="kast"><b>Liste güncel</b><small>${W.length} kelime · herkes aynı listeyi görüyor</small></div></div>`;
  const tool=(ic,t,sub,fn,cls)=>`<button class="katool${cls?" "+cls:""}" onclick="${fn}"><span>${ic}</span><b>${t}</b><small>${sub}</small></button>`;
  const tools=`<section class="kacard katools"><h3>🧰 Araçlar</h3><div class="katgrid">
+  ${tool("📊","Excel olarak indir","Tüm kelimeler ve anlamları · .xlsx","exportExcel()","xl")}
   ${tool("💾","Yedek indir","Listenin kopyası","exportWords()")}
   ${tool("📂","Dosya yükle","kelimeler.json","$('#wf').click()")}
   ${tool("🔑","PIN değiştir","Giriş şifresi","changePin()")}
@@ -1645,6 +1650,61 @@ function admFill(){const el=$("#karows");if(!el)return;const q=admQ.trim();const
  document.querySelectorAll(".kasort button").forEach((b,i)=>b.classList.toggle("on",(i===0)===(admSort==="new")));
  const c=$("#kacnt");if(c)c.textContent=`${all.length} kelime${q||admF!=="all"?` · ${L.length} gösteriliyor`:""}`;
  el.innerHTML=L.length?L.map(w=>`<button class="karow" onclick="admOpenEdit('${w.id}')"><div class="kawt"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${w.ex?'<em class="kaex" title="Örnek cümlesi var">✍️</em>':""}${/-n/.test(w.id)?'<em class="kanew">yeni</em>':""}<i>✎</i></button>`).join(""):`<div class="kaempty">🔍 Kelime bulunamadı</div>`}
+
+/* ---------- Excel (.xlsx) dışa aktarma ---------- */
+let XLlib=null;
+function loadExcelJS(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(XLlib)return XLlib;
+ XLlib=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";sc.onload=()=>ok(window.ExcelJS);sc.onerror=()=>{XLlib=null;no()};document.head.appendChild(sc)});return XLlib}
+async function exportExcel(){if(window._xlBusy)return;window._xlBusy=1;toast("📊 Excel hazırlanıyor…",1500);
+ try{const EJ=await loadExcelJS();const wb=new EJ.Workbook();wb.creator="Word Quest 8";wb.created=new Date();
+  const hex=c=>"FF"+c.replace("#","").toUpperCase();const light=(c,a)=>{const n=parseInt(c.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.round(x+(255-x)*a).toString(16).padStart(2,"0");return "FF"+(m(r)+m(g)+m(b)).toUpperCase()};
+  const PUR="#6D28D9",DARK="#1E1B4B";const thin={style:"thin",color:{argb:"FFD9D3EE"}};const border={top:thin,left:thin,bottom:thin,right:thin};
+  const date=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  const plain=x=>(x||"").replace(/\[|\]/g,"");
+  const units=UNITS.map((U,i)=>({U,i,L:W.filter(w=>w.u===i).slice().sort((a,b)=>a.en.localeCompare(b.en,"en"))}));
+  function titleBlock(ws,cols,title,sub,color){ws.mergeCells(1,1,1,cols);ws.mergeCells(2,1,2,cols);
+   const t=ws.getCell(1,1);t.value=title;t.font={name:"Calibri",size:18,bold:true,color:{argb:"FFFFFFFF"}};t.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(color)}};t.alignment={vertical:"middle",horizontal:"left",indent:1};ws.getRow(1).height=34;
+   const u=ws.getCell(2,1);u.value=sub;u.font={name:"Calibri",size:11,italic:true,color:{argb:"FF4B5563"}};u.fill={type:"pattern",pattern:"solid",fgColor:{argb:light(color,.85)}};u.alignment={vertical:"middle",indent:1};ws.getRow(2).height=22;ws.getRow(3).height=8}
+  function header(ws,row,names,color){const r=ws.getRow(row);names.forEach((n,k)=>{const c=r.getCell(k+1);c.value=n;c.font={name:"Calibri",size:11,bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(color)}};c.alignment={vertical:"middle",horizontal:"center",wrapText:true};c.border={top:{style:"medium",color:{argb:hex(color)}},bottom:{style:"medium",color:{argb:hex(DARK)}},left:thin,right:thin}});r.height=26}
+  function body(ws,row,vals,band,opts){const r=ws.getRow(row);vals.forEach((v,k)=>{const c=r.getCell(k+1);c.value=v;c.border=border;c.font={name:"Calibri",size:11,color:{argb:"FF1F2937"},...(opts.bold&&opts.bold.includes(k)?{bold:true}:{})};c.alignment={vertical:"middle",wrapText:true,horizontal:opts.center&&opts.center.includes(k)?"center":"left"};if(band)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF7F5FF"}}});return r}
+  const setup=(ws,hdrRow,cols,land)=>{ws.views=[{state:"frozen",ySplit:hdrRow,showGridLines:false}];ws.autoFilter={from:{row:hdrRow,column:1},to:{row:hdrRow,column:cols}};
+   ws.pageSetup={paperSize:9,orientation:land?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2},printTitlesRow:`${hdrRow}:${hdrRow}`};
+   ws.headerFooter={oddFooter:"&L&8Word Quest 8 · Kelime Listesi&R&8Sayfa &P / &N"}};
+  // Özet
+  const so=wb.addWorksheet("Özet",{properties:{tabColor:{argb:hex(PUR)}}});so.columns=[{width:8},{width:6},{width:24},{width:22},{width:14},{width:16},{width:16}];
+  titleBlock(so,7,"📚 Word Quest 8 · 8. Sınıf İngilizce Kelime Listesi",`Toplam ${W.length} kelime · 10 ünite · Hazırlanma: ${date}`,PUR);
+  header(so,4,["Ünite","","İngilizce Adı","Türkçe Adı","Kelime","Örnek cümleli","Cümle oranı"],PUR);so.mergeCells(4,1,4,2);
+  units.forEach(({U,i,L},k)=>{const rr=5+k;const ex=L.filter(w=>w.ex).length;const r=body(so,rr,[i+1,U.e,U.n,U.tr,L.length,ex,null],k%2,{center:[0,1,4,5,6],bold:[2]});
+   r.getCell(7).value={formula:`IF(E${rr}=0,0,F${rr}/E${rr})`};r.getCell(7).numFmt="0%";
+   const nc=r.getCell(1);nc.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(U.c[0])}};nc.font={bold:true,color:{argb:"FFFFFFFF"},size:12};
+   r.getCell(3).value={text:U.n,hyperlink:`#'${(i+1)+" "+U.n}'!A1`};r.getCell(3).font={bold:true,color:{argb:hex(U.c[1])},underline:false};r.height=22});
+  const tr=15;const t=body(so,tr,["TOPLAM","","","",null,null,null],false,{center:[4,5,6],bold:[0,4,5,6]});so.mergeCells(tr,1,tr,4);
+  t.getCell(5).value={formula:"SUM(E5:E14)"};t.getCell(6).value={formula:"SUM(F5:F14)"};t.getCell(7).value={formula:"IF(E15=0,0,F15/E15)"};t.getCell(7).numFmt="0%";
+  for(let k=1;k<=7;k++){const c=t.getCell(k);c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFEDE9FE"}};c.font={bold:true,size:12,color:{argb:hex(DARK)}};c.border={...border,top:{style:"medium",color:{argb:hex(PUR)}}}}t.height=24;
+  so.getCell("A17").value="ℹ️ Ünite adına tıklayınca o ünitenin sayfası açılır. Tüm kelimeler tek listede “Tüm Kelimeler” sayfasındadır.";so.getCell("A17").font={italic:true,size:10,color:{argb:"FF6B7280"}};so.mergeCells("A17:G17");
+  so.views=[{showGridLines:false}];so.pageSetup={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:1};
+  // Tüm kelimeler
+  const sa=wb.addWorksheet("Tüm Kelimeler",{properties:{tabColor:{argb:"FF0EA5E9"}}});sa.columns=[{width:7},{width:9},{width:20},{width:30},{width:34},{width:48},{width:44}];
+  titleBlock(sa,7,"Tüm Kelimeler ve Anlamları",`${W.length} kelime · ünite sırasına ve alfabeye göre · ${date}`,"#0369A1");
+  header(sa,4,["No","Ünite","Ünite Adı","İngilizce","Türkçe Anlamı","Örnek Cümle","Cümlenin Türkçesi"],"#0369A1");
+  let rn=5,no=1;units.forEach(({U,i,L})=>L.forEach((w,k)=>{const r=body(sa,rn,[no++,i+1,U.n,w.en,w.tr,plain(w.ex),w.exTr||""],rn%2===0,{center:[0,1],bold:[3]});
+   const uc=r.getCell(2);uc.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(U.c[0])}};uc.font={bold:true,color:{argb:"FFFFFFFF"}};
+   r.getCell(3).font={color:{argb:hex(U.c[1])},bold:true};r.getCell(6).font={italic:true,color:{argb:"FF4B5563"}};r.getCell(7).font={italic:true,color:{argb:"FF6B7280"}};
+   if(k===L.length-1)for(let c=1;c<=7;c++)r.getCell(c).border={...border,bottom:{style:"medium",color:{argb:hex(U.c[0])}}};rn++}));
+  setup(sa,4,7,true);
+  // Ünite sayfaları
+  units.forEach(({U,i,L})=>{const ws=wb.addWorksheet(`${i+1} ${U.n}`.slice(0,31),{properties:{tabColor:{argb:hex(U.c[0])}}});ws.columns=[{width:7},{width:30},{width:34},{width:50},{width:46}];
+   titleBlock(ws,5,`${U.e}  ${i+1}. Ünite · ${U.n} (${U.tr})`,`${L.length} kelime · alfabetik sıra · ${date}`,U.c[1]);
+   header(ws,4,["No","İngilizce","Türkçe Anlamı","Örnek Cümle","Cümlenin Türkçesi"],U.c[0]);
+   L.forEach((w,k)=>{const r=body(ws,5+k,[k+1,w.en,w.tr,plain(w.ex),w.exTr||""],k%2===1,{center:[0],bold:[1]});r.getCell(4).font={italic:true,color:{argb:"FF4B5563"}};r.getCell(5).font={italic:true,color:{argb:"FF6B7280"}};
+    if(k%2===1)for(let c=1;c<=5;c++)r.getCell(c).fill={type:"pattern",pattern:"solid",fgColor:{argb:light(U.c[0],.9)}}});
+   const back=ws.getCell(L.length+6,1);back.value={text:"← Özet sayfasına dön",hyperlink:"#'Özet'!A1"};back.font={color:{argb:hex(PUR)},underline:true,size:10};ws.mergeCells(L.length+6,1,L.length+6,3);
+   setup(ws,4,5,true)});
+  const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Word-Quest-8-Kelime-Listesi-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("✅ Excel indirildi");SFX.ok()}
+ catch(e){console.error(e);toast("❌ Excel hazırlanamadı. İnternet bağlantını kontrol edip tekrar dene.",3200)}
+ finally{window._xlBusy=0}}
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
 
