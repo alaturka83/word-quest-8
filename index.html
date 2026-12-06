@@ -192,6 +192,77 @@ h1,h2,h3{margin:0}
 .empty .e{font-size:48px}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 .note{font-size:12px;opacity:.75;text-align:center;margin-top:18px}
+
+.mt{display:flex;flex-direction:column;gap:2px}
+.split>aside,.split>main{min-width:0}
+/* ---- compact phone ---- */
+@media(max-width:640px){
+ #app{padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+ .top{margin-bottom:10px;gap:6px}.chip{padding:6px 10px;font-size:13px}.iconbtn{width:38px;height:38px;font-size:19px;border-radius:12px}
+ .hero{padding:12px 14px;border-radius:20px}.hero h2{font-size:18px}.hero .sub{font-size:12px}
+ .lvl{margin-top:8px;gap:10px}.lvlbadge{width:40px;height:40px;font-size:18px;border-radius:12px}
+ .goal{margin-top:8px;gap:6px}.goalbox{padding:6px 8px;border-radius:12px}.goalbox b{font-size:15px}.goalbox small{font-size:10px}
+ .sect{margin:14px 2px 8px;font-size:15px}
+ .quick{gap:8px}.qbtn{padding:9px 10px;font-size:13px;border-radius:16px;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.18)}.qbtn span{font-size:20px}.qbtn small{font-size:10px}
+ .units{grid-template-columns:repeat(3,1fr);gap:8px}
+ .unit{min-height:0;padding:9px 9px 10px;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+ .unit .em{font-size:20px}.unit .no{font-size:9px;margin-top:2px}.unit .nm{font-size:12px}.unit .nm+div{font-size:9px!important;margin-bottom:6px!important}
+ .unit .pc{font-size:10px;padding:2px 6px;right:7px;top:7px}.unit .bar{height:5px}
+ .uhead{padding:12px 14px;border-radius:20px}.uhead h2{font-size:19px}.uhead .row>div:first-child{font-size:32px!important}
+ .stats3{margin-top:8px;gap:6px}.stats3 div{padding:5px;border-radius:10px}.stats3 b{font-size:15px}.stats3 small{font-size:9px}
+ .modes{gap:8px}
+ .mode{flex-direction:row;align-items:center;min-height:0;padding:9px 10px;gap:8px;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+ .mode .ic{width:36px;height:36px;font-size:20px;border-radius:10px;flex:none}.mode b{font-size:13px;margin:0;line-height:1.15}.mode small{font-size:10px}
+ .bigbtn{margin-top:10px;padding:13px;font-size:16px}
+ .gtop{margin-bottom:10px}.gbar{height:12px}
+ .qcard{padding:14px 14px;border-radius:22px}.qword{font-size:26px;margin:6px 0 2px}.qtr{font-size:19px;margin:4px 0}.qlabel{font-size:11px}
+ .say{padding:7px 12px;font-size:13px}
+ .opts{gap:8px;margin-top:10px}.opt{padding:12px 14px;font-size:16px;border-radius:14px}
+ .tf{margin-top:10px;gap:8px}.tfb{padding:14px 8px;font-size:18px;border-radius:18px}
+ .feedback{margin-top:10px;padding:10px 12px;gap:8px}.feedback .t{font-size:13px}.next{padding:11px 14px;font-size:15px}
+ .flip{height:230px}.face{border-radius:22px;padding:14px}.rate{margin-top:10px;gap:8px}.rate button{padding:10px 4px;font-size:13px}
+ .mgrid{gap:7px}.tile{min-height:50px;font-size:13px;padding:8px 6px;border-radius:12px}
+ .slots{margin:10px 0 4px;gap:4px}.slot{width:28px;height:38px;font-size:19px}.letters{gap:6px;margin-top:10px}.lt{width:42px;height:46px;font-size:21px;border-radius:12px}
+ .tools{margin-top:10px}.tool{padding:8px 12px;font-size:14px}
+ .mic{width:84px;height:84px;font-size:36px;margin:10px auto 4px}
+ .res{padding-top:6px}.res .pop{font-size:52px!important}.stars{font-size:42px;margin:4px 0}.resgrid{margin:10px 0;gap:8px}.resgrid b{font-size:22px}
+ .li{padding:9px 12px}.li .w b{font-size:15px}.li .w span{font-size:13px}.li .sb{width:34px;height:34px}
+ .badges{gap:8px}.bdg{padding:10px 4px}.bdg .e{font-size:28px}
+ .setrow{padding:11px 12px;margin-bottom:8px}
+}
+/* ---- desktop / landscape ---- */
+@media(min-width:1000px){
+ #app{max-width:1280px;padding:22px 32px 32px}
+ .split{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:start}
+ .split>aside{position:sticky;top:20px}
+ .split>main>.sect:first-child,.split>aside>.sect{margin-top:4px}
+ .r-home .units{grid-template-columns:repeat(5,1fr)}
+ .r-home .unit{min-height:150px}
+ .r-home .quick{grid-template-columns:1fr 1fr}
+ .r-unit .modes{grid-template-columns:repeat(3,1fr)}
+ .r-unit .mode{min-height:150px}
+ .r-list,.r-wrong,.r-settings,.r-mix,.r-badges,.r-res,.r-prof{max-width:980px!important}
+ .r-badges .badges,.r-prof .badges{grid-template-columns:repeat(5,1fr)}
+ .r-res{max-width:760px!important}
+ .r-list .list,.r-wrong .list{display:grid;grid-template-columns:1fr 1fr}
+ .r-list .li,.r-wrong .li{border-right:1px solid #eee}
+ .r-mix .modes{grid-template-columns:repeat(4,1fr)}
+ #app.r-game{max-width:1180px;display:grid;grid-template-columns:1.05fr 1fr;column-gap:30px;align-items:start;align-content:start}
+ #app.r-game>*{grid-column:2;min-width:0}
+ #app.r-game>.gtop{grid-column:1/-1}
+ #app.r-game>.qcard,#app.r-game>.flip{grid-column:1;grid-row:2/span 8}
+ #app.r-game>.mrow,#app.r-game>.mgrid,#app.r-game>.note{grid-column:1/-1}
+ #app.r-game>.opts,#app.r-game>.tf,#app.r-game>.rate,#app.r-game>.letters,#app.r-game>#flipb{margin-top:0}
+ #app.r-game .qcard{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ #app.r-game .qword{font-size:44px}
+ #app.r-game .flip{height:380px}
+ #app.r-game .mgrid{grid-template-columns:repeat(4,1fr);gap:12px}
+ #app.r-game .tile{min-height:80px;font-size:17px}
+ #app.r-game .rate{grid-template-columns:1fr}
+ #app.r-game .rate button{padding:18px}
+ #app.r-game .opt{padding:18px 20px}
+ #app.r-game .tfb{padding:40px 10px;font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -326,11 +397,11 @@ history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({
 
 function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<button class="chip" onclick="switchProfile()">${curProf().av||"👋"} ${esc(S.name||"Oyuncu")} <span style="opacity:.7">⇄</span></button>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:900">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
 
-function render(){if(!P.active||!S){if(P.list.length)renderProfiles();else renderNewProfile();return}rollDay();const r=route[0];
+function render(){app.className="r-"+(P.active&&S?route[0]:"prof");if(!P.active||!S){if(P.list.length)renderProfiles();else renderNewProfile();return}rollDay();const r=route[0];
  if(r==="home")renderHome();else if(r==="unit")renderUnit(route[1]);else if(r==="list")renderList(route[1]);else if(r==="wrong")renderWrong();else if(r==="badges")renderBadges();else if(r==="mix")renderMix();else if(r==="settings")renderSettings();else if(r==="game")G.render()}
 
 function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round((S.xp-a)/(b-a)*100);const gp=Math.min(100,Math.round(S.todayXp/S.goal*100));const wc=Object.keys(S.wrong).length;const all=[0,1,2,3,4,5,6,7,8,9];const due=dueCount(all);
- app.innerHTML=topBar()+`<div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
+ app.innerHTML=topBar()+`<div class="split"><aside><div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
  <div class="lvl"><div class="lvlbadge">${n}</div><div class="sp"><div class="row" style="justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px"><span>${TITLES[Math.min(n-1,TITLES.length-1)]}</span><span>${S.xp-a} / ${b-a} XP</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>
  <div class="goal"><div class="goalbox"><small>Günlük hedef</small><b>${S.todayXp}/${S.goal}</b><div class="bar" style="height:8px;margin-top:6px"><i style="width:${gp}%"></i></div></div><div class="goalbox"><small>Öğrenilen kelime</small><b>${learnedCount()}</b><small>/ ${W.length}</small></div><div class="goalbox"><small>Seri</small><b>🔥 ${S.streak}</b><small>gün</small></div></div></div>
  <div class="sect">⚡ Hızlı Başla</div>
@@ -340,16 +411,15 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
   <button class="qbtn" style="${grad(["#0ea5e9","#0369a1"])}" onclick="startGame('kart',all,['home'])"><span>🃏</span><div>Günün Kartları<small>${due} tekrar · yeni kelimeler</small></div></button>
   <button class="qbtn" style="${grad(["#10b981","#047857"])}" onclick="go('badges')"><span>🏅</span><div>Rozetlerim<small>${Object.keys(S.badges).length}/${BADGES.length} kazanıldı</small></div></button>
  </div>
- <div class="sect">📚 Üniteler</div>
+ </aside><main><div class="sect">📚 Üniteler</div>
  <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div><div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
- <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p>`}
+ <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p></main></div>`}
 
-function modeTiles(units,from){return `<div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><b>${m.t}</b><small>${m.d}</small></button>`).join("")}</div>`}
+function modeTiles(units,from){return `<div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${m.d}</small></div></button>`).join("")}</div>`}
 function renderUnit(u){u=+u;const U=UNITS[u],L=W.filter(w=>w.u===u),p=unitPct(u);
- app.innerHTML=topBar()+`<div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:800;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div></div>
+ app.innerHTML=topBar()+`<div class="split"><aside><div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:800;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div></div>
  <div class="stats3"><div><b>${L.length}</b><small>kelime</small></div><div><b>${learnedCount(u)}</b><small>öğrenildi</small></div><div><b>${dueCount([u])}</b><small>tekrar zamanı</small></div><div><b>${p}%</b><small>ilerleme</small></div></div></div>
- <div class="sect">🎮 Çalışma Modları</div>${modeTiles([u],["unit",u])}
- <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button>`}
+ <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button></aside><main><div class="sect">🎮 Çalışma Modları</div>${modeTiles([u],["unit",u])}</main></div>`}
 
 function lvlBar(id){const b=box(id);return `<div class="lvl5">${[1,2,3,4,5].map(i=>`<i class="${b>=i?"on":""}"></i>`).join("")}</div>`}
 function wordRow(w){return `<div class="li"><button class="sb" onclick="speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")})">🔊</button><div class="w"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${lvlBar(w.id)}</div>`}
@@ -405,7 +475,7 @@ function right(id){G.ok++;G.combo++;G.best=Math.max(G.best,G.combo);S.st.combo=M
 function wrong(id){G.bad++;G.combo=0;markWrong(id);if(!G.missed.includes(id))G.missed.push(id);SFX.bad();buzz([60,40,60])}
 function fb(ok,w,extra){return `<div class="feedback ${ok?"ok":"bad"}"><div style="font-size:30px">${ok?["🎉","🌟","💪","😎","🚀"][Math.random()*5|0]:"😬"}</div><div class="t">${ok?["Harika!","Süper!","Doğru!","Mükemmel!","Bravo!"][Math.random()*5|0]:"Doğrusu:"}<br><span style="font-weight:700">${esc(w.en)} = ${esc(w.tr)}</span>${extra||""}</div><button class="next" onclick="nextQ()">Devam ➜</button></div>`}
 function nextQ(){G.i++;if(G.i>=G.total)finish();else G.render()}
-function finish(){G.done=true;const acc=G.ok+G.bad?G.ok/(G.ok+G.bad):1;const stars=acc>=.9?3:acc>=.7?2:acc>=.4?1:0;const bonus=stars*5;G.xp+=bonus;addXp(G.xp);award("first");if(G.bad===0&&G.ok>=5)award("perfect");if(G.mode==="esles"&&G.bad<=2&&(Date.now()-G.t0)/1000<40*G.total)award("fast");
+function finish(){G.done=true;app.className="r-res";const acc=G.ok+G.bad?G.ok/(G.ok+G.bad):1;const stars=acc>=.9?3:acc>=.7?2:acc>=.4?1:0;const bonus=stars*5;G.xp+=bonus;addXp(G.xp);award("first");if(G.bad===0&&G.ok>=5)award("perfect");if(G.mode==="esles"&&G.bad<=2&&(Date.now()-G.t0)/1000<40*G.total)award("fast");
  if(stars>=2){SFX.win();confetti(stars===3?160:80)}
  const msg=["Pes etmek yok, tekrar dene! 💪","İyi başlangıç! 👍","Çok iyi! 🌟","Muhteşem! 🏆"][stars];
  app.innerHTML=`<div class="res"><div style="font-size:70px" class="pop">${["😅","🙂","😃","🤩"][stars]}</div><h2 style="font-size:28px;font-weight:900">${msg}</h2><div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?"":"off"}">⭐</span>`).join("")}</div>
@@ -455,7 +525,7 @@ function pickListen(k,el){$("#reveal").textContent=G.cur.w.en;$("#reveal").style
 
 /* --- matching --- */
 MODEFN.esles=()=>{const board=G.boards[G.i];const en=shuf(board),tr=shuf(board);G.cur={board,left:board.length,sel:null,mist:0};
- app.innerHTML=gameTop()+`<div class="row" style="margin-bottom:12px;font-weight:800"><span>🧩 Tahta ${G.i+1}/${G.total}</span><div class="sp"></div><span class="timer" id="tm">⏱️ 0</span></div><div class="mgrid" id="mg">${en.map((w,k)=>`<button class="tile en" data-id="${w.id}" data-s="en">${esc(w.en)}</button><button class="tile" data-id="${tr[k].id}" data-s="tr">${esc(tr[k].tr)}</button>`).join("")}</div><p class="note">İngilizce kelimeye dokun, sonra Türkçe anlamını bul</p>`;
+ app.innerHTML=gameTop()+`<div class="row mrow" style="margin-bottom:12px;font-weight:800"><span>🧩 Tahta ${G.i+1}/${G.total}</span><div class="sp"></div><span class="timer" id="tm">⏱️ 0</span></div><div class="mgrid" id="mg">${en.map((w,k)=>`<button class="tile en" data-id="${w.id}" data-s="en">${esc(w.en)}</button><button class="tile" data-id="${tr[k].id}" data-s="tr">${esc(tr[k].tr)}</button>`).join("")}</div><p class="note">İngilizce kelimeye dokun, sonra Türkçe anlamını bul</p>`;
  $("#mg").onclick=e=>{const t=e.target.closest(".tile");if(t)tapTile(t)};
  clearInterval(G.tmr);const t0=Date.now();G.tmr=setInterval(()=>{const el=$("#tm");if(!el){clearInterval(G.tmr);return}el.textContent="⏱️ "+Math.floor((Date.now()-t0)/1000)},500)};
 function tapTile(t){const c=G.cur;if(t.dataset.s==="en")speak(BYID[t.dataset.id].en);
