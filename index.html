@@ -940,6 +940,111 @@ textarea.winp{resize:vertical;font-family:inherit}
 .stpad{padding:0 14px 14px}.stsub{padding:10px 14px 14px}
 }
 @media(min-width:641px) and (max-width:999px){.sttabs button{font-size:16px;padding:10px 4px}.sttabs button span{font-size:26px}.stseg button{font-size:16px;padding:12px 4px}}
+
+/* --- ünite sayfası: telefon/tablet tek ekran --- */
+.uhl,.dmini{display:none}
+.drow{cursor:pointer;border-radius:10px}.drow:hover{background:rgba(255,255,255,.06)}
+@media(max-width:999px){
+#app.r-unit{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.r-unit .top{margin-bottom:8px}
+.r-unit .split{flex:1;display:flex;flex-direction:column}
+.r-unit .split>aside{display:flex;flex-direction:column;gap:8px}
+.r-unit .split>main{flex:1;display:flex;flex-direction:column}
+.r-unit .bigbtn{display:none}
+.r-unit .uhead{margin:0;padding:12px 14px}.r-unit .uhead .row{align-items:center}
+.uhl{display:flex;flex-direction:column;align-items:center;gap:1px;margin-left:auto;background:#fff;color:#4c1d95;border-radius:14px;padding:7px 12px;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none}
+.uhl span{font-size:11px}
+.dmini{display:block;background:rgba(255,255,255,.1);border-radius:18px;padding:9px 12px}
+.dmh{font-size:13px;font-weight:700;opacity:.9;margin-bottom:6px}
+.dmbar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.15);gap:2px}.dmbar i{display:block;height:100%}
+.dmleg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.dmleg button{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;background:rgba(0,0,0,.15);border-radius:10px;padding:5px 4px;font:inherit;flex-wrap:wrap}
+.dmleg i{width:9px;height:9px;border-radius:50%;flex:none}.dmleg b{font-size:14px}.dmleg small{font-size:10.5px;opacity:.9;font-weight:600}
+.r-unit .mgh{margin:10px 2px 6px}
+.r-unit .modes{display:grid;gap:8px}
+.r-unit .modes.mg7{flex:7 1 0;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:1fr}
+.r-unit .modes.mg7>.mode{grid-column:span 3}.r-unit .modes.mg7>.mode:nth-child(n+5){grid-column:span 4}
+.r-unit .modes.mg5{flex:7 1 0;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
+.r-unit .modes.mg5>.mode{grid-column:span 2}.r-unit .modes.mg5>.mode:nth-child(n+4){grid-column:span 3}
+.r-unit .modes.mg1{grid-template-columns:1fr}
+.r-unit .mode{flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:8px 6px;gap:4px;border-radius:16px}
+.r-unit .mode .ic{width:34px;height:34px;font-size:19px;border-radius:10px;flex:none}
+.r-unit .mode b{font-size:12.5px;line-height:1.15;margin:0}
+.r-unit .mode small{display:none}
+.r-unit .mg1 .mode{flex-direction:row;min-height:0;padding:8px 12px;gap:10px}
+.r-unit .mg1 .mode .mt{text-align:left}
+}
+@media(min-width:641px) and (max-width:999px){
+.r-unit .uhead{padding:16px 20px}.r-unit .uhead h2{font-size:24px}
+.uhl{font-size:24px;padding:9px 16px}.uhl span{font-size:13px}
+.dmini{padding:12px 16px}.dmh{font-size:14px}.dmleg b{font-size:16px}.dmleg small{font-size:12px}.dmleg button{padding:7px 4px}
+.r-unit .mgh{font-size:14px;margin:12px 4px 8px}
+.r-unit .modes{gap:12px}
+.r-unit .mode{min-height:96px;padding:12px 10px;gap:6px;border-radius:20px}
+.r-unit .mode .ic{width:50px;height:50px;font-size:28px;border-radius:14px}
+.r-unit .mode b{font-size:16px}
+.r-unit .mode small{display:block;font-size:12px}
+.r-unit .mg1 .mode{min-height:0;padding:12px 16px}
+}
+@media(max-width:640px) and (max-height:700px){.dmh{display:none}.r-unit .stats3 small{font-size:8px}.r-unit .mode{min-height:54px}}
+
+/* --- kelime listesi --- */
+.lsplit{display:flex;flex-direction:column;gap:10px}
+.lside{display:flex;flex-direction:column;gap:10px}
+.lhead{display:flex;align-items:center;gap:12px;border-radius:20px;padding:12px 14px;color:#fff;box-shadow:var(--sh)}
+.lem{font-size:36px;line-height:1}.lht{flex:1;min-width:0;display:flex;flex-direction:column}.lht small{font-size:11px;font-weight:700;opacity:.85;color:#fff}.lht b{font-size:19px;line-height:1.15}.lht em{font-style:normal;font-size:13px;opacity:.9;font-weight:600}
+.lcnt{background:rgba(0,0,0,.18);border-radius:14px;padding:6px 12px;text-align:center;line-height:1.1}.lcnt b{display:block;font-size:20px}.lcnt small{font-size:10px;font-weight:600;opacity:.9;color:#fff}
+.lacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lacts button{color:#fff;border-radius:16px;padding:11px 8px;font:inherit;font-weight:800;font-size:15px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.lstick{position:sticky;top:0;z-index:4;display:flex;flex-direction:column;gap:8px;padding:8px;background:rgba(30,20,80,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 18px 18px;margin:-8px -8px 0}
+.lstick .search{margin:0}
+.lfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.lfil::-webkit-scrollbar{display:none}
+.lf{flex:none;display:flex;align-items:center;gap:5px;border-radius:99px;padding:7px 12px;font:inherit;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);color:#fff;border:2px solid transparent;white-space:nowrap}
+.lf b{background:rgba(0,0,0,.2);border-radius:99px;padding:1px 7px;font-size:11.5px}
+.lf.on{background:#fff;color:var(--ink);border-color:var(--fc)}.lf.on b{background:var(--fc);color:#fff}
+.lhint{display:none}
+.lgrid{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:grid;grid-template-columns:1fr}
+.wc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-bottom:1px solid #f0eef6;background:#fff;color:var(--ink);text-align:left;font:inherit;width:100%;min-width:0}
+.wc:active{background:#f5f3ff}
+.wsb{width:36px;height:36px;border-radius:11px;background:#ede9fe;display:grid;place-items:center;font-size:17px;flex:none}
+.ww{flex:1;min-width:0;display:flex;flex-direction:column}.ww b{font-size:15.5px;line-height:1.2}.ww small{color:var(--mut);font-size:13px;line-height:1.25}
+.lempty{padding:28px 16px;text-align:center;color:var(--mut);font-weight:600;grid-column:1/-1}
+@media(min-width:641px) and (max-width:999px){
+#app.r-list{max-width:900px}
+.lhead{padding:16px 20px}.lem{font-size:44px}.lht b{font-size:24px}
+.lacts button{font-size:16px;padding:14px}
+.lf{font-size:14px;padding:9px 14px}
+.lgrid{grid-template-columns:1fr 1fr}.wc{border-right:1px solid #f0eef6;padding:12px 14px}
+.ww b{font-size:17px}.ww small{font-size:14px}
+}
+@media(min-width:1000px){
+#app.r-list{max-width:1640px!important}
+.lsplit{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+.lside{position:sticky;top:20px}
+.lhead{flex-wrap:wrap;padding:18px}.lem{font-size:46px}.lht b{font-size:24px}
+.lstick{position:static;background:none;margin:0;padding:0}
+.lfil{flex-direction:column;overflow:visible;background:rgba(255,255,255,.08);border-radius:18px;padding:8px;gap:4px}
+.lf{border-radius:12px;padding:9px 12px;font-size:14px;justify-content:flex-start}.lf span{width:22px;text-align:center}.lf b{margin-left:auto;font-size:12.5px}
+.lf:hover:not(.on){background:rgba(255,255,255,.16)}
+.lhint{display:block;font-size:12.5px;opacity:.8;line-height:1.45;margin:0 4px}
+.lgrid{background:none;box-shadow:none;border-radius:0;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.wc{border:0;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:12px;cursor:pointer}
+.wc:hover{background:#faf8ff}
+.wc .lvl5{flex-direction:column-reverse;gap:2px}.wc .lvl5 i{width:14px;height:4px}
+}
+@media(max-width:640px){
+#app.r-unit{padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.r-unit .uhead{padding:10px 12px}.r-unit .stats3{margin-top:8px}.r-unit .stats3 div{padding:4px}
+.dmini{padding:8px 10px}.dmh{display:inline;font-size:12px;margin:0}.dmini{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}.dmleg{grid-column:1/-1}
+.dmleg button{flex-direction:column;gap:0;padding:3px 2px;line-height:1.1}.dmleg i{display:none}.dmleg b{font-size:13px}.dmleg small{font-size:9.5px}
+.dmleg button b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dc);margin-right:4px;vertical-align:1px}
+.r-unit .mgh{margin:8px 2px 5px}
+.r-unit .modes{gap:6px}
+.r-unit .mode{min-height:56px;padding:6px 4px;gap:3px;border-radius:14px}
+.r-unit .mode .ic{width:28px;height:28px;font-size:16px;border-radius:9px}
+.r-unit .mode b{font-size:11.5px}
+.r-unit .mg1 .mode{padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -1110,7 +1215,7 @@ function askConfirm(o){return new Promise(res=>{const m=document.createElement("
  const done=v=>{m.classList.add("out");setTimeout(()=>m.remove(),180);document.removeEventListener("keydown",kd);res(v)};const kd=e=>{if(e.key==="Escape")done(false);if(e.key==="Enter")done(true)};
  m.querySelector(".cno").onclick=()=>done(false);m.querySelector(".cyes").onclick=()=>done(true);m.onclick=e=>{if(e.target===m)done(false)};document.addEventListener("keydown",kd);document.body.appendChild(m);SFX.tap();buzz(15)})}
 function go(...r){stopSpeech();route=r;render();scrollTo(0,0)}
-async function back(){stopSpeech();if(document.querySelector(".cmodal"))return;const zz=document.querySelector(".exzoom");if(zz){zz.remove();return}if(route[0]==="exam"&&EX){const gid=EX.gid;if(EX.retry){if(!await askConfirm({icon:"🚪",title:"Tekrar çözümden çıkılsın mı?",text:"Bu tekrar çözüm kaydedilmez.",no:"Devam et 💪",yes:"Çık"}))return}else{if(!await askConfirm({icon:"⏸️",title:"Denemeye ara mı veriyorsun?",text:"Cevapların kaydedildi. Deneme Merkezi'nden <b>kaldığın yerden devam</b> edebilirsin."+(EX.mode==="exam"?"<br>⏱️ Süren de durdurulur.":""),no:"Devam et 💪",yes:"Ara ver"}))return;exPersist()}clearInterval(exTimer);EX=null;go("exgroup",gid);return}if(route[0]==="exres"){go("exgroup",(exById(route[1])||{g:{id:""}}).g.id);return}if(route[0]==="exams"){go("home");return}if(route[0]==="voices"||route[0]==="words"){go("settings");return}if(route[0]==="game"&&G&&!G.done){const left=G.total-G.i;if(!await askConfirm({icon:"🚪",title:"Turdan çıkmak istiyor musun?",text:`Şu ana kadarki ilerlemen kaydedildi.${left>0?`<br>Bitirmene <b>${left}</b> adım kaldı; bitirirsen ekstra XP kazanırsın!`:""}`,no:"Devam et 💪",yes:"Çık"}))return;if(G)G.done=true}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
+async function back(){stopSpeech();if(document.querySelector(".cmodal"))return;const zz=document.querySelector(".exzoom");if(zz){zz.remove();return}if(route[0]==="exam"&&EX){const gid=EX.gid;if(EX.retry){if(!await askConfirm({icon:"🚪",title:"Tekrar çözümden çıkılsın mı?",text:"Bu tekrar çözüm kaydedilmez.",no:"Devam et 💪",yes:"Çık"}))return}else{if(!await askConfirm({icon:"⏸️",title:"Denemeye ara mı veriyorsun?",text:"Cevapların kaydedildi. Deneme Merkezi'nden <b>kaldığın yerden devam</b> edebilirsin."+(EX.mode==="exam"?"<br>⏱️ Süren de durdurulur.":""),no:"Devam et 💪",yes:"Ara ver"}))return;exPersist()}clearInterval(exTimer);EX=null;go("exgroup",gid);return}if(route[0]==="exres"){go("exgroup",(exById(route[1])||{g:{id:""}}).g.id);return}if(route[0]==="exams"){go("home");return}if(route[0]==="voices"||route[0]==="words"){go("settings");return}if(route[0]==="list"){go("unit",route[1]);return}if(route[0]==="game"&&G&&!G.done){const left=G.total-G.i;if(!await askConfirm({icon:"🚪",title:"Turdan çıkmak istiyor musun?",text:`Şu ana kadarki ilerlemen kaydedildi.${left>0?`<br>Bitirmene <b>${left}</b> adım kaldı; bitirirsen ekstra XP kazanırsın!`:""}`,no:"Devam et 💪",yes:"Çık"}))return;if(G)G.done=true}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
 history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({},"");if(route[0]!=="home")back()});history.pushState({},"");
 
 function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<button class="chip" onclick="switchProfile()">${curProf().av||"👋"} ${esc(S.name||"Oyuncu")} <span style="opacity:.7">⇄</span></button>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:700">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
@@ -1138,16 +1243,34 @@ function modeOk(k,units){const m=MODES[k];if(m.need==="ex")return W.some(w=>unit
 const MGROUPS=[["📘 Kelime Çalışmaları",["kart","test","esles","dy","dinle","yaz","soyle"]],["✍️ Cümle ve Okuma",["tamamla","kur","yarim","diyalog","okuma"]],["🎯 Sınav Hazırlık",["lgs"]]];
 function modeTiles(units,from){return MGROUPS.map(([gt,keys])=>`<div class="mgh">${gt}</div><div class="modes mg${keys.length}">${keys.map(k=>[k,MODES[k]]).map(([k,m])=>{const ok=modeOk(k,units);return `<button class="mode${ok?"":" soon"}" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${ok?m.d:"Bu ünite için yakında"}</small></div>${ok?"":'<span class="soonb">Yakında</span>'}</button>`}).join("")}</div>`).join("")}
 function renderUnit(u){u=+u;const U=UNITS[u],L=W.filter(w=>w.u===u),p=unitPct(u);
- app.innerHTML=topBar()+`<div class="split"><aside><div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:600;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div></div>
+ app.innerHTML=topBar()+`<div class="split"><aside><div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:600;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div><button class="uhl" onclick="go('list',${u})">📖<span>Kelime listesi</span></button></div>
  <div class="stats3"><div><b>${L.length}</b><small>kelime</small></div><div><b>${learnedCount(u)}</b><small>öğrenildi</small></div><div><b>${dueCount([u])}</b><small>tekrar zamanı</small></div><div><b>${p}%</b><small>ilerleme</small></div></div></div>
- <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button>${distBox(u)}</aside><main>${modeTiles([u],["unit",u])}</main></div>`}
+ <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button>${distMini(u)}${distBox(u)}</aside><main>${modeTiles([u],["unit",u])}</main></div>`}
 
-function distBox(u){const L=W.filter(w=>w.u===u);const g=[["🆕 Yeni",x=>x===0,"#94a3b8"],["🌱 Öğreniliyor",x=>x>=1&&x<=2,"#f59e0b"],["📗 Öğrenildi",x=>x>=3&&x<=4,"#22c55e"],["👑 Usta",x=>x>=5,"#8b5cf6"]];
- return `<div class="dist"><div class="sect" style="margin:0 0 10px">📊 Kelime Durumu</div>${g.map(([t,f,c])=>{const n=L.filter(w=>f(box(w.id))).length;return `<div class="drow"><span>${t}</span><div class="bar"><i style="width:${Math.round(n/L.length*100)}%;background:${c}"></i></div><b>${n}</b></div>`}).join("")}<p class="note" style="text-align:left;margin-top:10px">Kartlarda "Bildim" dedikçe ve testlerde doğru bildikçe kelimeler üst basamağa çıkar.</p></div>`}
+const DG=[["new","🆕","Yeni",x=>x===0,"#94a3b8"],["lrn","🌱","Öğreniliyor",x=>x>=1&&x<=2,"#f59e0b"],["ok","📗","Öğrenildi",x=>x>=3&&x<=4,"#22c55e"],["pro","👑","Usta",x=>x>=5,"#8b5cf6"]];
+function distCounts(u){const L=W.filter(w=>w.u===u);return DG.map(g=>L.filter(w=>g[3](box(w.id))).length)}
+function openListF(u,f){lsU=u;lsF=f;lsQ="";go("list",u)}
+function distBox(u){const L=W.filter(w=>w.u===u),c=distCounts(u);
+ return `<div class="dist"><div class="sect" style="margin:0 0 10px">📊 Kelime Durumu</div>${DG.map((g,i)=>`<div class="drow" onclick="openListF(${u},'${g[0]}')" title="Bu kelimeleri listede göster"><span>${g[1]} ${g[2]}</span><div class="bar"><i style="width:${Math.round(c[i]/(L.length||1)*100)}%;background:${g[4]}"></i></div><b>${c[i]}</b></div>`).join("")}<p class="note" style="text-align:left;margin-top:10px">Kartlarda "Bildim" dedikçe ve testlerde doğru bildikçe kelimeler üst basamağa çıkar. Bir satıra dokununca o kelimeler listelenir.</p></div>`}
+function distMini(u){const c=distCounts(u);
+ return `<div class="dmini"><div class="dmh">📊 Kelime Durumu</div><div class="dmbar">${DG.map((g,i)=>c[i]?`<i style="flex:${c[i]};background:${g[4]}"></i>`:"").join("")}</div><div class="dmleg">${DG.map((g,i)=>`<button style="--dc:${g[4]}" onclick="openListF(${u},'${g[0]}')"><i style="background:${g[4]}"></i><b>${c[i]}</b><small>${g[2]}</small></button>`).join("")}</div></div>`}
 function lvlBar(id){const b=box(id);return `<div class="lvl5">${[1,2,3,4,5].map(i=>`<i class="${b>=i?"on":""}"></i>`).join("")}</div>`}
 function wordRow(w){return `<div class="li"><button class="sb" onclick="speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")})">🔊</button><div class="w"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${lvlBar(w.id)}</div>`}
-function renderList(u){u=+u;const L=W.filter(w=>w.u===u);app.innerHTML=topBar(`Ünite ${u+1} Kelimeleri`)+`<input class="search" id="q" placeholder="🔍 Kelime ara (İngilizce ya da Türkçe)" oninput="filterList(${u})"><div class="list" id="lst">${L.map(wordRow).join("")}</div>`}
-function filterList(u){const q=$("#q").value.toLocaleLowerCase("tr");$("#lst").innerHTML=W.filter(w=>w.u===u&&(w.en.toLowerCase().includes(q)||w.tr.toLocaleLowerCase("tr").includes(q))).map(wordRow).join("")||`<div class="li">Bulunamadı</div>`}
+let lsU=-1,lsF="all",lsQ="";
+function renderList(u){u=+u;const U=UNITS[u],L=W.filter(w=>w.u===u);if(lsU!==u){lsU=u;lsF="all";lsQ=""}
+ app.innerHTML=topBar(`Ünite ${u+1} Kelimeleri`)+`<div class="lsplit"><aside class="lside">
+ <div class="lhead" style="${grad(U.c)}"><span class="lem">${U.e}</span><div class="lht"><small>ÜNİTE ${u+1}</small><b>${U.n}</b><em>${U.tr}</em></div><span class="lcnt"><b>${L.length}</b><small>kelime</small></span></div>
+ <div class="lacts"><button style="${grad(["#8b5cf6","#6d28d9"])}" onclick='startGame("kart",[${u}],["list",${u}])'>🃏 Kartlarla çalış</button><button style="${grad(["#f43f5e","#be123c"])}" onclick='startGame("test",[${u}],["list",${u}])'>⚡ Hızlı test</button></div>
+ <div class="lstick"><input class="search" id="q" value="${esc(lsQ)}" placeholder="🔍 Kelime ara (İngilizce ya da Türkçe)" oninput="lsQ=this.value;listFill(${u})"><div class="lfil" id="lfil"></div></div>
+ <p class="lhint">🔊 Kelimeye dokununca sesli okunur. Mor çubuklar kelimenin ezber seviyesini gösterir (5 çubuk = usta).</p>
+ </aside><main><div class="lgrid" id="lst"></div></main></div>`;listFill(u)}
+function listFill(u){const L=W.filter(w=>w.u===u),c=distCounts(u);const q=lsQ.trim().toLocaleLowerCase("tr");
+ const F=[["all","📚","Tümü",()=>true,"#7c3aed",L.length]].concat(DG.map((g,i)=>[...g,c[i]]));
+ $("#lfil").innerHTML=F.map(f=>`<button class="lf${lsF===f[0]?" on":""}" style="--fc:${f[4]}" onclick="lsF='${f[0]}';listFill(${u})"><span>${f[1]}</span>${f[2]}<b>${f[5]}</b></button>`).join("");
+ const fl=F.find(f=>f[0]===lsF)||F[0];
+ const R=L.filter(w=>fl[3](box(w.id))&&(!q||w.en.toLowerCase().includes(q)||w.tr.toLocaleLowerCase("tr").includes(q)));
+ $("#lst").innerHTML=R.length?R.map(w=>`<button class="wc" onclick="speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")})"><span class="wsb">🔊</span><span class="ww"><b>${esc(w.en)}</b><small>${esc(w.tr)}</small></span>${lvlBar(w.id)}</button>`).join(""):`<div class="lempty">${q?"🔍 Aramana uyan kelime yok.":"Bu grupta henüz kelime yok."}</div>`}
+function filterList(u){listFill(u)}
 
 function renderWrong(){const ids=Object.keys(S.wrong).filter(id=>BYID[id]);
  app.innerHTML=topBar("Yanlışlarım")+(ids.length?`<div class="empty" style="margin-bottom:14px;text-align:left"><b>🩹 ${ids.length} kelime</b><br><span style="font-weight:600;opacity:.9">Her kelimeyi 2 kez doğru bilince listeden çıkar.</span></div>
