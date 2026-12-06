@@ -2077,52 +2077,7690 @@
    ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q2-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🥞",
+       "color": "#c2410c",
+       "title": "EASY PANCAKES",
+       "lines": [
+        "1. First, mix 1 cup of flour, 1 cup of milk and 2 eggs in a bowl.",
+        "2. Next, add a pinch of salt and a teaspoon of sugar.",
+        "3. Then, heat a little butter in a frying pan.",
+        "4. After that, pour some batter into the pan and cook each side for 1 minute.",
+        "5. Finally, serve with honey or jam.",
+        "⏱️ Preparation: 10 min · Cooking: 15 min"
+       ]
+      }
+     ],
+     "q": "What should you do right after heating the butter?",
+     "opts": [
+      "Mix the flour and milk.",
+      "Pour some batter into the pan.",
+      "Serve the pancakes with honey.",
+      "Add a pinch of salt."
+     ],
+     "a": 1,
+     "exp": "Tarifte tereyağını ısıttıktan sonraki adım (After that) hamuru tavaya dökmektir."
+    },
+    {
+     "id": "q2-2",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🥞",
+       "color": "#c2410c",
+       "title": "EASY PANCAKES",
+       "lines": [
+        "1. First, mix 1 cup of flour, 1 cup of milk and 2 eggs in a bowl.",
+        "2. Next, add a pinch of salt and a teaspoon of sugar.",
+        "3. Then, heat a little butter in a frying pan.",
+        "4. After that, pour some batter into the pan and cook each side for 1 minute.",
+        "5. Finally, serve with honey or jam.",
+        "⏱️ Preparation: 10 min · Cooking: 15 min"
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the recipe?",
+     "opts": [
+      "You need eggs and milk for the pancakes.",
+      "It takes about 25 minutes to make the pancakes.",
+      "You should bake the pancakes in the oven.",
+      "You can eat the pancakes with jam."
+     ],
+     "a": 2,
+     "exp": "Pankekler fırında değil, tavada (frying pan) pişiriliyor. Hazırlık 10 + pişirme 15 = 25 dakika."
+    },
+    {
+     "id": "q2-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "The Yılmaz family wants to cook fish for dinner.",
+       "items": [
+        [
+         "Mom",
+         "I don't want any oil. Fried food is unhealthy."
+        ],
+        [
+         "Dad",
+         "We can't use the barbecue; it's raining outside."
+        ],
+        [
+         "Ela",
+         "Boiled fish has no taste. I hate it!"
+        ],
+        [
+         "Can",
+         "I'll prepare the oven. It's easy!"
+        ]
+       ]
+      }
+     ],
+     "q": "Which cooking method is suitable for all the family members?",
+     "opts": [
+      "frying",
+      "grilling",
+      "boiling",
+      "baking"
+     ],
+     "a": 3,
+     "exp": "Anne kızartma istemiyor, yağmur yüzünden ızgara yapılamıyor, Ela haşlamayı sevmiyor. Can fırını hazırlayacak: fırında pişirmek (baking) herkese uygun."
+    },
+    {
+     "id": "q2-4",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "FAST FOOD CORNER",
+       "head": [
+        "Food",
+        "Price",
+        "Ready in"
+       ],
+       "rows": [
+        [
+         "Pizza",
+         "₺200",
+         "25 minutes"
+        ],
+        [
+         "Toast",
+         "₺120",
+         "5 minutes"
+        ],
+        [
+         "Hamburger",
+         "₺220",
+         "10 minutes"
+        ],
+        [
+         "Fried chicken",
+         "₺180",
+         "15 minutes"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Deniz has ₺150. Her bus leaves in 10 minutes, and she wants to eat something before it leaves."
+      }
+     ],
+     "q": "What should Deniz choose?",
+     "opts": [
+      "Pizza",
+      "Toast",
+      "Hamburger",
+      "Fried chicken"
+     ],
+     "a": 1,
+     "exp": "Deniz'in 150 lirası ve 10 dakikası var. Hem 150 liradan ucuz hem de 10 dakikadan kısa sürede hazırlanan tek yiyecek tost (120 lira, 5 dakika)."
+    },
+    {
+     "id": "q2-5",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "SUNNY CAFÉ – MENU",
+       "head": [
+        "Soups",
+        "Main dishes",
+        "Desserts",
+        "Drinks"
+       ],
+       "rows": [
+        [
+         "Lentil soup ₺60",
+         "Grilled chicken ₺180",
+         "Apple pie ₺90",
+         "Lemonade ₺50"
+        ],
+        [
+         "Tomato soup ₺55",
+         "Meatballs ₺170",
+         "Ice cream ₺70",
+         "Hot chocolate ₺60"
+        ],
+        [
+         "Chicken soup ₺65",
+         "Vegetable pasta ₺140",
+         "Rice pudding ₺80",
+         "Orange juice ₺55"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Arda orders white meat, a cold dessert and a hot drink."
+      }
+     ],
+     "q": "Which of the following can be Arda's order?",
+     "opts": [
+      "Meatballs, apple pie, lemonade",
+      "Grilled chicken, ice cream, hot chocolate",
+      "Grilled chicken, rice pudding, orange juice",
+      "Vegetable pasta, ice cream, hot chocolate"
+     ],
+     "a": 1,
+     "exp": "Beyaz et = tavuk, soğuk tatlı = dondurma, sıcak içecek = sıcak çikolata."
+    },
+    {
+     "id": "q2-6",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "SUNNY CAFÉ – MENU",
+       "head": [
+        "Soups",
+        "Main dishes",
+        "Desserts",
+        "Drinks"
+       ],
+       "rows": [
+        [
+         "Lentil soup ₺60",
+         "Grilled chicken ₺180",
+         "Apple pie ₺90",
+         "Lemonade ₺50"
+        ],
+        [
+         "Tomato soup ₺55",
+         "Meatballs ₺170",
+         "Ice cream ₺70",
+         "Hot chocolate ₺60"
+        ],
+        [
+         "Chicken soup ₺65",
+         "Vegetable pasta ₺140",
+         "Rice pudding ₺80",
+         "Orange juice ₺55"
+        ]
+       ]
+      }
+     ],
+     "q": "Selin has ₺200. She wants a soup and a main dish. Which can she order?",
+     "opts": [
+      "Chicken soup and grilled chicken",
+      "Lentil soup and vegetable pasta",
+      "Tomato soup and meatballs",
+      "Lentil soup and meatballs"
+     ],
+     "a": 1,
+     "exp": "Mercimek çorbası (60) + sebzeli makarna (140) = 200 lira. Diğer seçenekler 200 lirayı aşıyor."
+    },
+    {
+     "id": "q2-7",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "Food preferences",
+       "items": [
+        [
+         "Mert",
+         "I never eat meat."
+        ],
+        [
+         "Lale",
+         "I love spicy food."
+        ],
+        [
+         "Ozan",
+         "I can't stand sweet desserts."
+        ],
+        [
+         "Nil",
+         "I prefer fish to chicken."
+        ]
+       ]
+      }
+     ],
+     "q": "Who would NOT like baklava with syrup?",
+     "opts": [
+      "Mert",
+      "Lale",
+      "Ozan",
+      "Nil"
+     ],
+     "a": 2,
+     "exp": "Şerbetli baklava tatlı bir tatlıdır. Ozan tatlı tatlılara katlanamıyor."
+    },
+    {
+     "id": "q2-8",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Kaan",
+         "Mom, can you help me? - - - -?"
+        ],
+        [
+         "Mom",
+         "Sure! You need potatoes, eggs, onions and some oil."
+        ],
+        [
+         "Kaan",
+         "OK. What should I do first?"
+        ],
+        [
+         "Mom",
+         "First, peel the potatoes and slice them."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "What are the ingredients for a potato omelette",
+      "How long does it take to bake",
+      "Where is the frying pan",
+      "Which restaurant is the best"
+     ],
+     "a": 0,
+     "exp": "Annenin cevabı malzeme listesidir (potatoes, eggs, onions, oil). Bu yüzden soru malzemeleri sormalı."
+    },
+    {
+     "id": "q2-9",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Chef Ayla's speciality",
+       "text": "Ayla is the chef of a famous restaurant. People who love meat don't go there. Today she is cooking her speciality: first, she chops some onions, carrots and peppers. Then, she fries them in olive oil. Next, she adds tomatoes, beans and water, and boils them for 20 minutes. Finally, she sprinkles some fresh parsley on top."
+      }
+     ],
+     "q": "Which restaurant does Ayla probably work at?",
+     "opts": [
+      "Burger Town",
+      "Green Garden Vegetarian",
+      "Kebab House",
+      "Steak & Grill"
+     ],
+     "a": 1,
+     "exp": "Et sevenlerin gitmediği ve yemeğin yalnızca sebzeden yapıldığı bir restoran: vejetaryen restoran."
+    },
+    {
+     "id": "q2-10",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "YOUNG CHEFS – Summer Cooking Courses",
+       "head": [
+        "Course",
+        "Price",
+        "Dates"
+       ],
+       "rows": [
+        [
+         "Pizza Party",
+         "₺900",
+         "July 1 – 5"
+        ],
+        [
+         "Sweet Desserts",
+         "₺700",
+         "July 8 – 10"
+        ],
+        [
+         "Healthy Salads",
+         "₺500",
+         "July 15 – 19"
+        ],
+        [
+         "Cake Master",
+         "₺1,200",
+         "July 9 – 12"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Eda and Bora want to make desserts. They can spend less than ₺1,000. Eda is on holiday until July 7."
+      }
+     ],
+     "q": "Which course should they choose?",
+     "opts": [
+      "Pizza Party",
+      "Sweet Desserts",
+      "Healthy Salads",
+      "Cake Master"
+     ],
+     "a": 1,
+     "exp": "Tatlı ile ilgili kurslar Sweet Desserts ve Cake Master. Cake Master 1.000 liradan pahalı. Sweet Desserts 700 lira ve 8 Temmuz'da başlıyor; Eda 7'sinde dönüyor."
+    },
+    {
+     "id": "q2-11",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Healthy Tomato Soup 🍅",
+       "text": "This soup is healthy and easy to prepare. It takes about 35 minutes. First, chop an onion and two cloves of garlic. Then, fry them in two tablespoons of olive oil for 3 minutes. Next, add six chopped tomatoes and four cups of water. Boil the mixture for 20 minutes. After that, blend it until it is smooth. Finally, add salt and black pepper, and serve it hot."
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the recipe?",
+     "opts": [
+      "You need more than an hour to make the soup.",
+      "You should blend the soup before you boil it.",
+      "There is garlic in the soup.",
+      "The soup is served cold."
+     ],
+     "a": 2,
+     "exp": "Tarifte iki diş sarımsak var. Çorba 35 dakikada yapılıyor, kaynatıldıktan sonra blenderdan geçiriliyor ve sıcak servis ediliyor."
+    },
+    {
+     "id": "q2-12",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "Ali: \"We are having guests tonight. Everyone is helping!\"",
+       "items": [
+        [
+         "Mom",
+         "I'm baking a chocolate cake."
+        ],
+        [
+         "Dad",
+         "I'm grilling the meatballs."
+        ],
+        [
+         "Ali",
+         "I'm preparing the salad."
+        ],
+        [
+         "Zeynep",
+         "I'm setting the table."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following has an answer in the text?",
+     "opts": [
+      "Who is making the dessert?",
+      "How many guests are coming?",
+      "Who is preparing the drinks?",
+      "What time will the guests arrive?"
+     ],
+     "a": 0,
+     "exp": "Tatlıyı (çikolatalı kek) annenin yaptığı yazıyor. Misafir sayısı, içecekler ve saat ise belirtilmemiş."
+    },
+    {
+     "id": "q2-13",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🍦",
+       "color": "#be185d",
+       "title": "ICE CREAM MACHINE",
+       "lines": [
+        "1 Strawberry · 2 Vanilla · 3 Lemon",
+        "4 Chocolate · 5 Sour cherry · 6 Pistachio",
+        "7 Banana · 8 Caramel"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Ece and Tuna can buy only one cup with three scoops. Ece loves sour flavours, and Tuna likes fruit flavours."
+      }
+     ],
+     "q": "Which numbers should they press?",
+     "opts": [
+      "2 – 4 – 8",
+      "3 – 5 – 1",
+      "6 – 4 – 2",
+      "8 – 6 – 4"
+     ],
+     "a": 1,
+     "exp": "Limon (3) ve vişne (5) ekşi, çilek (1) de meyveli. Bu üç top ikisinin isteğine de uygun."
+    },
+    {
+     "id": "q2-14",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Waiter",
+         "Are you ready to order?"
+        ],
+        [
+         "Mia",
+         "Yes. I'd like the tomato soup, please."
+        ],
+        [
+         "Waiter",
+         "- - - -"
+        ],
+        [
+         "Mia",
+         "A glass of orange juice, please."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "What would you like to drink?",
+      "How would you like your steak?",
+      "Would you like some dessert?",
+      "Is the soup delicious?"
+     ],
+     "a": 0,
+     "exp": "Mia bir bardak portakal suyu istiyor; garson içecek sormuş olmalı."
+    },
+    {
+     "id": "q2-15",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Tom's food preferences",
+       "head": [
+        "Loves",
+        "Doesn't like"
+       ],
+       "rows": [
+        [
+         "red meat",
+         "green vegetables"
+        ],
+        [
+         "hot desserts",
+         "cold drinks"
+        ]
+       ]
+      }
+     ],
+     "q": "Which menu is the most suitable for Tom?",
+     "opts": [
+      "Spinach soup · Steak · Ice cream",
+      "Tomato soup · Meatballs · Hot chocolate cake",
+      "Celery salad · Fish · Pudding",
+      "Lentil soup · Chicken · Lemonade"
+     ],
+     "a": 1,
+     "exp": "Tom kırmızı eti ve sıcak tatlıları seviyor; yeşil sebze ve soğuk içecek sevmiyor. Köfte ve sıcak çikolatalı kek ona uygun."
+    },
+    {
+     "id": "q2-16",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "A food blogger writes:",
+       "text": "I never eat junk food like chips and burgers. I prefer homemade, nutritious meals with lots of vegetables. My favourite snack is fruit with a few nuts."
+      }
+     ],
+     "q": "Which word best describes the blogger's eating habits?",
+     "opts": [
+      "unhealthy",
+      "healthy",
+      "spicy",
+      "expensive"
+     ],
+     "a": 1,
+     "exp": "Abur cubur yemeyen, ev yapımı besleyici yemekleri ve meyveyi tercih eden biri sağlıklı beslenir."
+    },
+    {
+     "id": "q2-17",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Grandma",
+       "msgs": [
+        [
+         1,
+         "Grandma, how do you make your famous rice pudding? 😋",
+         "14:02"
+        ],
+        [
+         0,
+         "Easy! Boil the milk and sugar first.",
+         "14:04"
+        ],
+        [
+         0,
+         "Then add the rice flour and stir until it gets thick.",
+         "14:05"
+        ],
+        [
+         0,
+         "Finally, pour it into bowls, let it cool down and sprinkle cinnamon on top.",
+         "14:05"
+        ]
+       ]
+      }
+     ],
+     "q": "What should you do after the pudding gets thick?",
+     "opts": [
+      "Boil the milk and sugar.",
+      "Add the rice flour.",
+      "Pour it into bowls.",
+      "Put it in the oven."
+     ],
+     "a": 2,
+     "exp": "Koyulaştıktan sonra yapılacak adım (Finally) puding'i kaselere dökmektir."
+    },
+    {
+     "id": "q2-18",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Favourite Turkish dishes of 40 tourists",
+       "items": [
+        [
+         "Kebab",
+         15
+        ],
+        [
+         "Baklava",
+         12
+        ],
+        [
+         "Mantı",
+         8
+        ],
+        [
+         "Lentil soup",
+         5
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct?",
+     "opts": [
+      "Kebab is the most popular dish.",
+      "More tourists chose baklava than mantı.",
+      "Lentil soup is the least popular.",
+      "Half of the tourists chose kebab."
+     ],
+     "a": 3,
+     "exp": "40 turistin yarısı 20 eder; kebabı seçen 15 kişi. Diğer ifadeler grafikle uyumlu."
+    },
+    {
+     "id": "q2-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Chef",
+         "Taste this sauce. What do you think?"
+        ],
+        [
+         "Ada",
+         "Hmm, it's a bit too salty."
+        ],
+        [
+         "Chef",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the most suitable answer?",
+     "opts": [
+      "OK, I'll add more salt.",
+      "Then I'll add some water and a little cream.",
+      "Great, let's serve it now.",
+      "I'll sprinkle some salt on top."
+     ],
+     "a": 1,
+     "exp": "Sos fazla tuzlu; tuzu azaltmak için su ve krema eklemek mantıklıdır. Diğer seçenekler tuzluluğu artırır ya da sorunu yok sayar."
+    },
+    {
+     "id": "q2-20",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🍪",
+       "color": "#92400e",
+       "title": "CHOCOLATE CHIP COOKIES",
+       "lines": [
+        "Ingredients: butter, sugar, 2 eggs, flour, baking soda, chocolate chips",
+        "1. Preheat the oven to 180 °C.",
+        "2. Cream the butter and sugar.",
+        "3. Add the eggs, flour and baking soda.",
+        "4. Stir in the chocolate chips.",
+        "5. Shape the dough into balls and bake for 12 minutes.",
+        "TIP: Use soft butter for better cookies!"
+       ]
+      }
+     ],
+     "q": "Which tool will you NOT need for this recipe?",
+     "opts": [
+      "an oven",
+      "a bowl",
+      "a baking tray",
+      "a grater"
+     ],
+     "a": 3,
+     "exp": "Tarifte rendelenecek bir malzeme yok. Fırın, kase ve fırın tepsisi gerekiyor."
+    },
+    {
+     "id": "q2-21",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🍪",
+       "color": "#92400e",
+       "title": "CHOCOLATE CHIP COOKIES",
+       "lines": [
+        "Ingredients: butter, sugar, 2 eggs, flour, baking soda, chocolate chips",
+        "1. Preheat the oven to 180 °C.",
+        "2. Cream the butter and sugar.",
+        "3. Add the eggs, flour and baking soda.",
+        "4. Stir in the chocolate chips.",
+        "5. Shape the dough into balls and bake for 12 minutes.",
+        "TIP: Use soft butter for better cookies!"
+       ]
+      }
+     ],
+     "q": "You will have better cookies if you - - - -.",
+     "opts": [
+      "use cold butter",
+      "use butter at room temperature",
+      "don't preheat the oven",
+      "add more salt"
+     ],
+     "a": 1,
+     "exp": "İpucuna göre daha iyi kurabiye için yumuşak, yani oda sıcaklığındaki tereyağı kullanılmalı."
+    },
+    {
+     "id": "q2-22",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Mom's notes on the fridge 🧲",
+       "items": [
+        [
+         "Step ?",
+         "Put the dough in a warm place for one hour.",
+         "Mom"
+        ],
+        [
+         "Step ?",
+         "Mix flour, yeast, salt and warm water.",
+         "Mom"
+        ],
+        [
+         "Step ?",
+         "Bake the bread for 40 minutes.",
+         "Mom"
+        ],
+        [
+         "Step ?",
+         "Knead the dough for ten minutes.",
+         "Mom"
+        ]
+       ]
+      }
+     ],
+     "q": "What is the correct order of the steps for making bread?",
+     "opts": [
+      "Mix → Knead → Wait → Bake",
+      "Knead → Mix → Bake → Wait",
+      "Wait → Mix → Knead → Bake",
+      "Mix → Bake → Knead → Wait"
+     ],
+     "a": 0,
+     "exp": "Önce malzemeler karıştırılır, sonra hamur yoğrulur, kabarması için bekletilir ve en son pişirilir."
+    },
+    {
+     "id": "q2-23",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Meal Planner",
+       "text": "Kerem is allergic to nuts. His sister Lina doesn't eat meat. They want to cook one dish that both of them can eat."
+      }
+     ],
+     "q": "Which dish should they cook?",
+     "opts": [
+      "Beef burger",
+      "Walnut cake",
+      "Vegetable pasta",
+      "Chicken with pistachio sauce"
+     ],
+     "a": 2,
+     "exp": "Ceviz ve fıstık içeren yemekler Kerem'e, et içerenler Lina'ya uygun değil. Sebzeli makarna ikisine de uygun."
+    },
+    {
+     "id": "q2-24",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Sena",
+         "Shall we order pizza tonight?"
+        ],
+        [
+         "Efe",
+         "No, let's not. We ate junk food yesterday too."
+        ],
+        [
+         "Sena",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation best?",
+     "opts": [
+      "Then let's eat hamburgers.",
+      "You're right. Let's make a homemade salad and soup.",
+      "OK, let's buy some chips.",
+      "Let's order two pizzas."
+     ],
+     "a": 1,
+     "exp": "Efe dün de abur cubur yediklerini söylüyor. Mantıklı cevap ev yapımı sağlıklı bir yemek önermektir."
+    },
+    {
+     "id": "q2-25",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Restaurant reviews",
+       "head": [
+        "Restaurant",
+        "Food",
+        "Service",
+        "Price"
+       ],
+       "rows": [
+        [
+         "Olive Tree",
+         "⭐⭐⭐⭐⭐",
+         "⭐⭐",
+         "₺₺₺"
+        ],
+        [
+         "Spice House",
+         "⭐⭐⭐",
+         "⭐⭐⭐⭐⭐",
+         "₺"
+        ],
+        [
+         "Sea Breeze",
+         "⭐⭐⭐⭐⭐",
+         "⭐⭐⭐⭐",
+         "₺₺"
+        ],
+        [
+         "Pasta Corner",
+         "⭐⭐",
+         "⭐⭐⭐",
+         "₺"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Mr. Kaya wants delicious food and good service, but he doesn't want to pay too much."
+      }
+     ],
+     "q": "Which restaurant is the best for Mr. Kaya?",
+     "opts": [
+      "Olive Tree",
+      "Spice House",
+      "Sea Breeze",
+      "Pasta Corner"
+     ],
+     "a": 2,
+     "exp": "Sea Breeze'in yemeği 5 yıldız, servisi 4 yıldız ve fiyatı orta (₺₺). Olive Tree pahalı ve servisi kötü."
+    }
+   ],
+   "halves": [
+    [
+     "Preheat the oven to 180 degrees",
+     "before you put the cake in."
+    ],
+    [
+     "Soak the beans in water overnight,",
+     "and then boil them for an hour."
+    ],
+    [
+     "My mom never fries the potatoes",
+     "because she thinks fried food is unhealthy."
+    ],
+    [
+     "Mix the flour and the eggs",
+     "until the batter is smooth."
+    ],
+    [
+     "This lemon tastes very sour,",
+     "so I need some sugar."
+    ],
+    [
+     "Let the cake cool down",
+     "before you cut it into slices."
+    ],
+    [
+     "Grandma's homemade bread is delicious",
+     "because she uses fresh yeast."
+    ],
+    [
+     "Be careful with the knife;",
+     "it is very sharp."
+    ],
+    [
+     "I'm vegetarian,",
+     "so please don't add any meat to my pasta."
+    ],
+    [
+     "Rinse the rice under cold water",
+     "to remove the starch."
+    ],
+    [
+     "Cover the pot with a lid",
+     "and cook the soup over low heat."
+    ],
+    [
+     "The soup is too salty;",
+     "add some water to it."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d2-1",
+     "title": "Baking a Cake 🎂",
+     "extra": [
+      "fry"
+     ],
+     "lines": [
+      [
+       "Lina",
+       "Grandma, can you give me your chocolate cake [recipe]?"
+      ],
+      [
+       "Grandma",
+       "Of course! [First], preheat the oven to 180 degrees."
+      ],
+      [
+       "Lina",
+       "OK. What are the [ingredients]?"
+      ],
+      [
+       "Grandma",
+       "Flour, sugar, cocoa, eggs, milk and [baking powder]."
+      ],
+      [
+       "Lina",
+       "Do I mix them all together?"
+      ],
+      [
+       "Grandma",
+       "Yes, [mix] them until the batter is smooth. Then [pour] it into a cake tin."
+      ],
+      [
+       "Lina",
+       "How long should I [bake] it?"
+      ],
+      [
+       "Grandma",
+       "About 35 minutes. Let it [cool down] before you cut it."
+      ]
+     ]
+    },
+    {
+     "id": "d2-2",
+     "title": "At the Restaurant 🍽️",
+     "extra": [
+      "sour"
+     ],
+     "lines": [
+      [
+       "Waiter",
+       "Good evening! Are you ready to [order]?"
+      ],
+      [
+       "Bora",
+       "Yes. What's the [speciality] of the chef today?"
+      ],
+      [
+       "Waiter",
+       "Grilled fish with [salad]. It's very fresh."
+      ],
+      [
+       "Bora",
+       "Great, I'll have that. Is the sauce [spicy]?"
+      ],
+      [
+       "Waiter",
+       "Just a little. Would you like a [dessert] after your meal?"
+      ],
+      [
+       "Bora",
+       "Yes, some rice pudding with [cinnamon], please."
+      ],
+      [
+       "Waiter",
+       "And what would you like to [drink]?"
+      ],
+      [
+       "Bora",
+       "A glass of lemonade, please."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r2-1",
+     "title": "My Grandma's Kitchen",
+     "text": "Every Sunday, I visit my grandma, and we cook together. She is a fantastic cook. She never buys ready-made food because she thinks homemade food is healthier. Last Sunday, we made mantı. First, we prepared the dough with flour, eggs, water and a pinch of salt. Then, we rolled it with a rolling pin and cut it into small squares. We put some minced beef on each square and sealed the edges. Finally, we boiled them and served them with yoghurt and red pepper sauce. It took three hours, but it was delicious!",
+     "tr": "Her pazar büyükannemi ziyaret ediyorum ve birlikte yemek yapıyoruz. O harika bir aşçı. Hazır yemek hiç almaz çünkü ev yapımı yemeğin daha sağlıklı olduğunu düşünür. Geçen pazar mantı yaptık. Önce un, yumurta, su ve bir tutam tuzla hamuru hazırladık. Sonra onu oklavayla açtık ve küçük kareler halinde kestik. Her karenin üzerine biraz kıyma koyup kenarlarını kapattık. Son olarak onları haşladık ve yoğurt ve kırmızı biber sosuyla servis ettik. Üç saat sürdü ama çok lezzetliydi!",
+     "items": [
+      [
+       "Grandma often buys ready-made food.",
+       false
+      ],
+      [
+       "They used a rolling pin to make the mantı.",
+       true
+      ],
+      [
+       "There was chicken in the mantı.",
+       false
+      ],
+      [
+       "They fried the mantı in oil.",
+       false
+      ],
+      [
+       "Making mantı took a long time.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r2-2",
+     "title": "Healthy Eating Tips",
+     "text": "Teenagers need nutritious food to grow and study well. Doctors say you should eat fruit and vegetables every day and drink at least six glasses of water. Try to eat less junk food like chips and fizzy drinks because they contain too much salt and sugar. Breakfast is the most important meal of the day, so never skip it. A bowl of oats with milk and some nuts is a great start to the day.",
+     "tr": "Gençlerin büyümek ve iyi ders çalışmak için besleyici yiyeceklere ihtiyacı var. Doktorlar her gün meyve ve sebze yemeniz ve en az altı bardak su içmeniz gerektiğini söylüyor. Cips ve gazlı içecekler gibi abur cuburu daha az yemeye çalışın çünkü çok fazla tuz ve şeker içerirler. Kahvaltı günün en önemli öğünüdür, bu yüzden onu asla atlamayın. Sütlü bir kase yulaf ve biraz kuruyemiş güne harika bir başlangıçtır.",
+     "items": [
+      [
+       "Doctors advise eating fruit and vegetables every day.",
+       true
+      ],
+      [
+       "You should drink at least ten glasses of water a day.",
+       false
+      ],
+      [
+       "Chips have too much salt.",
+       true
+      ],
+      [
+       "It is OK to skip breakfast.",
+       false
+      ],
+      [
+       "Oats with milk is a good breakfast idea.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q3-1",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "A phone call to a company",
+       "lines": [
+        [
+         "Secretary",
+         "Good morning, Sunrise Travel. How can I help you?"
+        ],
+        [
+         "Mr. Demir",
+         "Hello. Could I speak to Ms. Ateş, please?"
+        ],
+        [
+         "Secretary",
+         "I'm afraid she is in a meeting right now. - - - -"
+        ],
+        [
+         "Mr. Demir",
+         "Yes, please. Tell her to call me back. My number is 0532 444 55 66."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Would you like to leave a message?",
+      "Can you hold on, please?",
+      "She is available now.",
+      "I'll put you through."
+     ],
+     "a": 0,
+     "exp": "Bay Demir \"Yes, please. Tell her to call me back\" diyerek mesaj bırakıyor. Sekreter mesaj bırakmak isteyip istemediğini sormuş olmalı."
+    },
+    {
+     "id": "q3-2",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "A phone call to a company",
+       "lines": [
+        [
+         "Secretary",
+         "Good morning, Sunrise Travel. How can I help you?"
+        ],
+        [
+         "Mr. Demir",
+         "Hello. Could I speak to Ms. Ateş, please?"
+        ],
+        [
+         "Secretary",
+         "I'm afraid she is in a meeting right now. - - - -"
+        ],
+        [
+         "Mr. Demir",
+         "Yes, please. Tell her to call me back. My number is 0532 444 55 66."
+        ]
+       ]
+      }
+     ],
+     "q": "Why can't Mr. Demir speak to Ms. Ateş?",
+     "opts": [
+      "She is on holiday.",
+      "She is in a meeting.",
+      "The line is engaged.",
+      "She is ill."
+     ],
+     "a": 1,
+     "exp": "Sekreter onun şu anda toplantıda olduğunu söylüyor (she is in a meeting right now)."
+    },
+    {
+     "id": "q3-3",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "How do teenagers communicate with friends? (60 students)",
+       "items": [
+        [
+         "Texting",
+         25
+        ],
+        [
+         "Video chat",
+         15
+        ],
+        [
+         "Phone calls",
+         12
+        ],
+        [
+         "Talking face-to-face",
+         8
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Most students prefer phone calls.",
+      "Talking face-to-face is the least popular way.",
+      "Video chat is more popular than texting.",
+      "Half of the students make phone calls."
+     ],
+     "a": 1,
+     "exp": "Yüz yüze konuşma 8 öğrenciyle en az tercih edilen yol. En çok tercih edilen mesajlaşmadır (25)."
+    },
+    {
+     "id": "q3-4",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Melis's Saturday",
+       "head": [
+        "Time",
+        "Plan"
+       ],
+       "rows": [
+        [
+         "10 a.m. – 12 p.m.",
+         "Dentist appointment"
+        ],
+        [
+         "12 p.m. – 2 p.m.",
+         "Free"
+        ],
+        [
+         "2 p.m. – 4 p.m.",
+         "Piano lesson"
+        ],
+        [
+         "4 p.m. – 7 p.m.",
+         "Looking after her little brother"
+        ]
+       ]
+      },
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Kerem",
+         "Hi Melis! Shall we meet up at the café on Saturday at 3 p.m.?"
+        ],
+        [
+         "Melis",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "How can Melis answer Kerem?",
+     "opts": [
+      "Sorry, I have a dentist appointment then.",
+      "I'd love to, but I have a piano lesson at that time.",
+      "Sure, I'm free all afternoon.",
+      "Sorry, I have to look after my brother then."
+     ],
+     "a": 1,
+     "exp": "Saat 3'te Melis'in piyano dersi var (2–4 arası). Diş randevusu sabah, kardeşine bakmak 4'ten sonra."
+    },
+    {
+     "id": "q3-5",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Melis's Saturday",
+       "head": [
+        "Time",
+        "Plan"
+       ],
+       "rows": [
+        [
+         "10 a.m. – 12 p.m.",
+         "Dentist appointment"
+        ],
+        [
+         "12 p.m. – 2 p.m.",
+         "Free"
+        ],
+        [
+         "2 p.m. – 4 p.m.",
+         "Piano lesson"
+        ],
+        [
+         "4 p.m. – 7 p.m.",
+         "Looking after her little brother"
+        ]
+       ]
+      }
+     ],
+     "q": "When is Melis available on Saturday?",
+     "opts": [
+      "Between 10 a.m. and 12 p.m.",
+      "Between 12 p.m. and 2 p.m.",
+      "Between 2 p.m. and 4 p.m.",
+      "Between 4 p.m. and 7 p.m."
+     ],
+     "a": 1,
+     "exp": "Tabloda yalnızca 12–2 arası \"Free\" (boş) yazıyor."
+    },
+    {
+     "id": "q3-6",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Dad",
+       "msgs": [
+        [
+         0,
+         "Where are you? I called you three times! 😟",
+         "17:40"
+        ],
+        [
+         1,
+         "Sorry Dad, my battery was completely dead.",
+         "17:52"
+        ],
+        [
+         1,
+         "I'm at Ece's house now. I'm charging my phone.",
+         "17:52"
+        ],
+        [
+         0,
+         "OK. Text me when you leave. I'll pick you up.",
+         "17:53"
+        ]
+       ]
+      }
+     ],
+     "q": "Why couldn't Dad reach his daughter?",
+     "opts": [
+      "The line was engaged.",
+      "Her phone battery was dead.",
+      "She didn't want to answer.",
+      "She was in a meeting."
+     ],
+     "a": 1,
+     "exp": "Kızı pilinin tamamen bittiğini (my battery was completely dead) söylüyor."
+    },
+    {
+     "id": "q3-7",
+     "q": "You call your friend, but his mother answers the phone. What do you say?",
+     "opts": [
+      "Hang on a minute.",
+      "Could I speak to Arda, please?",
+      "Who's calling, please?",
+      "I'll put you through."
+     ],
+     "a": 1,
+     "exp": "Arayan kişi olarak konuşmak istediğiniz kişiyi kibarca istersiniz: \"Could I speak to…, please?\" Diğerleri telefonu açan kişinin söyleyeceği sözlerdir."
+    },
+    {
+     "id": "q3-8",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Receptionist",
+         "City Hospital, good afternoon."
+        ],
+        [
+         "Mrs. Kaya",
+         "Hello, I'd like to make an appointment with Dr. Er."
+        ],
+        [
+         "Receptionist",
+         "- - - -"
+        ],
+        [
+         "Mrs. Kaya",
+         "Yes, Thursday at 10 is perfect."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Is Thursday at 10 a.m. OK for you?",
+      "She is busy, call back later.",
+      "Can I take a message?",
+      "Who is calling?"
+     ],
+     "a": 0,
+     "exp": "Bayan Kaya \"Thursday at 10 is perfect\" diyor; resepsiyonist bir gün ve saat önermiş olmalı."
+    },
+    {
+     "id": "q3-9",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "📞",
+       "color": "#0e7490",
+       "title": "PHONE MANNERS",
+       "lines": [
+        "✔ Speak clearly and politely.",
+        "✔ Say who you are when you call.",
+        "✔ Don't make calls late at night.",
+        "✔ Don't use your phone in the cinema or library.",
+        "✔ Never hang up without saying goodbye."
+       ]
+      },
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Ali",
+         "I always tell my name when I call someone."
+        ],
+        [
+         "Sena",
+         "I sometimes call my friends at midnight."
+        ],
+        [
+         "Tuna",
+         "I switch off my phone in the library."
+        ],
+        [
+         "Ada",
+         "I always say goodbye before I hang up."
+        ]
+       ]
+      }
+     ],
+     "q": "Who does NOT follow the phone manners?",
+     "opts": [
+      "Ali",
+      "Sena",
+      "Tuna",
+      "Ada"
+     ],
+     "a": 1,
+     "exp": "Kurala göre gece geç saatte arama yapılmamalı. Sena arkadaşlarını gece yarısı arıyor."
+    },
+    {
+     "id": "q3-10",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "The History of Communication",
+       "text": "Once upon a time, people used pigeons and letters to send messages. A letter could take weeks to reach another city. In 1876, Alexander Graham Bell invented the telephone, and this invention changed everything. Today, smartphones let us send text messages, have video chats and use social networking sites in seconds."
+      }
+     ],
+     "q": "Which question does NOT have an answer in the text?",
+     "opts": [
+      "Who invented the telephone?",
+      "What did people use to send messages in the past?",
+      "How much did the first telephone cost?",
+      "What can we do with smartphones today?"
+     ],
+     "a": 2,
+     "exp": "İlk telefonun fiyatı metinde yok. Mucidi (Bell), eskiden kullanılanlar (güvercin, mektup) ve akıllı telefonlarla yapılanlar yazıyor."
+    },
+    {
+     "id": "q3-11",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Can",
+         "Hello?"
+        ],
+        [
+         "Bora",
+         "Hi Can, it's Bora. Are you free tonight?"
+        ],
+        [
+         "Can",
+         "Sorry, I can't hear you well. - - - -"
+        ],
+        [
+         "Bora",
+         "OK, I'll call you back in five minutes."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "The connection is bad.",
+      "I'd love to come.",
+      "Can I take a message?",
+      "Who's calling, please?"
+     ],
+     "a": 0,
+     "exp": "Can'ın onu iyi duyamaması bağlantının kötü olduğunu gösterir; Bora da sonra tekrar arayacağını söylüyor."
+    },
+    {
+     "id": "q3-12",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Messages for Dad 📌",
+       "items": [
+        [
+         "10:15",
+         "Mr. Aslan called. Meeting moved to Friday.",
+         "Ece"
+        ],
+        [
+         "12:40",
+         "Grandma called. She will come over at 6.",
+         "Mom"
+        ],
+        [
+         "15:20",
+         "The bank called. Please call back before 5 p.m.",
+         "Ece"
+        ],
+        [
+         "16:05",
+         "Uncle Ömer called from Germany.",
+         "Can"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the notes?",
+     "opts": [
+      "Dad's meeting will be on Friday.",
+      "Grandma is going to visit them in the evening.",
+      "Dad must call the bank back before 5 p.m.",
+      "Uncle Ömer called from Canada."
+     ],
+     "a": 3,
+     "exp": "Ömer amca Kanada'dan değil, Almanya'dan aradı. Diğer bilgiler notlarla uyumlu."
+    },
+    {
+     "id": "q3-13",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Phone plans",
+       "head": [
+        "Plan",
+        "Price / month",
+        "Internet",
+        "Minutes"
+       ],
+       "rows": [
+        [
+         "Mini",
+         "₺150",
+         "5 GB",
+         "300"
+        ],
+        [
+         "Smart",
+         "₺250",
+         "20 GB",
+         "1,000"
+        ],
+        [
+         "Max",
+         "₺400",
+         "50 GB",
+         "Unlimited"
+        ],
+        [
+         "Talk",
+         "₺180",
+         "2 GB",
+         "Unlimited"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Defne watches a lot of videos online, so she needs at least 15 GB. She can pay less than ₺300."
+      }
+     ],
+     "q": "Which plan should Defne choose?",
+     "opts": [
+      "Mini",
+      "Smart",
+      "Max",
+      "Talk"
+     ],
+     "a": 1,
+     "exp": "En az 15 GB ve 300 liradan ucuz olan tek paket Smart (20 GB, 250 lira)."
+    },
+    {
+     "id": "q3-14",
+     "q": "Which sentence is NOT polite on the phone?",
+     "opts": [
+      "Could you hold on a moment, please?",
+      "May I ask who's calling?",
+      "What do you want? Speak fast!",
+      "Would you like to leave a message?"
+     ],
+     "a": 2,
+     "exp": "\"What do you want? Speak fast!\" kaba (rude) bir ifadedir. Diğerleri kibar telefon kalıplarıdır."
+    },
+    {
+     "id": "q3-15",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Zeynep",
+       "msgs": [
+        [
+         0,
+         "Hi! Our graduation party is on Friday at 8 p.m. Can you come? 🎓",
+         "19:10"
+        ],
+        [
+         1,
+         "Sure! Where is it?",
+         "19:15"
+        ],
+        [
+         0,
+         "At the Garden Hotel. Don't forget to bring your camera!",
+         "19:16"
+        ],
+        [
+         1,
+         "OK! See you there 😊",
+         "19:16"
+        ]
+       ]
+      }
+     ],
+     "q": "Which question does NOT have an answer in the messages?",
+     "opts": [
+      "What time is the party?",
+      "Where is the party?",
+      "What should the guest bring?",
+      "How much is the ticket?"
+     ],
+     "a": 3,
+     "exp": "Mesajlarda saat (8 p.m.), yer (Garden Hotel) ve getirilecek şey (camera) var. Bilet ücreti yazmıyor."
+    },
+    {
+     "id": "q3-16",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Mom",
+         "The phone is ringing! Can you pick it up, Emre?"
+        ],
+        [
+         "Emre",
+         "Hello?"
+        ],
+        [
+         "Caller",
+         "Hi, can I speak to your mother, please?"
+        ],
+        [
+         "Emre",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Hang on a second. I'll get her.",
+      "I'm sorry, you have the wrong number.",
+      "She is my mother.",
+      "Can I put you through to the manager?"
+     ],
+     "a": 0,
+     "exp": "Annesi evde ve yakında; Emre arayana beklemesini söyleyip annesini çağırır: \"Hang on a second. I'll get her.\""
+    },
+    {
+     "id": "q3-17",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "How do you keep in touch with your relatives overseas?",
+       "items": [
+        [
+         "Mert",
+         "We have a video chat every weekend."
+        ],
+        [
+         "Lina",
+         "I write letters because I love getting post."
+        ],
+        [
+         "Kaan",
+         "I use social networking sites to share photos."
+        ],
+        [
+         "Elif",
+         "I send e-mails twice a month."
+        ]
+       ]
+      }
+     ],
+     "q": "Who uses the oldest way of communication?",
+     "opts": [
+      "Mert",
+      "Lina",
+      "Kaan",
+      "Elif"
+     ],
+     "a": 1,
+     "exp": "Mektup yazmak bunlar arasında en eski iletişim yoludur."
+    },
+    {
+     "id": "q3-18",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "📱 Phone Addiction",
+       "text": "Many teenagers spend more than five hours a day on their smartphones. Experts say this can be addicting and harmful. They advise young people to turn off their phones at dinner, talk face-to-face with their families and never use their phones in bed."
+      }
+     ],
+     "q": "According to the experts, young people should - - - -.",
+     "opts": [
+      "use their phones in bed",
+      "spend more time on social media",
+      "talk to their families face-to-face",
+      "keep their phones on during dinner"
+     ],
+     "a": 2,
+     "exp": "Uzmanlar aileleriyle yüz yüze konuşmalarını tavsiye ediyor. Diğer seçenekler tavsiyelerin tersidir."
+    },
+    {
+     "id": "q3-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Operator",
+         "Thank you for calling Tech Store. Press 1 for orders, press 2 for delivery, press 3 for returns."
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Ayla bought headphones last week, but they don't work. She wants to give them back and get her money."
+      }
+     ],
+     "q": "Which number should Ayla press?",
+     "opts": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Ürünü geri verip parasını almak iade (return) işlemidir; iade için 3'e basılır."
+    },
+    {
+     "id": "q3-20",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🎓",
+       "color": "#4338ca",
+       "title": "JOB AD – ASSISTANT WANTED",
+       "lines": [
+        "• Must speak English clearly",
+        "• Must be polite on the phone",
+        "• Must be available on weekends",
+        "• Must use a computer well",
+        "Call 0212 555 00 11 to arrange an interview"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Name",
+        "English",
+        "Weekends",
+        "Personality"
+       ],
+       "rows": [
+        [
+         "Selim",
+         "good",
+         "busy",
+         "polite"
+        ],
+        [
+         "Nehir",
+         "very good",
+         "free",
+         "polite"
+        ],
+        [
+         "Bulut",
+         "very good",
+         "free",
+         "sometimes rude"
+        ],
+        [
+         "Ece",
+         "weak",
+         "free",
+         "kind"
+        ]
+       ]
+      }
+     ],
+     "q": "Who is the best person for the job?",
+     "opts": [
+      "Selim",
+      "Nehir",
+      "Bulut",
+      "Ece"
+     ],
+     "a": 1,
+     "exp": "İlan iyi İngilizce, hafta sonu müsaitlik ve kibarlık istiyor. Bu üçünü karşılayan tek kişi Nehir."
+    },
+    {
+     "id": "q3-21",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Secretary",
+         "Good morning, Star Company."
+        ],
+        [
+         "Mr. Lee",
+         "Good morning. Could you put me through to the manager, please?"
+        ],
+        [
+         "Secretary",
+         "- - - -"
+        ],
+        [
+         "Mr. Lee",
+         "Thank you."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Hold on, please. I'm connecting you.",
+      "Sorry, I can't hear you. Goodbye.",
+      "Why do you want to speak to him?",
+      "He doesn't want to talk to you."
+     ],
+     "a": 0,
+     "exp": "Bay Lee teşekkür ediyor; sekreter onu müdüre bağladığını kibarca söylemiş olmalı."
+    },
+    {
+     "id": "q3-22",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Communication then and now",
+       "head": [
+        "1950",
+        "Today"
+       ],
+       "rows": [
+        [
+         "letters",
+         "e-mails"
+        ],
+        [
+         "telegrams",
+         "text messages"
+        ],
+        [
+         "home phones",
+         "smartphones"
+        ],
+        [
+         "visiting friends",
+         "video chats"
+        ]
+       ]
+      }
+     ],
+     "q": "According to the table, which of the following is CORRECT?",
+     "opts": [
+      "People sent telegrams in 1950.",
+      "People had video chats in 1950.",
+      "Nobody uses smartphones today.",
+      "Text messages are older than letters."
+     ],
+     "a": 0,
+     "exp": "Tabloya göre 1950'de insanlar telgraf gönderiyordu. Görüntülü sohbet ve akıllı telefon günümüze ait."
+    },
+    {
+     "id": "q3-23",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Mom",
+       "msgs": [
+        [
+         0,
+         "Can you buy some bread on your way home? 🍞",
+         "16:30"
+        ],
+        [
+         1,
+         "Sure! Anything else?",
+         "16:31"
+        ],
+        [
+         0,
+         "And a bottle of milk, please.",
+         "16:31"
+        ],
+        [
+         1,
+         "OK, no problem 👍",
+         "16:32"
+        ]
+       ]
+      }
+     ],
+     "q": "What does Mom want?",
+     "opts": [
+      "Bread and milk",
+      "Only bread",
+      "Milk and cheese",
+      "Bread and eggs"
+     ],
+     "a": 0,
+     "exp": "Annesi önce ekmek, sonra bir şişe süt istiyor."
+    },
+    {
+     "id": "q3-24",
+     "q": "Which of the following is NOT a way to say \"wait\" on the phone?",
+     "opts": [
+      "Hold on, please.",
+      "Hang on a minute.",
+      "Just a moment, please.",
+      "Hang up, please."
+     ],
+     "a": 3,
+     "exp": "\"Hang up\" telefonu kapatmak demektir. Diğerleri \"bekleyin\" anlamına gelir."
+    },
+    {
+     "id": "q3-25",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "✉️ To: info@sunrise.com",
+       "text": "Hello,\nI ordered a smartphone from your website two weeks ago, but the delivery hasn't arrived yet. I called your company three times, but the line was always engaged. Please get back to me as soon as possible.\nKind regards,\nAyşe Tan"
+      }
+     ],
+     "q": "Why is Ayşe writing this e-mail?",
+     "opts": [
+      "To order a new phone",
+      "To complain about a late delivery",
+      "To thank the company",
+      "To arrange an interview"
+     ],
+     "a": 1,
+     "exp": "Ayşe iki hafta önce sipariş ettiği telefonun hâlâ gelmediğinden şikâyet ediyor."
+    }
+   ],
+   "halves": [
+    [
+     "I'm sorry, Mr. Aksoy isn't available now;",
+     "he is in a meeting."
+    ],
+    [
+     "Could you speak more clearly?",
+     "The connection is very bad."
+    ],
+    [
+     "Hold on a minute,",
+     "and I'll put you through."
+    ],
+    [
+     "I called her three times,",
+     "but the line was engaged."
+    ],
+    [
+     "My phone battery is dead,",
+     "so I can't text you."
+    ],
+    [
+     "Ayşe isn't at home right now.",
+     "Would you like to leave a message?"
+    ],
+    [
+     "Once upon a time, people sent telegrams;",
+     "now we send text messages."
+    ],
+    [
+     "I'm busy with my homework now,",
+     "but I'll get back to you in an hour."
+    ],
+    [
+     "My uncle lives overseas,",
+     "so we have a video chat every Sunday."
+    ],
+    [
+     "Don't hang up",
+     "without saying goodbye."
+    ],
+    [
+     "I have a dentist appointment at 3,",
+     "so I can't meet up with you."
+    ],
+    [
+     "Please speak politely on the phone",
+     "because people can't see your face."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d3-1",
+     "title": "Calling a Friend ☎️",
+     "extra": [
+      "rude"
+     ],
+     "lines": [
+      [
+       "Mrs. Er",
+       "Hello?"
+      ],
+      [
+       "Deniz",
+       "Hello, Mrs. Er. This is Deniz. Could I [speak to] Mert, please?"
+      ],
+      [
+       "Mrs. Er",
+       "Sorry, he's not [available] right now. He's at basketball training."
+      ],
+      [
+       "Deniz",
+       "Oh, OK. Can I [leave a message]?"
+      ],
+      [
+       "Mrs. Er",
+       "Of course. Let me get a pen. [Hold on] a second."
+      ],
+      [
+       "Deniz",
+       "Please tell him our [meeting] is at 4 p.m. tomorrow."
+      ],
+      [
+       "Mrs. Er",
+       "No problem. I'll tell him to [call you back]."
+      ],
+      [
+       "Deniz",
+       "Thank you. [Goodbye]!"
+      ]
+     ]
+    },
+    {
+     "id": "d3-2",
+     "title": "At the Office 🏢",
+     "extra": [
+      "flu"
+     ],
+     "lines": [
+      [
+       "Secretary",
+       "Good morning, Blue Sky [Company]. How can I help you?"
+      ],
+      [
+       "Mr. Ateş",
+       "Hello. I'd like to [arrange] an interview for the job."
+      ],
+      [
+       "Secretary",
+       "Sure. Could you tell me your [extension number]?"
+      ],
+      [
+       "Mr. Ateş",
+       "Sorry, I'm calling from my [mobile phone]. It's 0533 123 45 67."
+      ],
+      [
+       "Secretary",
+       "Thank you. I'll [put you through] to the manager."
+      ],
+      [
+       "Mr. Ateş",
+       "Thanks a lot. You're very [kind]."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r3-1",
+     "title": "Phones Then and Now",
+     "text": "My grandpa says that when he was young, there was only one telephone in his village. People went to the post office to make a phone call, and sometimes they waited for hours. To send urgent news to other cities, they sent telegrams. Today, almost everyone has a smartphone. We can text, send e-mails and have video chats with people overseas in seconds. Grandpa thinks smartphones are useful, but he also says that we should talk face-to-face more often.",
+     "tr": "Dedem gençken köyünde yalnızca bir telefon olduğunu söylüyor. İnsanlar telefon görüşmesi yapmak için postaneye gidiyor ve bazen saatlerce bekliyorlardı. Diğer şehirlere acil haber göndermek için telgraf çekiyorlardı. Bugün neredeyse herkesin akıllı telefonu var. Saniyeler içinde mesaj atabilir, e-posta gönderebilir ve yurt dışındaki insanlarla görüntülü sohbet edebiliriz. Dedem akıllı telefonların faydalı olduğunu düşünüyor ama daha sık yüz yüze konuşmamız gerektiğini de söylüyor.",
+     "items": [
+      [
+       "There were many telephones in Grandpa's village.",
+       false
+      ],
+      [
+       "People sent telegrams for urgent news.",
+       true
+      ],
+      [
+       "People sometimes waited for hours to make a call.",
+       true
+      ],
+      [
+       "Grandpa thinks smartphones are useless.",
+       false
+      ],
+      [
+       "Grandpa wants people to talk face-to-face more.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r3-2",
+     "title": "A Busy Morning",
+     "text": "Mr. Arslan is the manager of a small company. This morning, he was very busy. At 9 a.m., he had a meeting with his employees. At 10, a customer called to complain about a late delivery, so Mr. Arslan apologized and promised to get back to her. Then, his secretary put through a call from the company's headquarters in Ankara. Before lunch, he answered fifteen e-mails. He didn't have time to drink his coffee!",
+     "tr": "Bay Arslan küçük bir şirketin müdürü. Bu sabah çok meşguldü. Saat 9'da çalışanlarıyla bir toplantısı vardı. Saat 10'da bir müşteri gecikmiş bir teslimattan şikâyet etmek için aradı; Bay Arslan özür diledi ve ona geri dönmeye söz verdi. Sonra sekreteri, şirketin Ankara'daki genel merkezinden gelen bir aramayı ona bağladı. Öğle yemeğinden önce on beş e-postayı cevapladı. Kahvesini içmeye bile vakti olmadı!",
+     "items": [
+      [
+       "Mr. Arslan had a meeting at 9 a.m.",
+       true
+      ],
+      [
+       "A customer called to thank the company.",
+       false
+      ],
+      [
+       "The headquarters of the company is in Ankara.",
+       true
+      ],
+      [
+       "He answered fifty e-mails before lunch.",
+       false
+      ],
+      [
+       "He drank his coffee calmly.",
+       false
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q4-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🔐",
+       "color": "#1d4ed8",
+       "title": "PASSWORD RULES",
+       "lines": [
+        "✔ At least 8 characters",
+        "✔ At least one capital letter",
+        "✔ At least one number",
+        "✔ At least one symbol (! ? @ #)",
+        "✘ Don't use your name or birthday"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Emre Kaya was born on 12 May 2011. He wants to create a password for his new account."
+      }
+     ],
+     "q": "Which password follows all the rules?",
+     "opts": [
+      "emre2011",
+      "Kaya12052011",
+      "Blue!Sky7",
+      "password!"
+     ],
+     "a": 2,
+     "exp": "\"Blue!Sky7\" 8'den fazla karakterli, büyük harf, rakam ve sembol içeriyor; isim ya da doğum günü değil. Diğerlerinde ya kural eksik ya da isim/doğum tarihi var."
+    },
+    {
+     "id": "q4-2",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🛡️",
+       "color": "#0f766e",
+       "title": "STAY SAFE ONLINE",
+       "lines": [
+        "• Never share your password.",
+        "• Don't share personal information with strangers.",
+        "• Don't open e-mails from people you don't know.",
+        "• Log out after using a public computer.",
+        "• Tell an adult if something online makes you feel bad."
+       ]
+      },
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Selin",
+         "I log out when I use the library computer."
+        ],
+        [
+         "Arda",
+         "I gave my password to my new online friend."
+        ],
+        [
+         "Ece",
+         "I deleted an e-mail from a stranger without opening it."
+        ],
+        [
+         "Mert",
+         "I told my dad about a rude message."
+        ]
+       ]
+      }
+     ],
+     "q": "Who does NOT follow the safety rules?",
+     "opts": [
+      "Selin",
+      "Arda",
+      "Ece",
+      "Mert"
+     ],
+     "a": 1,
+     "exp": "Kural şifrenin asla paylaşılmamasını söylüyor; Arda şifresini internetten tanıdığı biriyle paylaşmış."
+    },
+    {
+     "id": "q4-3",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Why do teenagers go online? (100 students)",
+       "items": [
+        [
+         "Social media",
+         35
+        ],
+        [
+         "Online games",
+         25
+        ],
+        [
+         "Homework & research",
+         22
+        ],
+        [
+         "Online shopping",
+         10
+        ],
+        [
+         "Reading e-books",
+         8
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the chart?",
+     "opts": [
+      "Social media is the most popular reason.",
+      "More students play online games than do research.",
+      "Reading e-books is the least popular activity.",
+      "Online shopping is more popular than online games."
+     ],
+     "a": 3,
+     "exp": "Online alışveriş 10 öğrenciyle, online oyunlar ise 25 öğrenciyle seçilmiş; alışveriş daha popüler değil."
+    },
+    {
+     "id": "q4-4",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Elif",
+         "You should be careful about the things you share online."
+        ],
+        [
+         "Kaan",
+         "What do you mean?"
+        ],
+        [
+         "Elif",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Don't post your home address or phone number.",
+      "I love sharing photos with my friends.",
+      "My laptop is broken.",
+      "Let's play an online game."
+     ],
+     "a": 0,
+     "exp": "Kaan ne demek istediğini soruyor; Elif örnek vererek açıklamalı: ev adresi ya da telefon numarası paylaşılmamalı."
+    },
+    {
+     "id": "q4-5",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Screen Time and School",
+       "text": "A new study shows that students who spend more than four hours a day on social media sleep less and get lower grades. Experts advise students to turn off their phones one hour before bed and to use the Internet mainly for research and homework."
+      }
+     ],
+     "q": "If students want to have better grades, they should - - - -.",
+     "opts": [
+      "spend more time on social media",
+      "turn off their phones before bed",
+      "play online games at night",
+      "sleep less"
+     ],
+     "a": 1,
+     "exp": "Uzmanlar yatmadan bir saat önce telefonun kapatılmasını öneriyor; bu daha iyi notlar için tavsiyedir."
+    },
+    {
+     "id": "q4-6",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "💻",
+       "color": "#334155",
+       "title": "COMPUTER ICONS",
+       "lines": [
+        "🔍 = search",
+        "⬇️ = download",
+        "⬆️ = upload",
+        "🗑️ = delete"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Frank has a video on his phone. He wants to put it on his blog so that his friends can watch it."
+      }
+     ],
+     "q": "Which icon should Frank click?",
+     "opts": [
+      "🔍",
+      "⬇️",
+      "⬆️",
+      "🗑️"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Videoyu bloga koymak, yani internete yüklemek (upload) gerekiyor: ⬆️."
+    },
+    {
+     "id": "q4-7",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "What do we do online at weekends?",
+       "head": [
+        "Name",
+        "Saturday",
+        "Sunday"
+       ],
+       "rows": [
+        [
+         "Mina",
+         "chats online",
+         "reads e-books"
+        ],
+        [
+         "Tuna",
+         "plays online games",
+         "plays online games"
+        ],
+        [
+         "Duru",
+         "does research",
+         "chats online"
+        ],
+        [
+         "Can",
+         "watches videos",
+         "does online shopping"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT?",
+     "opts": [
+      "Tuna does the same thing on both days.",
+      "Mina does online shopping on Sunday.",
+      "Duru plays online games on Saturday.",
+      "Can reads e-books at weekends."
+     ],
+     "a": 0,
+     "exp": "Tuna iki gün de internette oyun oynuyor. Diğer ifadeler tabloyla uyuşmuyor."
+    },
+    {
+     "id": "q4-8",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Ali",
+       "msgs": [
+        [
+         0,
+         "Hey! Did you get my e-mail? 📧",
+         "20:01"
+        ],
+        [
+         1,
+         "No, I didn't. Did you send an attachment?",
+         "20:03"
+        ],
+        [
+         0,
+         "Yes, the project file. Maybe it went to spam.",
+         "20:03"
+        ],
+        [
+         1,
+         "Found it! Thanks. I'll check it and reply tomorrow.",
+         "20:06"
+        ]
+       ]
+      }
+     ],
+     "q": "What will Ali's friend do tomorrow?",
+     "opts": [
+      "Send a new attachment",
+      "Reply to Ali's e-mail",
+      "Delete the project file",
+      "Create a new account"
+     ],
+     "a": 1,
+     "exp": "Arkadaşı dosyayı kontrol edip yarın cevap vereceğini söylüyor (I'll check it and reply tomorrow)."
+    },
+    {
+     "id": "q4-9",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "The Internet: good or bad?",
+       "head": [
+        "Advantages 👍",
+        "Disadvantages 👎"
+       ],
+       "rows": [
+        [
+         "fast communication",
+         "cyberbullying"
+        ],
+        [
+         "easy research",
+         "Internet addiction"
+        ],
+        [
+         "online learning",
+         "fake news"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is a DISADVANTAGE of the Internet according to the table?",
+     "opts": [
+      "We can find information easily.",
+      "We can talk to friends quickly.",
+      "Some people become Internet addicts.",
+      "We can take online courses."
+     ],
+     "a": 2,
+     "exp": "Tabloda internet bağımlılığı (Internet addiction) dezavantajlar sütununda."
+    },
+    {
+     "id": "q4-10",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "📖 Online Library",
+       "text": "You can borrow e-books from our online library for free. First, sign up with your e-mail address. Then, confirm your account by clicking the link in our e-mail. After that, log in and choose up to three books. You can read them for two weeks."
+      }
+     ],
+     "q": "What should you do right after you sign up?",
+     "opts": [
+      "Choose three books",
+      "Confirm your account",
+      "Log in",
+      "Read the books"
+     ],
+     "a": 1,
+     "exp": "Kaydolduktan sonraki adım (Then) gelen e-postadaki bağlantıya tıklayarak hesabı onaylamaktır."
+    },
+    {
+     "id": "q4-11",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Sena",
+         "There's an online coding course this weekend. Are you interested?"
+        ],
+        [
+         "Deniz",
+         "- - - - However, I'll try to join it."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following does NOT complete the conversation?",
+     "opts": [
+      "My laptop is a bit slow.",
+      "My Internet connection isn't very good.",
+      "I'm quite busy this weekend.",
+      "I can't wait to join it!"
+     ],
+     "a": 3,
+     "exp": "\"However, I'll try to join it\" bir sorundan sonra gelir. \"I can't wait to join it!\" bir sorun belirtmiyor; \"However\" ile uyumsuz."
+    },
+    {
+     "id": "q4-12",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Our Class Rules for the Computer Lab",
+       "items": [
+        [
+         "Rule 1",
+         "Don't eat or drink near the computers.",
+         "Teacher"
+        ],
+        [
+         "Rule 2",
+         "Log out before you leave.",
+         "Teacher"
+        ],
+        [
+         "Rule 3",
+         "Use the Internet only for research.",
+         "Teacher"
+        ],
+        [
+         "Rule 4",
+         "Don't download games.",
+         "Teacher"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Yesterday, Burak ate a sandwich next to his computer and downloaded a game during the lesson."
+      }
+     ],
+     "q": "Which rules did Burak break?",
+     "opts": [
+      "Rule 1 and Rule 4",
+      "Rule 2 and Rule 3",
+      "Rule 1 and Rule 2",
+      "Rule 3 and Rule 4"
+     ],
+     "a": 0,
+     "keep": true,
+     "exp": "Bilgisayarın yanında yemek yemek 1. kuralı, oyun indirmek 4. kuralı çiğner."
+    },
+    {
+     "id": "q4-13",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What is the Internet for you?",
+       "items": [
+        [
+         "Kerem",
+         "It's a great tool to do research for my projects."
+        ],
+        [
+         "Lale",
+         "I feel isolated when I spend too much time online."
+        ],
+        [
+         "Sarp",
+         "It helps me keep in touch with my relatives abroad."
+        ],
+        [
+         "Nil",
+         "Some websites share fake news, and that's harmful."
+        ]
+       ]
+      }
+     ],
+     "q": "Who talks about the disadvantages of the Internet?",
+     "opts": [
+      "Kerem and Sarp",
+      "Lale and Nil",
+      "Kerem and Lale",
+      "Sarp and Nil"
+     ],
+     "a": 1,
+     "exp": "Lale kendini yalnız hissettiğini, Nil sahte haberlerin zararlı olduğunu söylüyor; bunlar dezavantajlardır."
+    },
+    {
+     "id": "q4-14",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Internet packages",
+       "head": [
+        "Package",
+        "Speed",
+        "Price / month"
+       ],
+       "rows": [
+        [
+         "Basic",
+         "16 Mbps",
+         "₺250"
+        ],
+        [
+         "Home",
+         "50 Mbps",
+         "₺350"
+        ],
+        [
+         "Gamer",
+         "100 Mbps",
+         "₺550"
+        ],
+        [
+         "Family+",
+         "100 Mbps",
+         "₺450"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The Er family plays online games, so they need at least 100 Mbps. They want to pay as little as possible."
+      }
+     ],
+     "q": "Which package should they choose?",
+     "opts": [
+      "Basic",
+      "Home",
+      "Gamer",
+      "Family+"
+     ],
+     "a": 3,
+     "exp": "100 Mbps olan paketler Gamer ve Family+. En ucuzu Family+ (450 lira)."
+    },
+    {
+     "id": "q4-15",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Ozan's Story",
+       "text": "Ozan used to spend ten hours a day online. He stopped meeting his friends and his grades went down. His parents were worried. Then, Ozan joined a basketball team and started to read books. Now he goes online only for one hour a day, and he feels much happier."
+      }
+     ],
+     "q": "Which word described Ozan in the past?",
+     "opts": [
+      "Internet addict",
+      "stranger",
+      "member",
+      "enemy"
+     ],
+     "a": 0,
+     "exp": "Günde on saat internette kalıp arkadaşlarından uzaklaşan biri internet bağımlısıdır (Internet addict)."
+    },
+    {
+     "id": "q4-16",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Mom",
+         "Why are you so upset?"
+        ],
+        [
+         "Ela",
+         "Someone wrote rude comments under my photos."
+        ],
+        [
+         "Mom",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the best response?",
+     "opts": [
+      "Don't reply to them. Let's block that person and report it.",
+      "Write rude comments to them too.",
+      "Share more personal information.",
+      "Give your password to them."
+     ],
+     "a": 0,
+     "exp": "Siber zorbalıkta en doğru davranış cevap vermemek, kişiyi engellemek ve durumu bildirmektir."
+    },
+    {
+     "id": "q4-17",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Unknown 🤔",
+       "msgs": [
+        [
+         0,
+         "Congratulations! You won a free smartphone! 🎁",
+         "22:15"
+        ],
+        [
+         0,
+         "Click this link and enter your password to get it.",
+         "22:15"
+        ]
+       ]
+      }
+     ],
+     "q": "What should you do?",
+     "opts": [
+      "Click the link quickly.",
+      "Send your password.",
+      "Ignore the message and delete it.",
+      "Share the link with your friends."
+     ],
+     "a": 2,
+     "exp": "Yabancıdan gelen \"bedava hediye\" mesajı bir tuzaktır (trap). Şifre verilmemeli; mesaj göz ardı edilip silinmeli."
+    },
+    {
+     "id": "q4-18",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Hours online per day (8C)",
+       "items": [
+        [
+         "Defne",
+         1
+        ],
+        [
+         "Kaan",
+         6
+        ],
+        [
+         "Mira",
+         3
+        ],
+        [
+         "Bora",
+         2
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Our teacher says more than 3 hours a day online is too much for teenagers."
+      }
+     ],
+     "q": "Who spends too much time online?",
+     "opts": [
+      "Defne",
+      "Kaan",
+      "Mira",
+      "Bora"
+     ],
+     "a": 1,
+     "exp": "3 saatten fazla internette kalan tek kişi Kaan (6 saat). Mira tam 3 saat; \"more than 3\" değil."
+    },
+    {
+     "id": "q4-19",
+     "q": "Your computer doesn't work properly. It keeps closing programs. What should you do first?",
+     "opts": [
+      "Run a virus programme.",
+      "Share your password.",
+      "Download more games.",
+      "Throw it away."
+     ],
+     "a": 0,
+     "exp": "Bilgisayar düzgün çalışmıyorsa ilk mantıklı adım virüs programı çalıştırıp sorunu kontrol etmektir."
+    },
+    {
+     "id": "q4-20",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "📢 SIGN UP TODAY!",
+       "text": "Join our free online drawing course! Register on our website, create a username and start learning. The course has 10 video lessons. You can also chat live with the teacher every Friday at 7 p.m."
+      }
+     ],
+     "q": "Which question does NOT have an answer in the text?",
+     "opts": [
+      "How much is the course?",
+      "How many lessons are there?",
+      "When can you chat with the teacher?",
+      "Who is the teacher?"
+     ],
+     "a": 3,
+     "exp": "Kursun ücretsiz olduğu, 10 ders olduğu ve öğretmenle cuma 19:00'da sohbet edilebileceği yazıyor. Öğretmenin kim olduğu yazmıyor."
+    },
+    {
+     "id": "q4-21",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Can",
+         "I can't connect to the Internet. What should I do?"
+        ],
+        [
+         "Tech",
+         "- - - -"
+        ],
+        [
+         "Can",
+         "OK, I'll restart it now."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Turn off your modem and turn it on again.",
+      "Buy a new laptop.",
+      "Delete all your files.",
+      "Write a blog post."
+     ],
+     "a": 0,
+     "exp": "Can \"I'll restart it\" diyor; teknisyen modemi kapatıp açmasını (yeniden başlatmasını) önermiş olmalı."
+    },
+    {
+     "id": "q4-22",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Who uses what?",
+       "head": [
+        "Name",
+        "Device",
+        "Used for"
+       ],
+       "rows": [
+        [
+         "Ayla",
+         "laptop",
+         "doing research"
+        ],
+        [
+         "Burak",
+         "smartphone",
+         "chatting online"
+        ],
+        [
+         "Ceren",
+         "tablet",
+         "reading e-books"
+        ],
+        [
+         "Doruk",
+         "desktop",
+         "playing online games"
+        ]
+       ]
+      }
+     ],
+     "q": "Who uses a portable computer for homework?",
+     "opts": [
+      "Ayla",
+      "Burak",
+      "Ceren",
+      "Doruk"
+     ],
+     "a": 0,
+     "exp": "Taşınabilir bilgisayar = laptop; araştırma ödev içindir. Ayla dizüstü bilgisayarını araştırma için kullanıyor."
+    },
+    {
+     "id": "q4-23",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Mia's opinion",
+       "text": "I think social media is useful because I can share photos with my family abroad. However, I never accept friend requests from strangers, and I keep my account private. I also don't spend more than an hour a day online."
+      }
+     ],
+     "q": "We understand from the text that Mia - - - -.",
+     "opts": [
+      "is careful on social media",
+      "shares her password with friends",
+      "is an Internet addict",
+      "accepts friend requests from everyone"
+     ],
+     "a": 0,
+     "exp": "Yabancıların isteklerini kabul etmemesi, hesabını gizli tutması ve sınırlı süre kullanması onun dikkatli olduğunu gösterir."
+    },
+    {
+     "id": "q4-24",
+     "q": "Which of the following is NOT a way to protect your computer?",
+     "opts": [
+      "Using a strong password",
+      "Running a virus programme",
+      "Opening attachments from strangers",
+      "Logging out after use"
+     ],
+     "a": 2,
+     "exp": "Yabancılardan gelen ekleri açmak bilgisayara virüs bulaştırabilir; koruyucu değil, risklidir."
+    },
+    {
+     "id": "q4-25",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "What happens online in one minute?",
+       "items": [
+        [
+         "E-mails sent (millions)",
+         190
+        ],
+        [
+         "Videos watched (millions)",
+         4
+        ],
+        [
+         "Searches (millions)",
+         6
+        ],
+        [
+         "Photos shared (millions)",
+         1
+        ]
+       ]
+      }
+     ],
+     "q": "According to the chart, in one minute - - - -.",
+     "opts": [
+      "people share more photos than they send e-mails",
+      "people send about 190 million e-mails",
+      "people watch more videos than they search",
+      "people search fewer than one million times"
+     ],
+     "a": 1,
+     "exp": "Grafiğe göre bir dakikada yaklaşık 190 milyon e-posta gönderiliyor. Arama (6) video izlemeden (4) fazla."
+    }
+   ],
+   "halves": [
+    [
+     "Never share your password with anyone;",
+     "otherwise, someone can steal your account."
+    ],
+    [
+     "I deleted the file by mistake,",
+     "so I lost my homework."
+    ],
+    [
+     "My Internet connection is very slow,",
+     "so I can't watch videos."
+    ],
+    [
+     "Run a virus programme",
+     "to protect your computer."
+    ],
+    [
+     "Always log out",
+     "when you finish using a public computer."
+    ],
+    [
+     "The Internet is very useful;",
+     "however, it can be addicting."
+    ],
+    [
+     "She writes a travel blog",
+     "and uploads pictures every week."
+    ],
+    [
+     "Click on the link in the e-mail",
+     "to confirm your account."
+    ],
+    [
+     "I read e-books online",
+     "instead of buying paper books."
+    ],
+    [
+     "Don't open e-mails from strangers",
+     "because they can contain viruses."
+    ],
+    [
+     "My brother is an Internet addict;",
+     "he spends ten hours a day online."
+    ],
+    [
+     "To sum up, the Internet has advantages",
+     "and disadvantages."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d4-1",
+     "title": "A New Account 🔐",
+     "extra": [
+      "broken"
+     ],
+     "lines": [
+      [
+       "Leo",
+       "Can you help me? I want to [create] an account on this website."
+      ],
+      [
+       "Ece",
+       "Sure. First, click on '[Sign up]'."
+      ],
+      [
+       "Leo",
+       "OK. Now it wants a [username] and a password."
+      ],
+      [
+       "Ece",
+       "Choose a [strong] password with numbers and symbols."
+      ],
+      [
+       "Leo",
+       "Done! What's next?"
+      ],
+      [
+       "Ece",
+       "Check your e-mails and [confirm] your account. Then you can [log in]."
+      ],
+      [
+       "Leo",
+       "Great! And I'll never [share] my password with anyone."
+      ]
+     ]
+    },
+    {
+     "id": "d4-2",
+     "title": "Internet Problems 🛜",
+     "extra": [
+      "nickname"
+     ],
+     "lines": [
+      [
+       "Mom",
+       "Why are you so angry, Kaan?"
+      ],
+      [
+       "Kaan",
+       "My [connection] is so slow! I can't [download] my homework file."
+      ],
+      [
+       "Mom",
+       "Did you restart the [modem]?"
+      ],
+      [
+       "Kaan",
+       "Yes, but it didn't work. Maybe my laptop has a [virus]."
+      ],
+      [
+       "Mom",
+       "Then [run a virus programme]. It's important to [protect] your computer."
+      ],
+      [
+       "Kaan",
+       "You're right. I'll do it now."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r4-1",
+     "title": "The Internet: A Friend or an Enemy?",
+     "text": "Today, most teenagers can't imagine a life without the Internet. They use it to do research, chat with friends, play games and watch videos. The Internet has many advantages: it's fast, cheap and full of useful information. However, it also has disadvantages. Some teenagers become Internet addicts and feel isolated. Others share personal information with strangers, which is a big risk. To sum up, the Internet can be our friend if we use it carefully.",
+     "tr": "Bugün çoğu genç internetsiz bir hayat düşünemiyor. Onu araştırma yapmak, arkadaşlarla sohbet etmek, oyun oynamak ve video izlemek için kullanıyorlar. İnternetin birçok avantajı var: hızlı, ucuz ve faydalı bilgilerle dolu. Ancak dezavantajları da var. Bazı gençler internet bağımlısı oluyor ve kendini yalnız hissediyor. Diğerleri yabancılarla kişisel bilgilerini paylaşıyor ki bu büyük bir risk. Özetle, internet dikkatli kullanırsak dostumuz olabilir.",
+     "items": [
+      [
+       "Teenagers use the Internet for many different reasons.",
+       true
+      ],
+      [
+       "The Internet has only advantages.",
+       false
+      ],
+      [
+       "Some Internet addicts feel lonely.",
+       true
+      ],
+      [
+       "Sharing personal information with strangers is safe.",
+       false
+      ],
+      [
+       "The writer thinks we should use the Internet carefully.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r4-2",
+     "title": "Nehir's Blog",
+     "text": "Hi everyone! I started this blog two years ago. I upload pictures of my drawings every Saturday, and my followers write comments. Last month, I joined an online drawing tournament and came second! I never share my address or school name online, and I only accept comments from people I know. My parents check my blog once a week, too.",
+     "tr": "Herkese merhaba! Bu bloga iki yıl önce başladım. Her cumartesi çizimlerimin resimlerini yüklüyorum ve takipçilerim yorum yazıyor. Geçen ay çevrim içi bir resim turnuvasına katıldım ve ikinci oldum! Adresimi ya da okulumun adını internette asla paylaşmam ve yalnızca tanıdığım insanların yorumlarını kabul ederim. Ailem de blogumu haftada bir kontrol ediyor.",
+     "items": [
+      [
+       "Nehir started her blog last month.",
+       false
+      ],
+      [
+       "She uploads pictures every Saturday.",
+       true
+      ],
+      [
+       "She won first place in the tournament.",
+       false
+      ],
+      [
+       "She shares her school name online.",
+       false
+      ],
+      [
+       "Her parents check her blog weekly.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q5-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🪂",
+       "color": "#0369a1",
+       "title": "SKY HIGH ADVENTURES",
+       "lines": [
+        "Paragliding in Ölüdeniz",
+        "✔ No experience needed",
+        "✔ Fly with a professional pilot",
+        "✔ Age: 12+",
+        "✘ Not for people with heart problems",
+        "Price: ₺3,000 (photos & video included)"
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT true about the activity?",
+     "opts": [
+      "You don't need any experience.",
+      "Children under 12 can't join it.",
+      "You fly alone without a pilot.",
+      "Photos are included in the price."
+     ],
+     "a": 2,
+     "exp": "Broşürde profesyonel bir pilotla uçulduğu yazıyor; tek başına uçulmuyor."
+    },
+    {
+     "id": "q5-2",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Favourite extreme sports of 8A (30 students)",
+       "items": [
+        [
+         "Rafting",
+         10
+        ],
+        [
+         "Bungee jumping",
+         4
+        ],
+        [
+         "Paragliding",
+         8
+        ],
+        [
+         "Scuba diving",
+         6
+        ],
+        [
+         "Rock climbing",
+         2
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "The majority of students like bungee jumping.",
+      "Paragliding is in the second rank.",
+      "Rock climbing is more popular than scuba diving.",
+      "Nobody likes rock climbing."
+     ],
+     "a": 1,
+     "exp": "Rafting 10 ile birinci, yamaç paraşütü 8 ile ikinci sırada (in the second rank)."
+    },
+    {
+     "id": "q5-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Ayşe",
+         "I prefer camping to skydiving because it's safer."
+        ],
+        [
+         "Ozan",
+         "I'd rather go rafting than hiking. I love fighting with the waves."
+        ],
+        [
+         "Lina",
+         "I prefer indoor sports. Outdoor sports are tiring for me."
+        ],
+        [
+         "Taha",
+         "I'd rather go scuba diving than surfing. I want to see sea creatures."
+        ]
+       ]
+      }
+     ],
+     "q": "Who prefers a water sport to a land sport?",
+     "opts": [
+      "Ayşe",
+      "Ozan",
+      "Lina",
+      "Taha"
+     ],
+     "a": 1,
+     "exp": "Ozan rafting'i (su sporu) doğa yürüyüşüne (kara sporu) tercih ediyor. Taha'nın iki seçeneği de su sporu."
+    },
+    {
+     "id": "q5-4",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Can",
+         "Do you want to try bungee jumping with me this weekend?"
+        ],
+        [
+         "Elif",
+         "- - - - I'm afraid of height."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Absolutely, I'd love to!",
+      "No way!",
+      "That sounds thrilling!",
+      "Sure, why not?"
+     ],
+     "a": 1,
+     "exp": "Elif yükseklikten korktuğunu söylüyor, yani teklifi reddediyor: \"No way!\""
+    },
+    {
+     "id": "q5-5",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Equipment you need",
+       "head": [
+        "Sport",
+        "Equipment"
+       ],
+       "rows": [
+        [
+         "Scuba diving",
+         "diving suit, special breathing equipment"
+        ],
+        [
+         "Rock climbing",
+         "rope, helmet"
+        ],
+        [
+         "Skiing",
+         "goggles, skis"
+        ],
+        [
+         "Skateboarding",
+         "skateboard, helmet, knee pads"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Berk needs a helmet but he doesn't need a rope."
+      }
+     ],
+     "q": "Which sport is Berk going to do?",
+     "opts": [
+      "Scuba diving",
+      "Rock climbing",
+      "Skiing",
+      "Skateboarding"
+     ],
+     "a": 3,
+     "exp": "Kask gerektiren sporlar kaya tırmanışı ve kaykay; ip gerektirmeyen kaykaydır."
+    },
+    {
+     "id": "q5-6",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Caving in Dim Cave",
+       "text": "Dim Cave in Alanya is one of the most fascinating caves in Turkey. Visitors walk through the darkness with a guide and explore amazing rock shapes. The temperature inside is 18°C all year. Don't forget to wear comfortable shoes. Children under 7 can't enter."
+      }
+     ],
+     "q": "Which question can NOT be answered according to the text?",
+     "opts": [
+      "Where is Dim Cave?",
+      "What is the temperature in the cave?",
+      "How much is the ticket?",
+      "What should visitors wear?"
+     ],
+     "a": 2,
+     "exp": "Metinde mağaranın yeri, sıcaklığı ve rahat ayakkabı giyilmesi gerektiği var; bilet fiyatı yok."
+    },
+    {
+     "id": "q5-7",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Deniz",
+         "What do you think about skydiving?"
+        ],
+        [
+         "Mert",
+         "I think it's really thrilling."
+        ],
+        [
+         "Deniz",
+         "- - - - It's too dangerous."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "I totally agree with you.",
+      "I don't agree with you.",
+      "You're absolutely right.",
+      "Me too!"
+     ],
+     "a": 1,
+     "exp": "Deniz paraşütle atlamanın çok tehlikeli olduğunu düşünüyor; Mert'e katılmıyor."
+    },
+    {
+     "id": "q5-8",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Adventure Camp Programme",
+       "head": [
+        "Day",
+        "Morning",
+        "Afternoon"
+       ],
+       "rows": [
+        [
+         "Monday",
+         "hiking",
+         "canoeing"
+        ],
+        [
+         "Tuesday",
+         "rock climbing",
+         "camping"
+        ],
+        [
+         "Wednesday",
+         "rafting",
+         "swimming"
+        ],
+        [
+         "Thursday",
+         "mountain biking",
+         "zipline"
+        ]
+       ]
+      }
+     ],
+     "q": "On which day can you do two water sports?",
+     "opts": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Çarşamba günü rafting ve yüzme var; ikisi de su sporu. Pazartesi yalnızca kano su sporudur."
+    },
+    {
+     "id": "q5-9",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Meet Lynn Hill",
+       "text": "Lynn Hill is a famous American rock climber. She started climbing when she was 14. In 1993, she climbed a very difficult rock face in Yosemite without falling. Many people thought it was impossible. She loves pushing her limits, but she always says safety comes first."
+      }
+     ],
+     "q": "Which word best describes Lynn Hill?",
+     "opts": [
+      "lazy",
+      "adventurous",
+      "scared",
+      "boring"
+     ],
+     "a": 1,
+     "exp": "Zor kayalara tırmanan, sınırlarını zorlamayı seven biri maceraperesttir (adventurous)."
+    },
+    {
+     "id": "q5-10",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "How do you feel about extreme sports?",
+       "items": [
+        [
+         "Kerem",
+         "They're exciting, but they're too risky for me."
+        ],
+        [
+         "Melis",
+         "I love the adrenaline. I want to try all of them!"
+        ],
+        [
+         "Arda",
+         "Watching them on TV is enough for me."
+        ],
+        [
+         "Zeynep",
+         "I'd never take such a risk."
+        ]
+       ]
+      }
+     ],
+     "q": "Who is eager to try extreme sports?",
+     "opts": [
+      "Kerem",
+      "Melis",
+      "Arda",
+      "Zeynep"
+     ],
+     "a": 1,
+     "exp": "Melis adrenalini sevdiğini ve hepsini denemek istediğini söylüyor."
+    },
+    {
+     "id": "q5-11",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Rafting Club 🚣",
+       "msgs": [
+        [
+         0,
+         "Hi! Our next trip is on Saturday at 8 a.m.",
+         "18:02"
+        ],
+        [
+         1,
+         "Great! What should I bring?",
+         "18:05"
+        ],
+        [
+         0,
+         "Bring extra clothes and a towel. We give you a helmet and a life jacket.",
+         "18:06"
+        ],
+        [
+         1,
+         "Perfect. See you on Saturday!",
+         "18:07"
+        ]
+       ]
+      }
+     ],
+     "q": "What does the club NOT give the participants?",
+     "opts": [
+      "a helmet",
+      "a life jacket",
+      "a towel",
+      "a rubber boat"
+     ],
+     "a": 2,
+     "exp": "Kulüp kask ve can yeleği veriyor; havluyu katılımcıların kendisinin getirmesi gerekiyor."
+    },
+    {
+     "id": "q5-12",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Sports Survey",
+       "head": [
+        "",
+        "Team sports",
+        "Individual sports"
+       ],
+       "rows": [
+        [
+         "Boys",
+         "14",
+         "6"
+        ],
+        [
+         "Girls",
+         "8",
+         "12"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT?",
+     "opts": [
+      "Most boys prefer individual sports.",
+      "More girls prefer individual sports than team sports.",
+      "Nobody likes team sports.",
+      "Girls and boys have the same preferences."
+     ],
+     "a": 1,
+     "exp": "Kızların 12'si bireysel, 8'i takım sporlarını seçmiş; bireysel sporları tercih eden kız daha fazla."
+    },
+    {
+     "id": "q5-13",
+     "q": "\"Bungee jumping is a sport in which people jump from a high place with an - - - - rope.\"",
+     "opts": [
+      "elastic",
+      "wooden",
+      "rough",
+      "rare"
+     ],
+     "a": 0,
+     "exp": "Bungee halatı esnektir (elastic); bu yüzden atlayan kişi yukarı aşağı gider."
+    },
+    {
+     "id": "q5-14",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏜️",
+       "color": "#b45309",
+       "title": "DESERT SAFARI",
+       "lines": [
+        "🐪 Ride a camel",
+        "🏂 Try sandboarding",
+        "🌙 Listen to the sound of silence at night",
+        "⛺ Sleep in a tent under the stars",
+        "3 days – ₺8,500"
+       ]
+      }
+     ],
+     "q": "Which activity is NOT in the programme?",
+     "opts": [
+      "Camel riding",
+      "Sandboarding",
+      "Swimming with dolphins",
+      "Camping"
+     ],
+     "a": 2,
+     "exp": "Çöl safarisinde yunuslarla yüzme yok; deve, kum kayağı ve çadırda uyuma var."
+    },
+    {
+     "id": "q5-15",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Reporter",
+         "Why do you like skydiving?"
+        ],
+        [
+         "Pilot",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the most suitable answer?",
+     "opts": [
+      "Because I love feeling the wind and floating in the air.",
+      "Because it is cheap and boring.",
+      "I usually go there by bus.",
+      "I started it five years ago."
+     ],
+     "a": 0,
+     "exp": "\"Why\" sorusu sebep ister; rüzgarı hissetmek ve havada süzülmek sebeptir."
+    },
+    {
+     "id": "q5-16",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "Ice climbing is extremely challenging. You need special shoes, a helmet, ropes and a lot of training. The weather can change suddenly, and the ice may break. That's why climbers should never go alone."
+      }
+     ],
+     "q": "The main idea of the text is that ice climbing - - - -.",
+     "opts": [
+      "is easy for everyone",
+      "is a risky sport that needs preparation",
+      "doesn't need any equipment",
+      "is a popular team sport"
+     ],
+     "a": 1,
+     "exp": "Metin ekipman, antrenman ve tehlikeleri anlatıyor: buz tırmanışı hazırlık gerektiren riskli bir spordur."
+    },
+    {
+     "id": "q5-17",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Why do people do extreme sports?",
+       "items": [
+        [
+         "To feel the adrenaline",
+         45
+        ],
+        [
+         "To push their limits",
+         25
+        ],
+        [
+         "To be famous",
+         10
+        ],
+        [
+         "To enjoy nature",
+         20
+        ]
+       ]
+      }
+     ],
+     "q": "According to the chart, the least common reason is - - - -.",
+     "opts": [
+      "feeling the adrenaline",
+      "pushing limits",
+      "becoming famous",
+      "enjoying nature"
+     ],
+     "a": 2,
+     "exp": "En düşük değer 10 ile \"ünlü olmak\" (to be famous)."
+    },
+    {
+     "id": "q5-18",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Ece",
+         "I'm afraid of water, so I don't like water sports."
+        ],
+        [
+         "Burak",
+         "I don't like height."
+        ],
+        [
+         "Nur",
+         "I hate the dark."
+        ],
+        [
+         "Kaya",
+         "I'm scared of speed."
+        ]
+       ]
+      }
+     ],
+     "q": "Who would NOT enjoy caving?",
+     "opts": [
+      "Ece",
+      "Burak",
+      "Nur",
+      "Kaya"
+     ],
+     "a": 2,
+     "exp": "Mağaracılıkta karanlıkta yürünür; karanlıktan nefret eden Nur bundan hoşlanmaz."
+    },
+    {
+     "id": "q5-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Ali",
+         "Let's go hiking on Sunday."
+        ],
+        [
+         "Su",
+         "Hmm, I'd rather go canoeing. It's more exciting."
+        ],
+        [
+         "Ali",
+         "OK. - - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Let's go canoeing then.",
+      "I hate canoeing.",
+      "Hiking is better.",
+      "I don't agree."
+     ],
+     "a": 0,
+     "exp": "Ali \"OK\" diyerek Su'nun önerisini kabul ediyor: \"O zaman kanoya gidelim.\""
+    },
+    {
+     "id": "q5-20",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Top Adventure Spots in Turkey",
+       "head": [
+        "Place",
+        "Activity"
+       ],
+       "rows": [
+        [
+         "Ölüdeniz",
+         "paragliding"
+        ],
+        [
+         "Köprülü Canyon",
+         "rafting"
+        ],
+        [
+         "Kaş",
+         "scuba diving"
+        ],
+        [
+         "Erciyes",
+         "skiing"
+        ],
+        [
+         "Cappadocia",
+         "hot-air balloon"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Defne wants to see sea creatures on her holiday."
+      }
+     ],
+     "q": "Where should Defne go?",
+     "opts": [
+      "Ölüdeniz",
+      "Kaş",
+      "Erciyes",
+      "Cappadocia"
+     ],
+     "a": 1,
+     "exp": "Deniz canlılarını görmek için tüplü dalış gerekir; tabloda tüplü dalış Kaş'ta."
+    },
+    {
+     "id": "q5-21",
+     "q": "Which of the following is an AIR sport?",
+     "opts": [
+      "canoeing",
+      "hang-gliding",
+      "caving",
+      "trekking"
+     ],
+     "a": 1,
+     "exp": "Yelken kanat (hang-gliding) havada yapılır; diğerleri su veya kara sporlarıdır."
+    },
+    {
+     "id": "q5-22",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Safety Tips for Mountain Biking",
+       "items": [
+        [
+         "Tip 1",
+         "Always wear a helmet.",
+         "Coach"
+        ],
+        [
+         "Tip 2",
+         "Check your brakes before you ride.",
+         "Coach"
+        ],
+        [
+         "Tip 3",
+         "Don't ride alone on wild tracks.",
+         "Coach"
+        ],
+        [
+         "Tip 4",
+         "Take enough water.",
+         "Coach"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Yesterday, Kaan rode on a wild mountain track alone. He wore his helmet and took two bottles of water."
+      }
+     ],
+     "q": "Which tip did Kaan NOT follow?",
+     "opts": [
+      "Tip 1",
+      "Tip 2",
+      "Tip 3",
+      "Tip 4"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Kaan vahşi parkurda tek başına sürdü; bu 3. ipucuna aykırı."
+    },
+    {
+     "id": "q5-23",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "My first rafting trip",
+       "text": "Last summer I went rafting for the first time. At first, I was scared because the river was very rough. But our guide was really helpful, and we rowed through the waves as a team. When we finished, I felt proud. It was an unforgettable experience!"
+      }
+     ],
+     "q": "How did the writer feel at the END of the trip?",
+     "opts": [
+      "scared",
+      "bored",
+      "proud",
+      "disappointed"
+     ],
+     "a": 2,
+     "exp": "Başta korkmuş ama bitirince gurur duymuş (I felt proud)."
+    },
+    {
+     "id": "q5-24",
+     "q": "\"I can't stand roller coasters. They make me feel sick.\" This person thinks roller coasters are - - - -.",
+     "opts": [
+      "amazing",
+      "terrible",
+      "fascinating",
+      "thrilling"
+     ],
+     "a": 1,
+     "exp": "\"Can't stand\" dayanamamak demektir; kişi hız trenlerini berbat (terrible) buluyor."
+    },
+    {
+     "id": "q5-25",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Number of visitors to Adventure Park",
+       "items": [
+        [
+         "Zipline",
+         300
+        ],
+        [
+         "Climbing wall",
+         150
+        ],
+        [
+         "Labyrinth",
+         450
+        ],
+        [
+         "Bungee",
+         100
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT?",
+     "opts": [
+      "The labyrinth is the most popular activity.",
+      "Bungee jumping is more popular than the zipline.",
+      "The climbing wall has the fewest visitors.",
+      "The zipline is in the first rank."
+     ],
+     "a": 0,
+     "exp": "Labirent 450 ziyaretçiyle en popüler etkinlik. En az ziyaretçi bungee'de (100)."
+    }
+   ],
+   "halves": [
+    [
+     "I'd rather go rafting",
+     "than stay at home all weekend."
+    ],
+    [
+     "You should wear a helmet",
+     "when you go rock climbing."
+    ],
+    [
+     "She is afraid of height,",
+     "so she never tries skydiving."
+    ],
+    [
+     "Scuba diving is fascinating",
+     "because you can see sea creatures."
+    ],
+    [
+     "In bungee jumping, you jump",
+     "with an elastic rope."
+    ],
+    [
+     "Ice climbing is extremely dangerous;",
+     "therefore, you need a lot of training."
+    ],
+    [
+     "I prefer team sports",
+     "to individual sports."
+    ],
+    [
+     "Never go caving alone;",
+     "always go with a guide."
+    ],
+    [
+     "In paragliding, you can",
+     "float in the air like a bird."
+    ],
+    [
+     "Rafting is a water sport",
+     "in which you row a rubber boat."
+    ],
+    [
+     "The majority of the students",
+     "voted for hiking."
+    ],
+    [
+     "Extreme athletes love",
+     "pushing their limits."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d5-1",
+     "title": "Weekend Plans 🧗",
+     "extra": [
+      "boring"
+     ],
+     "lines": [
+      [
+       "Ece",
+       "What are you doing this weekend?"
+      ],
+      [
+       "Mert",
+       "I'm going [rock climbing] with my cousin."
+      ],
+      [
+       "Ece",
+       "Wow! Isn't it [dangerous]?"
+      ],
+      [
+       "Mert",
+       "Not really. We always wear a [helmet] and use strong [ropes]."
+      ],
+      [
+       "Ece",
+       "I'd rather go [hiking]. It's safer."
+      ],
+      [
+       "Mert",
+       "Come with us! It's a great [experience]."
+      ]
+     ]
+    },
+    {
+     "id": "d5-2",
+     "title": "At the Sea 🤿",
+     "extra": [
+      "desert"
+     ],
+     "lines": [
+      [
+       "Guide",
+       "Are you ready for your first [scuba diving] lesson?"
+      ],
+      [
+       "Lara",
+       "Yes, but I'm a bit nervous."
+      ],
+      [
+       "Guide",
+       "Don't worry. First, put on your [diving suit]."
+      ],
+      [
+       "Lara",
+       "What's this?"
+      ],
+      [
+       "Guide",
+       "It's your [special breathing equipment]. You'll breathe [underwater] with it."
+      ],
+      [
+       "Lara",
+       "I can't wait to see the [sea creatures]!"
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r5-1",
+     "title": "Extreme Sports: Fun or Risk?",
+     "text": "Extreme sports are becoming more popular among teenagers. Some people love them because they feel the adrenaline and push their limits. For example, skydivers jump from planes and float in the air. However, these sports can be dangerous. People should get training, use the right equipment and never take unnecessary risks. If they follow the rules, extreme sports can be safe and enjoyable.",
+     "tr": "Ekstrem sporlar gençler arasında giderek daha popüler oluyor. Bazı insanlar adrenalini hissettikleri ve sınırlarını zorladıkları için onları seviyor. Örneğin paraşütçüler uçaklardan atlayıp havada süzülüyor. Ancak bu sporlar tehlikeli olabilir. İnsanlar eğitim almalı, doğru ekipmanı kullanmalı ve gereksiz risklere asla girmemeli. Kurallara uyarlarsa ekstrem sporlar güvenli ve eğlenceli olabilir.",
+     "items": [
+      [
+       "Extreme sports are getting more popular among teenagers.",
+       true
+      ],
+      [
+       "Skydivers jump from mountains.",
+       false
+      ],
+      [
+       "Extreme sports have no risks.",
+       false
+      ],
+      [
+       "Training and equipment are important.",
+       true
+      ],
+      [
+       "The writer thinks extreme sports can be safe with rules.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r5-2",
+     "title": "A Day in Cappadocia",
+     "text": "Last spring, my family and I went to Cappadocia. We woke up at 5 a.m. and rode a hot-air balloon. The scenery was incredible; we saw fairy chimneys and the sunrise. In the afternoon, we went hiking in Love Valley. My little sister was tired, so my dad carried her. In the evening, we explored an underground city. It was a bit scary, but very interesting.",
+     "tr": "Geçen bahar ailemle Kapadokya'ya gittik. Sabah 5'te uyanıp sıcak hava balonuna bindik. Manzara inanılmazdı; peribacalarını ve gün doğumunu gördük. Öğleden sonra Aşıklar Vadisi'nde yürüyüş yaptık. Küçük kız kardeşim yorulmuştu, bu yüzden babam onu taşıdı. Akşam bir yeraltı şehrini keşfettik. Biraz korkutucuydu ama çok ilginçti.",
+     "items": [
+      [
+       "They rode a hot-air balloon in the evening.",
+       false
+      ],
+      [
+       "They saw the sunrise from the balloon.",
+       true
+      ],
+      [
+       "The writer's sister was tired during the hike.",
+       true
+      ],
+      [
+       "They explored an underground city.",
+       true
+      ],
+      [
+       "The underground city was boring.",
+       false
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q6-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏨",
+       "color": "#0e7490",
+       "title": "SUNNY BAY RESORT – Bodrum",
+       "lines": [
+        "🌊 50 m from the beach",
+        "🍽️ All-inclusive",
+        "🏊 2 pools & kids' club",
+        "🎭 Live entertainment every night",
+        "₺4,500 per night (2 people)"
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT mentioned about the resort?",
+     "opts": [
+      "its location",
+      "its price",
+      "the number of rooms",
+      "its facilities"
+     ],
+     "a": 2,
+     "exp": "Konum (plaja 50 m), fiyat ve tesisler (havuz, çocuk kulübü) var; oda sayısı yazmıyor."
+    },
+    {
+     "id": "q6-2",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Holiday preferences of 8B (32 students)",
+       "items": [
+        [
+         "Seaside holiday",
+         14
+        ],
+        [
+         "Sightseeing holiday",
+         8
+        ],
+        [
+         "Winter holiday",
+         6
+        ],
+        [
+         "Camping holiday",
+         4
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Most students prefer winter holidays.",
+      "Camping holidays are the least popular.",
+      "Sightseeing is more popular than seaside holidays.",
+      "Winter holiday is in the second rank."
+     ],
+     "a": 1,
+     "exp": "Kamp tatili 4 öğrenciyle en az tercih edilen tatil."
+    },
+    {
+     "id": "q6-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "My ideal holiday",
+       "items": [
+        [
+         "Elif",
+         "I want to visit museums and historic sites."
+        ],
+        [
+         "Can",
+         "I'd like to lie on the beach and swim in the clear sea."
+        ],
+        [
+         "Defne",
+         "I want to go skiing and drink hot chocolate."
+        ],
+        [
+         "Mert",
+         "I'd love to see wild animals in Africa."
+        ]
+       ]
+      }
+     ],
+     "q": "Who would enjoy a safari?",
+     "opts": [
+      "Elif",
+      "Can",
+      "Defne",
+      "Mert"
+     ],
+     "a": 3,
+     "exp": "Safari vahşi hayvanları görmek için yapılan gezidir; Mert Afrika'da vahşi hayvan görmek istiyor."
+    },
+    {
+     "id": "q6-4",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Hotels in Kapadokya",
+       "head": [
+        "Hotel",
+        "Price/night",
+        "Breakfast",
+        "Distance to centre"
+       ],
+       "rows": [
+        [
+         "Cave Inn",
+         "₺2,000",
+         "✔",
+         "5 km"
+        ],
+        [
+         "Stone House",
+         "₺1,500",
+         "✘",
+         "1 km"
+        ],
+        [
+         "Fairy Hotel",
+         "₺1,800",
+         "✔",
+         "500 m"
+        ],
+        [
+         "Balloon View",
+         "₺3,000",
+         "✔",
+         "2 km"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The Aksoy family wants a hotel with breakfast close to the centre. They don't want to pay more than ₺2,000."
+      }
+     ],
+     "q": "Which hotel should they choose?",
+     "opts": [
+      "Cave Inn",
+      "Stone House",
+      "Fairy Hotel",
+      "Balloon View"
+     ],
+     "a": 2,
+     "exp": "Kahvaltılı, 2.000 liradan ucuz ve merkeze en yakın otel Fairy Hotel (500 m, 1.800 lira)."
+    },
+    {
+     "id": "q6-5",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Clerk",
+         "Good morning. How can I help you?"
+        ],
+        [
+         "Mr Kaya",
+         "- - - -"
+        ],
+        [
+         "Clerk",
+         "Sure. For how many nights?"
+        ],
+        [
+         "Mr Kaya",
+         "Three nights, please."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "I'd like to book a double room.",
+      "Where is the museum?",
+      "I'm leaving tomorrow.",
+      "The food was terrible."
+     ],
+     "a": 0,
+     "exp": "Görevli kaç gece diye soruyor; Bay Kaya oda rezervasyonu istemiş olmalı."
+    },
+    {
+     "id": "q6-6",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Pompeii",
+       "text": "Pompeii was a wealthy Roman city in Italy. In 79 AD, Mount Vesuvius erupted. Hot rocks shot into the air and ash covered the whole city. Many people couldn't escape. The city stayed under the ash for about 1,600 years. Then, archaeologists uncovered it. Today, millions of tourists visit Pompeii every year."
+      }
+     ],
+     "q": "Which of the following is NOT correct?",
+     "opts": [
+      "Pompeii was a rich city.",
+      "A volcano destroyed the city.",
+      "Everybody escaped from the city.",
+      "Archaeologists uncovered the city."
+     ],
+     "a": 2,
+     "exp": "Metinde birçok insanın kaçamadığı (many people couldn't escape) yazıyor."
+    },
+    {
+     "id": "q6-7",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Zeynep 🌴",
+       "msgs": [
+        [
+         0,
+         "Hi! I'm in Antalya now. The hotel is great!",
+         "10:15"
+        ],
+        [
+         1,
+         "Lucky you! How's the weather?",
+         "10:17"
+        ],
+        [
+         0,
+         "Sunny and hot. But the beach is so crowded 😕",
+         "10:18"
+        ],
+        [
+         1,
+         "Did you visit Aspendos?",
+         "10:19"
+        ],
+        [
+         0,
+         "Not yet. We'll go tomorrow.",
+         "10:20"
+        ]
+       ]
+      }
+     ],
+     "q": "What does Zeynep NOT like about her holiday?",
+     "opts": [
+      "the hotel",
+      "the weather",
+      "the crowded beach",
+      "Aspendos"
+     ],
+     "a": 2,
+     "exp": "Zeynep plajın çok kalabalık olmasından hoşlanmıyor (so crowded 😕)."
+    },
+    {
+     "id": "q6-8",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Travel to Trabzon",
+       "head": [
+        "Transport",
+        "Time",
+        "Price"
+       ],
+       "rows": [
+        [
+         "Plane",
+         "2 hours",
+         "₺2,500"
+        ],
+        [
+         "Bus",
+         "16 hours",
+         "₺900"
+        ],
+        [
+         "Car",
+         "13 hours",
+         "₺1,800 (fuel)"
+        ],
+        [
+         "Ship",
+         "—",
+         "no service"
+        ]
+       ]
+      }
+     ],
+     "q": "Which is the cheapest way to travel to Trabzon?",
+     "opts": [
+      "by plane",
+      "by bus",
+      "by car",
+      "by ship"
+     ],
+     "a": 1,
+     "keep": true,
+     "exp": "En ucuz seçenek 900 lirayla otobüs. Gemi seferi yok."
+    },
+    {
+     "id": "q6-9",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Ela",
+         "How was your holiday in Kars?"
+        ],
+        [
+         "Tuna",
+         "- - - - It was freezing, and the hotel was very noisy."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "It was fantastic!",
+      "To be honest, it was terrible.",
+      "It was perfect.",
+      "I really enjoyed it."
+     ],
+     "a": 1,
+     "exp": "Tuna havanın dondurucu ve otelin gürültülü olduğunu söylüyor; tatil kötü geçmiş."
+    },
+    {
+     "id": "q6-10",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🚢",
+       "color": "#1e3a8a",
+       "title": "AEGEAN CRUISE",
+       "lines": [
+        "7 nights on a luxury ship",
+        "Ports: İzmir – Rhodes – Santorini – Mykonos",
+        "✔ All meals included",
+        "✔ Pool, cinema and spa on board",
+        "✘ Excursions are not included"
+       ]
+      }
+     ],
+     "q": "Passengers have to pay extra for - - - -.",
+     "opts": [
+      "meals",
+      "the pool",
+      "excursions",
+      "the cinema"
+     ],
+     "a": 2,
+     "exp": "Broşürde gezilerin (excursions) dahil olmadığı yazıyor; bunlar için ekstra ödenir."
+    },
+    {
+     "id": "q6-11",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Bora",
+         "I prefer urban places because there are many shopping malls."
+        ],
+        [
+         "Nehir",
+         "I'd rather stay in the countryside. It's quiet and peaceful."
+        ],
+        [
+         "Selim",
+         "Cities are noisy, but they have great museums."
+        ],
+        [
+         "Lale",
+         "I love busy squares and modern buildings."
+        ]
+       ]
+      }
+     ],
+     "q": "Who prefers rural places?",
+     "opts": [
+      "Bora",
+      "Nehir",
+      "Selim",
+      "Lale"
+     ],
+     "a": 1,
+     "exp": "Nehir kırsal kesimde (countryside) kalmayı tercih ediyor."
+    },
+    {
+     "id": "q6-12",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Safranbolu",
+       "text": "Safranbolu is a small town in Karabük. It is famous for its historical architecture. The old wooden houses are still in a good condition. UNESCO added the town to the World Heritage List in 1994. Visitors can taste local dishes and buy saffron as a souvenir."
+      }
+     ],
+     "q": "Which question can NOT be answered according to the text?",
+     "opts": [
+      "Where is Safranbolu?",
+      "What is Safranbolu famous for?",
+      "How many people live in Safranbolu?",
+      "What can visitors buy there?"
+     ],
+     "a": 2,
+     "exp": "Nüfus bilgisi metinde yok."
+    },
+    {
+     "id": "q6-13",
+     "q": "\"Gaziantep is - - - - for its delicious baklava.\"",
+     "opts": [
+      "famous",
+      "rude",
+      "narrow",
+      "noisy"
+     ],
+     "a": 0,
+     "exp": "\"be famous for\" = ...ile ünlü olmak."
+    },
+    {
+     "id": "q6-14",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Our summer holiday plans",
+       "head": [
+        "Name",
+        "Destination",
+        "Activity"
+       ],
+       "rows": [
+        [
+         "Aslı",
+         "Fethiye",
+         "paragliding"
+        ],
+        [
+         "Kerem",
+         "Rome",
+         "sightseeing"
+        ],
+        [
+         "Duru",
+         "Uludağ",
+         "camping"
+        ],
+        [
+         "Emir",
+         "Kaş",
+         "scuba diving"
+        ]
+       ]
+      }
+     ],
+     "q": "Who is going to travel abroad?",
+     "opts": [
+      "Aslı",
+      "Kerem",
+      "Duru",
+      "Emir"
+     ],
+     "a": 1,
+     "exp": "Roma İtalya'dadır; yurt dışına (abroad) gidecek olan Kerem."
+    },
+    {
+     "id": "q6-15",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Mom",
+         "Are you ready? The plane leaves in three hours."
+        ],
+        [
+         "Ozan",
+         "Almost. I just need to - - - - my suitcase."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "pack",
+      "erupt",
+      "uncover",
+      "hit"
+     ],
+     "a": 0,
+     "exp": "Yolculuktan önce bavulu hazırlamak: pack."
+    },
+    {
+     "id": "q6-16",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Hotel Reviews ⭐",
+       "items": [
+        [
+         "★★★★★",
+         "The staff were kind and the room was spotless.",
+         "Ana"
+        ],
+        [
+         "★★☆☆☆",
+         "Our room was dirty and noisy.",
+         "Tom"
+        ],
+        [
+         "★★★★☆",
+         "Great location, but breakfast was a bit boring.",
+         "Lea"
+        ],
+        [
+         "★☆☆☆☆",
+         "The waiter was rude to us.",
+         "Ali"
+        ]
+       ]
+      }
+     ],
+     "q": "Who was happy with the cleanliness of the hotel?",
+     "opts": [
+      "Ana",
+      "Tom",
+      "Lea",
+      "Ali"
+     ],
+     "a": 0,
+     "exp": "Ana odanın tertemiz (spotless) olduğunu yazmış."
+    },
+    {
+     "id": "q6-17",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "Last summer, my family and I went to Mardin. We stayed in an old stone hotel. The people were very hospitable; a family even invited us for dinner. We tasted local dishes and visited historic sites. I'll never forget this trip."
+      }
+     ],
+     "q": "The writer thinks the people in Mardin were - - - -.",
+     "opts": [
+      "rude",
+      "friendly and welcoming",
+      "boring",
+      "noisy"
+     ],
+     "a": 1,
+     "exp": "Misafirperver (hospitable) insanlar, yani dostça ve konuksever."
+    },
+    {
+     "id": "q6-18",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Tourists visiting Turkey (millions)",
+       "items": [
+        [
+         "2021",
+         30
+        ],
+        [
+         "2022",
+         45
+        ],
+        [
+         "2023",
+         50
+        ],
+        [
+         "2024",
+         52
+        ]
+       ]
+      }
+     ],
+     "q": "According to the chart, - - - -.",
+     "opts": [
+      "the number of tourists went down every year",
+      "the number of tourists increased every year",
+      "there were 50 million tourists in 2022",
+      "2021 had the most tourists"
+     ],
+     "a": 1,
+     "exp": "Turist sayısı her yıl arttı: 30 → 45 → 50 → 52."
+    },
+    {
+     "id": "q6-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Su",
+         "What did you like most about Rome?"
+        ],
+        [
+         "Ege",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the best answer?",
+     "opts": [
+      "I stayed there for a week.",
+      "Definitely the Colosseum. It was gorgeous!",
+      "I went there by plane.",
+      "My cousin came with me."
+     ],
+     "a": 1,
+     "exp": "En çok neyi sevdiği soruluyor; cevap Kolezyum."
+    },
+    {
+     "id": "q6-20",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏕️",
+       "color": "#15803d",
+       "title": "GREEN VALLEY CAMP",
+       "lines": [
+        "⛺ Tents and bungalows",
+        "🔥 Campfire every night",
+        "🚿 Hot showers",
+        "🐾 Pets are welcome",
+        "✘ No Wi-Fi"
+       ]
+      }
+     ],
+     "q": "Which person would NOT be happy at this camp?",
+     "opts": [
+      "Ada, who wants to bring her dog",
+      "Can, who loves campfires",
+      "Ece, who must check her e-mails every day",
+      "Bulut, who wants to stay in a bungalow"
+     ],
+     "a": 2,
+     "exp": "Kampta Wi-Fi yok; her gün e-postasına bakması gereken Ece memnun olmaz."
+    },
+    {
+     "id": "q6-21",
+     "q": "Which of the following is a type of holiday?",
+     "opts": [
+      "cruise",
+      "ash",
+      "soil",
+      "trade"
+     ],
+     "a": 0,
+     "exp": "Gemi tatili (cruise holiday) bir tatil türüdür."
+    },
+    {
+     "id": "q6-22",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Holiday Tips",
+       "text": "Before your trip, book your hotel early because prices go up in summer. Check the weather forecast and pack the right clothes. When you arrive, try local dishes and respect local traditions. Don't forget to take photos, but always ask people before you take their photos."
+      }
+     ],
+     "q": "According to the text, you should book your hotel early because - - - -.",
+     "opts": [
+      "hotels close in summer",
+      "prices increase in summer",
+      "the weather is bad",
+      "you can't take photos"
+     ],
+     "a": 1,
+     "exp": "Metinde yazın fiyatların arttığı için erken rezervasyon yapılması öneriliyor."
+    },
+    {
+     "id": "q6-23",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What do you do on holiday?",
+       "items": [
+        [
+         "Arda",
+         "I usually visit museums and old palaces."
+        ],
+        [
+         "İpek",
+         "I always try new extreme sports."
+        ],
+        [
+         "Toprak",
+         "I prefer relaxing by the pool."
+        ],
+        [
+         "Yaren",
+         "I like going on boat tours to the islands."
+        ]
+       ]
+      }
+     ],
+     "q": "Who is interested in history?",
+     "opts": [
+      "Arda",
+      "İpek",
+      "Toprak",
+      "Yaren"
+     ],
+     "a": 0,
+     "exp": "Müzeleri ve eski sarayları ziyaret eden Arda tarihle ilgileniyor."
+    },
+    {
+     "id": "q6-24",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Travel Agency ✈️",
+       "msgs": [
+        [
+         1,
+         "Hello, is the Paris tour still available?",
+         "14:00"
+        ],
+        [
+         0,
+         "Yes! It's 5 days. The price includes the flight and hotel.",
+         "14:02"
+        ],
+        [
+         1,
+         "What about museum tickets?",
+         "14:03"
+        ],
+        [
+         0,
+         "You need to buy them there.",
+         "14:03"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT included in the price?",
+     "opts": [
+      "the flight",
+      "the hotel",
+      "museum tickets",
+      "the 5-day tour"
+     ],
+     "a": 2,
+     "exp": "Müze biletleri orada ayrıca alınmalı."
+    },
+    {
+     "id": "q6-25",
+     "q": "\"The streets of the old town are so - - - - that cars can't go through them.\"",
+     "opts": [
+      "wide",
+      "narrow",
+      "huge",
+      "modern"
+     ],
+     "a": 1,
+     "exp": "Arabaların geçemeyeceği kadar dar (narrow) sokaklar."
+    }
+   ],
+   "halves": [
+    [
+     "Pamukkale is famous",
+     "for its white terraces."
+    ],
+    [
+     "We booked a room",
+     "at a bed and breakfast."
+    ],
+    [
+     "The beach was too crowded,",
+     "so we went to a quiet bay."
+    ],
+    [
+     "When the volcano erupted,",
+     "ash covered the whole city."
+    ],
+    [
+     "I prefer seaside holidays",
+     "to winter holidays."
+    ],
+    [
+     "Don't forget to pack",
+     "your swimsuit and sunglasses."
+    ],
+    [
+     "The people in the village were hospitable;",
+     "they invited us for dinner."
+    ],
+    [
+     "Archaeologists uncovered",
+     "an ancient city under the ground."
+    ],
+    [
+     "To be honest,",
+     "the hotel was a bit dirty."
+    ],
+    [
+     "We went sightseeing",
+     "and visited historic sites."
+    ],
+    [
+     "The bus journey was tiring",
+     "because it took 15 hours."
+    ],
+    [
+     "Tourists throw coins into the fountain",
+     "and make a wish."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d6-1",
+     "title": "At the Hotel 🏨",
+     "extra": [
+      "erupt"
+     ],
+     "lines": [
+      [
+       "Clerk",
+       "Welcome to Blue Bay Hotel. Do you have a [reservation]?"
+      ],
+      [
+       "Mr Demir",
+       "Yes, I [booked a room] for four nights."
+      ],
+      [
+       "Clerk",
+       "Here's your key. Breakfast is from 7 to 10. It's an [all-inclusive] hotel."
+      ],
+      [
+       "Mr Demir",
+       "Great. Is the hotel [close] to the beach?"
+      ],
+      [
+       "Clerk",
+       "Yes, it's only 100 metres away. You can [sunbathe] all day."
+      ],
+      [
+       "Mr Demir",
+       "Perfect. Thank you, you're very [kind]."
+      ]
+     ]
+    },
+    {
+     "id": "d6-2",
+     "title": "Holiday Memories 📸",
+     "extra": [
+      "crowded"
+     ],
+     "lines": [
+      [
+       "Ece",
+       "Where did you go on holiday?"
+      ],
+      [
+       "Kaan",
+       "We went to Italy. It was my first trip [abroad]."
+      ],
+      [
+       "Ece",
+       "Wow! What did you do?"
+      ],
+      [
+       "Kaan",
+       "We [went sightseeing] in Rome and visited [ancient] ruins."
+      ],
+      [
+       "Ece",
+       "Did you [taste] local dishes?"
+      ],
+      [
+       "Kaan",
+       "Of course! The pizza was [delicious]. I also bought a [souvenir] for you."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r6-1",
+     "title": "Ephesus: A Journey to the Past",
+     "text": "Ephesus is one of the most famous ancient cities in the world. It is in İzmir, near Selçuk. It was a wealthy port city and an important centre of trade. Today, visitors can see the Library of Celsus, the Great Theatre and old streets. The Great Theatre could hold approximately 25,000 people. Ephesus is on UNESCO's World Heritage List, so it's an important part of our historical heritage.",
+     "tr": "Efes dünyanın en ünlü antik şehirlerinden biridir. İzmir'de, Selçuk yakınlarındadır. Zengin bir liman şehri ve önemli bir ticaret merkeziydi. Bugün ziyaretçiler Celsus Kütüphanesi'ni, Büyük Tiyatro'yu ve eski sokakları görebilir. Büyük Tiyatro yaklaşık 25.000 kişi alabiliyordu. Efes UNESCO Dünya Mirası Listesi'ndedir, bu yüzden tarihi mirasımızın önemli bir parçasıdır.",
+     "items": [
+      [
+       "Ephesus is near Selçuk in İzmir.",
+       true
+      ],
+      [
+       "Ephesus was a poor village.",
+       false
+      ],
+      [
+       "The Great Theatre could hold about 25,000 people.",
+       true
+      ],
+      [
+       "Trade was important in Ephesus.",
+       true
+      ],
+      [
+       "Ephesus is not on the UNESCO list.",
+       false
+      ]
+     ]
+    },
+    {
+     "id": "r6-2",
+     "title": "Our Cruise Holiday",
+     "text": "Last August, my family went on a cruise holiday. Our ship left İzmir and sailed to three Greek islands. The ship was huge; there were two pools, a cinema and five restaurants. On each island, we went sightseeing and took photos. My favourite place was Santorini with its white houses. The only bad thing was the weather on the last day: it was rainy and windy.",
+     "tr": "Geçen ağustos ailem bir gemi tatiline çıktı. Gemimiz İzmir'den ayrılıp üç Yunan adasına gitti. Gemi kocamandı; iki havuz, bir sinema ve beş restoran vardı. Her adada şehir turu yapıp fotoğraf çektik. En sevdiğim yer beyaz evleriyle Santorini'ydi. Tek kötü şey son günkü havaydı: yağmurlu ve rüzgarlıydı.",
+     "items": [
+      [
+       "The ship left from İzmir.",
+       true
+      ],
+      [
+       "They visited five islands.",
+       false
+      ],
+      [
+       "There was a cinema on the ship.",
+       true
+      ],
+      [
+       "The writer's favourite place was Rhodes.",
+       false
+      ],
+      [
+       "The weather was bad on the last day.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q7-1",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Our Chore Chart 🧹",
+       "head": [
+        "Chore",
+        "Mom",
+        "Dad",
+        "Ece",
+        "Kaan"
+       ],
+       "rows": [
+        [
+         "wash the dishes",
+         "✔",
+         "",
+         "",
+         "✔"
+        ],
+        [
+         "take out the trash",
+         "",
+         "✔",
+         "",
+         ""
+        ],
+        [
+         "walk the dog",
+         "",
+         "",
+         "✔",
+         ""
+        ],
+        [
+         "vacuum the carpets",
+         "",
+         "✔",
+         "✔",
+         ""
+        ],
+        [
+         "set the table",
+         "✔",
+         "",
+         "",
+         "✔"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Kaan is responsible for walking the dog.",
+      "Dad and Ece vacuum the carpets.",
+      "Mom takes out the trash.",
+      "Ece sets the table."
+     ],
+     "a": 1,
+     "exp": "Halıları süpürme satırında Baba ve Ece işaretli."
+    },
+    {
+     "id": "q7-2",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "📌 Notes on the fridge",
+       "items": [
+        [
+         "Deniz",
+         "Please feed the cat before school. 🐱",
+         "Mom"
+        ],
+        [
+         "Mom",
+         "I'll be late. Can you water the plants?",
+         "Dad"
+        ],
+        [
+         "Dad",
+         "I tidied up my room and loaded the dishwasher! 😊",
+         "Deniz"
+        ],
+        [
+         "Everyone",
+         "Don't forget: guests for dinner on Friday!",
+         "Mom"
+        ]
+       ]
+      }
+     ],
+     "q": "Who has finished some chores?",
+     "opts": [
+      "Mom",
+      "Dad",
+      "Deniz",
+      "Everyone"
+     ],
+     "a": 2,
+     "exp": "Deniz odasını topladığını ve bulaşık makinesini doldurduğunu yazmış."
+    },
+    {
+     "id": "q7-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "How do you feel about chores?",
+       "items": [
+        [
+         "Selin",
+         "I don't mind making my bed. It's easy."
+        ],
+        [
+         "Can",
+         "I can't stand ironing. It's so boring!"
+        ],
+        [
+         "Ayla",
+         "I enjoy cooking with my grandma."
+        ],
+        [
+         "Bora",
+         "I hate taking out the trash. It smells terrible."
+        ]
+       ]
+      }
+     ],
+     "q": "Who has a positive opinion about a chore?",
+     "opts": [
+      "Can and Bora",
+      "Selin and Ayla",
+      "Can and Ayla",
+      "Selin and Bora"
+     ],
+     "a": 1,
+     "exp": "Selin yatağını toplamayı dert etmiyor, Ayla yemek yapmaktan hoşlanıyor; ikisi de olumlu."
+    },
+    {
+     "id": "q7-4",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Mom",
+         "Your room is a mess, Ali!"
+        ],
+        [
+         "Ali",
+         "Sorry, Mom. - - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "I promise I'll tidy it up after lunch.",
+      "I like my room messy.",
+      "It isn't my responsibility.",
+      "I don't have a room."
+     ],
+     "a": 0,
+     "exp": "Ali özür diliyor; doğal devamı odasını toplayacağına söz vermektir."
+    },
+    {
+     "id": "q7-5",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Who does the chores in Turkish homes? (%)",
+       "items": [
+        [
+         "Mothers",
+         65
+        ],
+        [
+         "Fathers",
+         15
+        ],
+        [
+         "Children",
+         12
+        ],
+        [
+         "Grandparents",
+         8
+        ]
+       ]
+      }
+     ],
+     "q": "According to the chart, - - - -.",
+     "opts": [
+      "fathers do most of the chores",
+      "mothers are responsible for the majority of the chores",
+      "children do more chores than fathers",
+      "grandparents never help"
+     ],
+     "a": 1,
+     "exp": "Ev işlerinin %65'ini anneler yapıyor; çoğunluk annelerde."
+    },
+    {
+     "id": "q7-6",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Mia's weekend",
+       "text": "On Saturday mornings, Mia does the laundry and vacuums her room. In the afternoon, she goes shopping with her dad. On Sundays, she takes care of the garden and walks the dog. She gets ₺200 pocket money every week for her help."
+      }
+     ],
+     "q": "Which question can NOT be answered according to the text?",
+     "opts": [
+      "What does Mia do on Saturday mornings?",
+      "Who does Mia go shopping with?",
+      "How old is Mia?",
+      "How much pocket money does Mia get?"
+     ],
+     "a": 2,
+     "exp": "Mia'nın yaşı metinde verilmemiş."
+    },
+    {
+     "id": "q7-7",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Mom 👩",
+       "msgs": [
+        [
+         0,
+         "Hi honey, I'm stuck in traffic.",
+         "18:30"
+        ],
+        [
+         0,
+         "Can you set the table and heat the soup?",
+         "18:31"
+        ],
+        [
+         1,
+         "Sure! Anything else?",
+         "18:32"
+        ],
+        [
+         0,
+         "Please take the trash out, too. Thanks! ❤️",
+         "18:33"
+        ]
+       ]
+      }
+     ],
+     "q": "Which chore does Mom NOT ask for?",
+     "opts": [
+      "setting the table",
+      "heating the soup",
+      "taking out the trash",
+      "washing the car"
+     ],
+     "a": 3,
+     "keep": true,
+     "exp": "Annesi masayı kurmasını, çorbayı ısıtmasını ve çöpü çıkarmasını istiyor; araba yıkamayı istemiyor."
+    },
+    {
+     "id": "q7-8",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Weekly chores of the Er family",
+       "head": [
+        "Day",
+        "Chore",
+        "Who?"
+       ],
+       "rows": [
+        [
+         "Monday",
+         "do the ironing",
+         "Dad"
+        ],
+        [
+         "Wednesday",
+         "mop the floor",
+         "Mom"
+        ],
+        [
+         "Friday",
+         "clean the bathroom",
+         "Elif"
+        ],
+        [
+         "Saturday",
+         "wash the car",
+         "Dad & Emre"
+        ]
+       ]
+      }
+     ],
+     "q": "When does Elif help with the housework?",
+     "opts": [
+      "on Monday",
+      "on Wednesday",
+      "on Friday",
+      "on Saturday"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Elif cuma günü banyoyu temizliyor."
+    },
+    {
+     "id": "q7-9",
+     "q": "\"I need to - - - - the dishwasher. The clean dishes are still inside.\"",
+     "opts": [
+      "load",
+      "empty",
+      "mop",
+      "iron"
+     ],
+     "a": 1,
+     "exp": "Temiz bulaşıklar içerideyse makineyi boşaltmak (empty) gerekir."
+    },
+    {
+     "id": "q7-10",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Dad",
+         "Could you walk the dog, please?"
+        ],
+        [
+         "Ece",
+         "- - - - I'm doing my homework now."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Sure, no problem.",
+      "Of course, I'd love to.",
+      "Sorry, I can't.",
+      "Why not? Let's go."
+     ],
+     "a": 2,
+     "exp": "Ece şu an ödev yaptığını söylüyor; isteği reddediyor: \"Sorry, I can't.\""
+    },
+    {
+     "id": "q7-11",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏡",
+       "color": "#7c3aed",
+       "title": "OUR HOME RULES",
+       "lines": [
+        "1. Make your bed every morning.",
+        "2. Clean up your own mess.",
+        "3. Don't leave dirty dishes in the sink.",
+        "4. Be respectful to each other.",
+        "5. Screen time ends at 9 p.m."
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Last night, Tuna played computer games until 11 p.m. and left his plate in the sink."
+      }
+     ],
+     "q": "Which rules did Tuna break?",
+     "opts": [
+      "1 and 2",
+      "3 and 5",
+      "2 and 4",
+      "1 and 5"
+     ],
+     "a": 1,
+     "keep": true,
+     "exp": "Tabağını lavaboda bırakarak 3. kuralı, saat 11'e kadar oyun oynayarak 5. kuralı çiğnedi."
+    },
+    {
+     "id": "q7-12",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "In my opinion, children should do household chores. When they share the housework, they learn responsibility and the family has stronger ties. Also, parents don't get too tired. However, chores shouldn't take too much time from their lessons."
+      }
+     ],
+     "q": "The writer thinks that doing chores - - - -.",
+     "opts": [
+      "is only the mother's job",
+      "teaches children responsibility",
+      "is a waste of time",
+      "should replace homework"
+     ],
+     "a": 1,
+     "exp": "Yazara göre ev işi yapan çocuklar sorumluluk öğrenir."
+    },
+    {
+     "id": "q7-13",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Kerem",
+         "I wash and dry the dishes after dinner."
+        ],
+        [
+         "Aslı",
+         "I feed our fish and water the plants."
+        ],
+        [
+         "Mert",
+         "I vacuum the carpets and dust the furniture."
+        ],
+        [
+         "Duru",
+         "I do the ironing and fold the clothes."
+        ]
+       ]
+      }
+     ],
+     "q": "Who takes care of living things at home?",
+     "opts": [
+      "Kerem",
+      "Aslı",
+      "Mert",
+      "Duru"
+     ],
+     "a": 1,
+     "exp": "Aslı balıkları besliyor ve bitkileri suluyor; ikisi de canlı."
+    },
+    {
+     "id": "q7-14",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Survey: Do you like these chores?",
+       "head": [
+        "Chore",
+        "Like 👍",
+        "Don't like 👎"
+       ],
+       "rows": [
+        [
+         "cooking",
+         "18",
+         "2"
+        ],
+        [
+         "washing the dishes",
+         "5",
+         "15"
+        ],
+        [
+         "walking the dog",
+         "16",
+         "4"
+        ],
+        [
+         "cleaning the bathroom",
+         "1",
+         "19"
+        ]
+       ]
+      }
+     ],
+     "q": "Which chore is the most unpopular?",
+     "opts": [
+      "cooking",
+      "washing the dishes",
+      "walking the dog",
+      "cleaning the bathroom"
+     ],
+     "a": 3,
+     "exp": "Banyo temizliğini 19 kişi sevmiyor; en sevilmeyen iş."
+    },
+    {
+     "id": "q7-15",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Grandma",
+         "Thank you for helping me with the shopping."
+        ],
+        [
+         "Arda",
+         "- - - - Call me anytime."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "You're welcome.",
+      "I hate shopping.",
+      "I'm busy.",
+      "That's your problem."
+     ],
+     "a": 0,
+     "exp": "Teşekküre verilen kibar karşılık: \"You're welcome.\""
+    },
+    {
+     "id": "q7-16",
+     "q": "\"My parents don't - - - - me go out after 8 p.m.\"",
+     "opts": [
+      "let",
+      "share",
+      "chew",
+      "mop"
+     ],
+     "a": 0,
+     "exp": "let + kişi + fiil = birinin bir şey yapmasına izin vermek."
+    },
+    {
+     "id": "q7-17",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Grandpa's Garden",
+       "text": "My grandpa is 75, but he is still very active. He takes care of his garden every morning. He grows tomatoes, peppers and beans. I help him on weekends; I water the plants and he tells me stories about his childhood. I love spending time with him."
+      }
+     ],
+     "q": "Which of the following is CORRECT?",
+     "opts": [
+      "The writer's grandpa is lazy.",
+      "The writer helps his grandpa every day.",
+      "The writer waters the plants on weekends.",
+      "Grandpa grows apples."
+     ],
+     "a": 2,
+     "exp": "Yazar hafta sonları bitkileri suluyor."
+    },
+    {
+     "id": "q7-18",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Sister 👧",
+       "msgs": [
+        [
+         0,
+         "You promised to clean the bathroom today! 😠",
+         "16:00"
+        ],
+        [
+         1,
+         "I know, I forgot. Sorry!",
+         "16:05"
+        ],
+        [
+         0,
+         "You never keep your promises!",
+         "16:05"
+        ],
+        [
+         1,
+         "I'll do it right now, I promise!",
+         "16:06"
+        ]
+       ]
+      }
+     ],
+     "q": "Why is the sister angry?",
+     "opts": [
+      "Her brother didn't keep his promise.",
+      "Her brother broke a plate.",
+      "The bathroom is clean.",
+      "Her brother helped her."
+     ],
+     "a": 0,
+     "exp": "Kardeşi banyoyu temizleyeceğine söz vermiş ama unutmuş."
+    },
+    {
+     "id": "q7-19",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Hours of housework per week",
+       "items": [
+        [
+         "Ela",
+         2
+        ],
+        [
+         "Can",
+         5
+        ],
+        [
+         "Su",
+         8
+        ],
+        [
+         "Bulut",
+         3
+        ]
+       ]
+      }
+     ],
+     "q": "Who spends the most time on housework?",
+     "opts": [
+      "Ela",
+      "Can",
+      "Su",
+      "Bulut"
+     ],
+     "a": 2,
+     "exp": "Su haftada 8 saatle en çok ev işi yapan kişi."
+    },
+    {
+     "id": "q7-20",
+     "q": "Which chore is done in the KITCHEN?",
+     "opts": [
+      "making the bed",
+      "washing the car",
+      "loading the dishwasher",
+      "taking care of the garden"
+     ],
+     "a": 2,
+     "exp": "Bulaşık makinesi mutfaktadır."
+    },
+    {
+     "id": "q7-21",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Mom",
+         "Guests are coming at seven. - - - -"
+        ],
+        [
+         "Emre",
+         "OK, I'll vacuum the living room and set the table."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Can you help me prepare the house?",
+      "Let's go to the cinema.",
+      "Where are your shoes?",
+      "Did you finish your homework?"
+     ],
+     "a": 0,
+     "exp": "Emre evi süpürüp masayı hazırlayacağını söylüyor; annesi evi hazırlamak için yardım istemiş."
+    },
+    {
+     "id": "q7-22",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Pocket money for chores",
+       "head": [
+        "Chore",
+        "Money"
+       ],
+       "rows": [
+        [
+         "make the bed",
+         "₺10"
+        ],
+        [
+         "wash the dishes",
+         "₺20"
+        ],
+        [
+         "walk the dog",
+         "₺15"
+        ],
+        [
+         "wash the car",
+         "₺40"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Yesterday, Nil made her bed and walked the dog."
+      }
+     ],
+     "q": "How much money did Nil earn yesterday?",
+     "opts": [
+      "₺25",
+      "₺30",
+      "₺35",
+      "₺55"
+     ],
+     "a": 0,
+     "keep": true,
+     "exp": "Yatak toplama 10 + köpek gezdirme 15 = 25 lira."
+    },
+    {
+     "id": "q7-23",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Mom",
+         "Everybody should clean up their own mess."
+        ],
+        [
+         "Dad",
+         "I agree. And we should share the big chores fairly."
+        ],
+        [
+         "Ece",
+         "Then I want the easy ones! 😄"
+        ]
+       ]
+      }
+     ],
+     "q": "What are they talking about?",
+     "opts": [
+      "holiday plans",
+      "sharing household chores",
+      "school rules",
+      "a birthday party"
+     ],
+     "a": 1,
+     "exp": "Aile ev işlerini adil paylaşmayı konuşuyor."
+    },
+    {
+     "id": "q7-24",
+     "q": "\"Taking care of a pet is a big - - - -. You must feed it every day.\"",
+     "opts": [
+      "responsibility",
+      "mess",
+      "complaint",
+      "poem"
+     ],
+     "a": 0,
+     "exp": "Bir evcil hayvana bakmak büyük bir sorumluluktur (responsibility)."
+    },
+    {
+     "id": "q7-25",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "Ahmet is 14. Every day he makes his bed, feeds the cat and helps his little sister with her homework. He never complains. His parents are proud of him."
+      }
+     ],
+     "q": "Which word best describes Ahmet?",
+     "opts": [
+      "lazy",
+      "rude",
+      "responsible",
+      "messy"
+     ],
+     "a": 2,
+     "exp": "İşlerini düzenli yapan ve şikâyet etmeyen Ahmet sorumluluk sahibidir."
+    }
+   ],
+   "halves": [
+    [
+     "I make my bed",
+     "every morning before school."
+    ],
+    [
+     "My brother is in charge of",
+     "taking out the trash."
+    ],
+    [
+     "I don't mind washing the dishes,",
+     "but I hate ironing."
+    ],
+    [
+     "Mom gets worried",
+     "when I come home late."
+    ],
+    [
+     "We have guests tonight,",
+     "so let's clean up the living room."
+    ],
+    [
+     "After dinner, I load the dishwasher",
+     "and my sister sets the table for breakfast."
+    ],
+    [
+     "Taking care of a pet",
+     "is a big responsibility."
+    ],
+    [
+     "My parents give me pocket money",
+     "because I help with the housework."
+    ],
+    [
+     "You should always keep your promise;",
+     "otherwise, people won't trust you."
+    ],
+    [
+     "Families who share chores",
+     "have strong ties."
+    ],
+    [
+     "Please water the plants",
+     "while I'm on holiday."
+    ],
+    [
+     "My room was a mess,",
+     "so I tidied it up."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d7-1",
+     "title": "Saturday Chores 🧹",
+     "extra": [
+      "erupt"
+     ],
+     "lines": [
+      [
+       "Mom",
+       "Kids, it's Saturday. Time for [household chores]!"
+      ],
+      [
+       "Ela",
+       "Oh no! What should I do?"
+      ],
+      [
+       "Mom",
+       "Please [vacuum the carpets] and [dust the furniture]."
+      ],
+      [
+       "Can",
+       "And me?"
+      ],
+      [
+       "Mom",
+       "You're [in charge of] the kitchen. [Wash the dishes] first."
+      ],
+      [
+       "Can",
+       "OK, but I'll get extra [pocket money], right?"
+      ]
+     ]
+    },
+    {
+     "id": "d7-2",
+     "title": "A Messy Room 😬",
+     "extra": [
+      "guest"
+     ],
+     "lines": [
+      [
+       "Dad",
+       "Look at your room! It's a big [mess]."
+      ],
+      [
+       "Emre",
+       "Sorry, Dad. I was too [busy] with my project."
+      ],
+      [
+       "Dad",
+       "That's not an excuse. It's your [responsibility]."
+      ],
+      [
+       "Emre",
+       "You're right. I'll [tidy up the room] now."
+      ],
+      [
+       "Dad",
+       "Good. And don't forget to [make the bed]."
+      ],
+      [
+       "Emre",
+       "I [promise] it'll be clean in an hour."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r7-1",
+     "title": "Chores Around the World",
+     "text": "In many countries, children help with household chores. In Japan, students clean their classrooms every day. In Turkey, most children set the table and tidy up their rooms. A recent study shows that children who do chores become more responsible adults. However, experts say chores should be suitable for their age. For example, young children can feed pets, while teenagers can cook simple meals.",
+     "tr": "Pek çok ülkede çocuklar ev işlerine yardım eder. Japonya'da öğrenciler her gün sınıflarını temizler. Türkiye'de çoğu çocuk masayı hazırlar ve odasını toplar. Yakın zamanda yapılan bir araştırma, ev işi yapan çocukların daha sorumluluk sahibi yetişkinler olduğunu gösteriyor. Ancak uzmanlar işlerin yaşlarına uygun olması gerektiğini söylüyor. Örneğin küçük çocuklar evcil hayvanları besleyebilirken gençler basit yemekler pişirebilir.",
+     "items": [
+      [
+       "Japanese students clean their classrooms.",
+       true
+      ],
+      [
+       "Turkish children never help at home.",
+       false
+      ],
+      [
+       "Doing chores helps children become responsible.",
+       true
+      ],
+      [
+       "Experts say all chores are suitable for every age.",
+       false
+      ],
+      [
+       "Teenagers can cook simple meals.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r7-2",
+     "title": "Dear Diary",
+     "text": "Today was a busy day. In the morning, I made my bed and fed our cat, Pamuk. Then Mom and I did the shopping. In the afternoon, my elder brother and I washed the car, but he sprayed water on me! In the evening, our guests came, so I set the table. I was tired, but Mom said, 'Thank you, you're a great help.' I felt really happy.",
+     "tr": "Bugün yoğun bir gündü. Sabah yatağımı topladım ve kedimiz Pamuk'u besledim. Sonra annemle alışveriş yaptık. Öğleden sonra ağabeyimle arabayı yıkadık ama üstüme su sıktı! Akşam misafirlerimiz geldi, bu yüzden masayı hazırladım. Yorgundum ama annem 'Teşekkürler, çok yardımcı oldun' dedi. Gerçekten mutlu hissettim.",
+     "items": [
+      [
+       "The writer fed the cat in the morning.",
+       true
+      ],
+      [
+       "The writer did the shopping with Dad.",
+       false
+      ],
+      [
+       "The writer's elder brother helped wash the car.",
+       true
+      ],
+      [
+       "There were no guests in the evening.",
+       false
+      ],
+      [
+       "The writer felt happy at the end of the day.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q8-1",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Aziz Sancar",
+       "text": "Aziz Sancar was born in Mardin in 1946. He studied medicine at Istanbul University and worked as a doctor for a short time. Later, he went to the USA and did research on DNA. In 2015, he won the Nobel Prize in Chemistry with two other scientists. He donated his medal to Atatürk's Mausoleum."
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the text?",
+     "opts": [
+      "He was born in Mardin.",
+      "He studied medicine.",
+      "He won the Nobel Prize alone.",
+      "He did research on DNA."
+     ],
+     "a": 2,
+     "exp": "Nobel Ödülü'nü iki bilim insanıyla birlikte kazandı; tek başına değil."
+    },
+    {
+     "id": "q8-2",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Great Inventions",
+       "head": [
+        "Invention",
+        "Inventor",
+        "Year"
+       ],
+       "rows": [
+        [
+         "telephone",
+         "Alexander Graham Bell",
+         "1876"
+        ],
+        [
+         "electric bulb",
+         "Thomas Edison",
+         "1879"
+        ],
+        [
+         "printing press",
+         "Johannes Gutenberg",
+         "1440"
+        ],
+        [
+         "World Wide Web",
+         "Tim Berners-Lee",
+         "1989"
+        ]
+       ]
+      }
+     ],
+     "q": "Which invention is the oldest?",
+     "opts": [
+      "telephone",
+      "electric bulb",
+      "printing press",
+      "World Wide Web"
+     ],
+     "a": 2,
+     "exp": "Baskı makinesi 1440 yılıyla tablodaki en eski icat."
+    },
+    {
+     "id": "q8-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "Which invention can't you live without?",
+       "items": [
+        [
+         "Elif",
+         "My smartphone. I use it for communication and research."
+        ],
+        [
+         "Arda",
+         "The dishwasher! I hate washing the dishes."
+        ],
+        [
+         "Nil",
+         "Antibiotics. They cured my infection last year."
+        ],
+        [
+         "Kaan",
+         "My computer. I can't play games without it."
+        ]
+       ]
+      }
+     ],
+     "q": "Who talks about an invention related to healthcare?",
+     "opts": [
+      "Elif",
+      "Arda",
+      "Nil",
+      "Kaan"
+     ],
+     "a": 2,
+     "exp": "Antibiyotikler sağlıkla ilgilidir; Nil enfeksiyonunu iyileştirdiğini söylüyor."
+    },
+    {
+     "id": "q8-4",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Marie Curie",
+       "text": "Marie Curie was born in Poland in 1867. Women weren't allowed to go to university there, so she moved to Paris. She worked very hard and discovered two new elements. She was the first woman to win a Nobel Prize, and she won it twice. She is a great example of patience and struggle."
+      }
+     ],
+     "q": "Why did Marie Curie move to Paris?",
+     "opts": [
+      "Because she wanted to win a Nobel Prize.",
+      "Because women couldn't study at university in Poland.",
+      "Because she discovered new elements.",
+      "Because she was rich."
+     ],
+     "a": 1,
+     "exp": "Polonya'da kadınların üniversiteye gitmesine izin verilmiyordu."
+    },
+    {
+     "id": "q8-5",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Teacher",
+         "Who discovered the law of gravity?"
+        ],
+        [
+         "Mert",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the correct answer?",
+     "opts": [
+      "Isaac Newton discovered it.",
+      "Edison invented it in 1879.",
+      "It was in the lab.",
+      "Because an apple fell."
+     ],
+     "a": 0,
+     "exp": "Yer çekimi kanununu Isaac Newton keşfetti."
+    },
+    {
+     "id": "q8-6",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🧪",
+       "color": "#0f766e",
+       "title": "LAB SAFETY RULES",
+       "lines": [
+        "• Wear safety glasses and gloves.",
+        "• Don't eat or drink in the lab.",
+        "• Never smell chemicals directly.",
+        "• Wash your hands after experiments.",
+        "• Tell your teacher about accidents."
+       ]
+      },
+      {
+       "t": "text",
+       "text": "During the experiment, Burak drank some water and smelled the liquid in the test tube."
+      }
+     ],
+     "q": "How many rules did Burak break?",
+     "opts": [
+      "one",
+      "two",
+      "three",
+      "four"
+     ],
+     "a": 1,
+     "keep": true,
+     "exp": "Laboratuvarda su içti (1) ve kimyasalı doğrudan kokladı (2)."
+    },
+    {
+     "id": "q8-7",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Which science do you like most? (8C)",
+       "items": [
+        [
+         "Biology",
+         12
+        ],
+        [
+         "Physics",
+         7
+        ],
+        [
+         "Chemistry",
+         5
+        ],
+        [
+         "Astronomy",
+         9
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Physics is the most popular science.",
+      "Astronomy is in the second rank.",
+      "Chemistry is more popular than physics.",
+      "Biology is the least popular."
+     ],
+     "a": 1,
+     "exp": "Biyoloji 12 ile birinci, astronomi 9 ile ikinci sırada."
+    },
+    {
+     "id": "q8-8",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Thomas Edison",
+       "text": "Edison had more than 1,000 inventions. He didn't give up easily. When he was trying to make a long-lasting electric bulb, he failed thousands of times. Later he said, 'I have not failed. I've just found 10,000 ways that won't work.'"
+      }
+     ],
+     "q": "The main idea of the text is that Edison - - - -.",
+     "opts": [
+      "was a patient and determined inventor",
+      "invented only one thing",
+      "gave up quickly",
+      "didn't like electricity"
+     ],
+     "a": 0,
+     "exp": "Binlerce başarısızlığa rağmen vazgeçmemesi onun sabırlı ve kararlı olduğunu gösterir."
+    },
+    {
+     "id": "q8-9",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Then and Now",
+       "head": [
+        "In the past",
+        "Today"
+       ],
+       "rows": [
+        [
+         "typewriter",
+         "computer"
+        ],
+        [
+         "walkman",
+         "smartphone"
+        ],
+        [
+         "telegraph",
+         "e-mail"
+        ],
+        [
+         "gramophone",
+         "music apps"
+        ]
+       ]
+      }
+     ],
+     "q": "Which invention replaced the typewriter?",
+     "opts": [
+      "smartphone",
+      "computer",
+      "e-mail",
+      "music apps"
+     ],
+     "a": 1,
+     "exp": "Tabloya göre daktilonun yerini bilgisayar aldı."
+    },
+    {
+     "id": "q8-10",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Ayla 🔬",
+       "msgs": [
+        [
+         0,
+         "I watched a documentary about Cahit Arf yesterday.",
+         "21:00"
+        ],
+        [
+         1,
+         "The mathematician on the 10 lira note?",
+         "21:02"
+        ],
+        [
+         0,
+         "Yes! He was a genius. He solved very difficult problems.",
+         "21:02"
+        ],
+        [
+         1,
+         "Cool! Can you send me the link?",
+         "21:04"
+        ]
+       ]
+      }
+     ],
+     "q": "What did Ayla do yesterday?",
+     "opts": [
+      "She did an experiment.",
+      "She watched a documentary.",
+      "She visited a lab.",
+      "She wrote an article."
+     ],
+     "a": 1,
+     "exp": "Ayla dün Cahit Arf hakkında bir belgesel izlemiş."
+    },
+    {
+     "id": "q8-11",
+     "q": "\"Galileo - - - - the planets with his telescope and made important discoveries.\"",
+     "opts": [
+      "observed",
+      "vaccinated",
+      "borrowed",
+      "exploded"
+     ],
+     "a": 0,
+     "exp": "Teleskopla gezegenleri gözlemlemek: observe."
+    },
+    {
+     "id": "q8-12",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Ece",
+         "I'd like to be an astronaut and explore other planets."
+        ],
+        [
+         "Toprak",
+         "I want to cure diseases in the future."
+        ],
+        [
+         "Defne",
+         "I want to dig in excavation areas and find fossils."
+        ],
+        [
+         "Burak",
+         "I'd like to design robots."
+        ]
+       ]
+      }
+     ],
+     "q": "Who wants to study medicine?",
+     "opts": [
+      "Ece",
+      "Toprak",
+      "Defne",
+      "Burak"
+     ],
+     "a": 1,
+     "exp": "Hastalıkları tedavi etmek isteyen Toprak tıp okumak ister."
+    },
+    {
+     "id": "q8-13",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "The first computers were huge; one computer filled an entire room. Thanks to microchips, computers became tiny. Today, a smartphone in your pocket is more powerful than those giant machines."
+      }
+     ],
+     "q": "According to the text, microchips made computers - - - -.",
+     "opts": [
+      "bigger",
+      "smaller",
+      "slower",
+      "cheaper"
+     ],
+     "a": 1,
+     "exp": "Mikroçipler sayesinde bilgisayarlar ufacık (tiny) oldu."
+    },
+    {
+     "id": "q8-14",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Su",
+         "Can you lend me your calculator?"
+        ],
+        [
+         "Can",
+         "- - - - I need it for my maths homework now."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Sure, here you are.",
+      "Of course, take it.",
+      "Sorry, I can't.",
+      "No problem at all."
+     ],
+     "a": 2,
+     "exp": "Can şu an hesap makinesine ihtiyacı olduğunu söylüyor; isteği reddediyor."
+    },
+    {
+     "id": "q8-15",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏆",
+       "color": "#b45309",
+       "title": "YOUNG INVENTORS CONTEST",
+       "lines": [
+        "Who: Students aged 12–15",
+        "What: Design a prototype that solves a daily problem",
+        "Deadline: 15 March",
+        "Award: A trip to a science centre",
+        "✘ Group projects are not accepted"
+       ]
+      }
+     ],
+     "q": "Which of the following can join the contest?",
+     "opts": [
+      "A 17-year-old student",
+      "Three friends with one project",
+      "A 13-year-old with her own prototype",
+      "A student who sends the project on 20 March"
+     ],
+     "a": 2,
+     "exp": "12–15 yaş arası, bireysel ve 15 Mart'tan önce başvuran öğrenci katılabilir."
+    },
+    {
+     "id": "q8-16",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Archimedes",
+       "text": "Archimedes was an ancient Greek scientist. One day, he was taking a bath when he noticed that the water level rose. He was so excited that he ran into the street and shouted 'Eureka!', which means 'I found it!'"
+      }
+     ],
+     "q": "Why did Archimedes shout 'Eureka!'?",
+     "opts": [
+      "Because he lost something.",
+      "Because he made a discovery.",
+      "Because the water was cold.",
+      "Because he was angry."
+     ],
+     "a": 1,
+     "exp": "Suyun yükseldiğini fark edip bir keşif yaptı; \"Buldum!\" diye bağırdı."
+    },
+    {
+     "id": "q8-17",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Turkish Scientists",
+       "head": [
+        "Scientist",
+        "Field"
+       ],
+       "rows": [
+        [
+         "Cahit Arf",
+         "mathematics"
+        ],
+        [
+         "Aziz Sancar",
+         "chemistry"
+        ],
+        [
+         "Canan Dağdeviren",
+         "engineering"
+        ],
+        [
+         "Ali Kuşçu",
+         "astronomy"
+        ]
+       ]
+      }
+     ],
+     "q": "Who studied the stars and planets?",
+     "opts": [
+      "Cahit Arf",
+      "Aziz Sancar",
+      "Canan Dağdeviren",
+      "Ali Kuşçu"
+     ],
+     "a": 3,
+     "exp": "Yıldızlar ve gezegenler astronominin konusudur: Ali Kuşçu."
+    },
+    {
+     "id": "q8-18",
+     "q": "Which of the following is used for NAVIGATION?",
+     "opts": [
+      "compass",
+      "test tube",
+      "needle",
+      "gramophone"
+     ],
+     "a": 0,
+     "exp": "Pusula yön bulmak (navigation) için kullanılır."
+    },
+    {
+     "id": "q8-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Reporter",
+         "What is your greatest achievement?"
+        ],
+        [
+         "Scientist",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the best answer?",
+     "opts": [
+      "Developing a vaccine against a dangerous disease.",
+      "I was born in 1980.",
+      "I live in Ankara.",
+      "I don't like chemistry."
+     ],
+     "a": 0,
+     "exp": "En büyük başarı soruluyor; tehlikeli bir hastalığa karşı aşı geliştirmek bir başarıdır."
+    },
+    {
+     "id": "q8-20",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Number of smartphone users in the world (billions)",
+       "items": [
+        [
+         "2014",
+         1.6
+        ],
+        [
+         "2017",
+         2.7
+        ],
+        [
+         "2020",
+         3.6
+        ],
+        [
+         "2023",
+         4.3
+        ]
+       ]
+      }
+     ],
+     "q": "According to the chart, - - - -.",
+     "opts": [
+      "smartphone users decreased",
+      "smartphone users increased rapidly",
+      "there were 4.3 billion users in 2020",
+      "the number stayed the same"
+     ],
+     "a": 1,
+     "exp": "Kullanıcı sayısı 1,6 milyardan 4,3 milyara hızla arttı."
+    },
+    {
+     "id": "q8-21",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "Alexander Fleming was absent-minded. In 1928, he went on holiday and forgot to clean his lab. When he came back, he saw something strange: a mould killed the bacteria in a dish. By this way, he discovered penicillin, the first antibiotic."
+      }
+     ],
+     "q": "How did Fleming discover penicillin?",
+     "opts": [
+      "by a planned experiment",
+      "by accident",
+      "by reading a book",
+      "with the help of his servant"
+     ],
+     "a": 1,
+     "exp": "Laboratuvarı temizlemeyi unutmuş ve tesadüfen (by accident) keşfetmiş."
+    },
+    {
+     "id": "q8-22",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Science Fair Projects 🔬",
+       "items": [
+        [
+         "Group A",
+         "A robot that waters plants",
+         "8A"
+        ],
+        [
+         "Group B",
+         "A water filter from sand and stones",
+         "8B"
+        ],
+        [
+         "Group C",
+         "A solar oven to heat food",
+         "8C"
+        ],
+        [
+         "Group D",
+         "A model of the solar system",
+         "8D"
+        ]
+       ]
+      }
+     ],
+     "q": "Which project is related to astronomy?",
+     "opts": [
+      "Group A",
+      "Group B",
+      "Group C",
+      "Group D"
+     ],
+     "a": 3,
+     "keep": true,
+     "exp": "Güneş sistemi modeli astronomiyle ilgilidir."
+    },
+    {
+     "id": "q8-23",
+     "q": "\"Many people - - - - Galileo's ideas at first, but later they understood he was right.\"",
+     "opts": [
+      "rejected",
+      "admired",
+      "invented",
+      "replaced"
+     ],
+     "a": 0,
+     "exp": "\"but later they understood he was right\" ilk başta fikirlerin reddedildiğini gösterir."
+    },
+    {
+     "id": "q8-24",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Kerem",
+         "Technology makes our lives easier."
+        ],
+        [
+         "Lale",
+         "But people spend less time together because of smartphones."
+        ],
+        [
+         "Mert",
+         "Thanks to medicine, people live longer."
+        ],
+        [
+         "Ayşe",
+         "Some inventions harm the environment."
+        ]
+       ]
+      }
+     ],
+     "q": "Who talks about the negative effects of inventions?",
+     "opts": [
+      "Kerem and Mert",
+      "Lale and Ayşe",
+      "Kerem and Lale",
+      "Mert and Ayşe"
+     ],
+     "a": 1,
+     "exp": "Lale insanların daha az vakit geçirdiğini, Ayşe çevreye zarar verildiğini söylüyor."
+    },
+    {
+     "id": "q8-25",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Canan Dağdeviren",
+       "text": "Canan Dağdeviren is a Turkish scientist. She developed a tiny device that can be put on the skin. It can produce electricity from the heartbeat. She works at MIT and has won many awards. She says that dreaming big and working hard are the keys to success."
+      }
+     ],
+     "q": "According to Canan Dağdeviren, success comes from - - - -.",
+     "opts": [
+      "luck and money",
+      "dreaming big and working hard",
+      "winning awards",
+      "working at MIT"
+     ],
+     "a": 1,
+     "exp": "Başarının anahtarlarını büyük hayal kurmak ve çok çalışmak olarak görüyor."
+    }
+   ],
+   "halves": [
+    [
+     "Thanks to vaccines,",
+     "many dangerous diseases are gone."
+    ],
+    [
+     "Alexander Graham Bell",
+     "invented the telephone in 1876."
+    ],
+    [
+     "Galileo observed the planets",
+     "with his telescope."
+    ],
+    [
+     "Fleming was absent-minded,",
+     "yet he made a great discovery."
+    ],
+    [
+     "We looked at the cells",
+     "under a microscope."
+    ],
+    [
+     "Today we send e-mails",
+     "instead of letters."
+    ],
+    [
+     "Scientists conduct experiments",
+     "in the lab."
+    ],
+    [
+     "Marie Curie was the first woman",
+     "to win a Nobel Prize."
+    ],
+    [
+     "Unfortunately, the rocket exploded",
+     "a few seconds after it took off."
+    ],
+    [
+     "Smartphones replaced",
+     "cameras and walkmans."
+    ],
+    [
+     "Doctors use X-rays",
+     "to diagnose broken bones."
+    ],
+    [
+     "You need a lot of patience",
+     "to become a scientist."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d8-1",
+     "title": "In the Lab 🧪",
+     "extra": [
+      "fossil"
+     ],
+     "lines": [
+      [
+       "Teacher",
+       "Today we'll [conduct an experiment]."
+      ],
+      [
+       "Ali",
+       "What should we wear?"
+      ],
+      [
+       "Teacher",
+       "For your [safety], wear glasses and gloves."
+      ],
+      [
+       "Ali",
+       "Can I use this [test tube]?"
+      ],
+      [
+       "Teacher",
+       "Yes. Pour the liquid slowly and [observe] what happens."
+      ],
+      [
+       "Ali",
+       "Wow, it changed colour! That's [strange]!"
+      ]
+     ]
+    },
+    {
+     "id": "d8-2",
+     "title": "Project Talk 💡",
+     "extra": [
+      "disease"
+     ],
+     "lines": [
+      [
+       "Ece",
+       "Who are you writing about for the science project?"
+      ],
+      [
+       "Kaan",
+       "Thomas Edison. He was a great [inventor]."
+      ],
+      [
+       "Ece",
+       "Didn't he invent the [electric bulb]?"
+      ],
+      [
+       "Kaan",
+       "Actually, he [improved] it. He failed many times, [yet] he never gave up."
+      ],
+      [
+       "Ece",
+       "I'm writing about Marie Curie. I really [admire] her."
+      ],
+      [
+       "Kaan",
+       "She [deserves] it. She won two Nobel Prizes!"
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r8-1",
+     "title": "Gutenberg and the Printing Press",
+     "text": "Before the 15th century, people copied books by hand. It was a slow process, so books were very expensive and only rich people had them. Around 1440, Johannes Gutenberg invented the printing press with moveable metal letters. Thanks to this invention, books became cheaper and knowledge spread rapidly. Many historians believe it was one of the most important milestones in human history.",
+     "tr": "15. yüzyıldan önce insanlar kitapları elle kopyalardı. Bu yavaş bir süreçti, bu yüzden kitaplar çok pahalıydı ve yalnızca zenginlerde bulunurdu. 1440 civarında Johannes Gutenberg hareketli metal harflerle baskı makinesini icat etti. Bu icat sayesinde kitaplar ucuzladı ve bilgi hızla yayıldı. Birçok tarihçi bunun insanlık tarihindeki en önemli dönüm noktalarından biri olduğuna inanıyor.",
+     "items": [
+      [
+       "Before the printing press, books were copied by hand.",
+       true
+      ],
+      [
+       "Books were cheap before 1440.",
+       false
+      ],
+      [
+       "Gutenberg used moveable metal letters.",
+       true
+      ],
+      [
+       "Knowledge spread slowly after the invention.",
+       false
+      ],
+      [
+       "Many historians think it was a milestone.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r8-2",
+     "title": "Inventions That Changed Medicine",
+     "text": "Medicine has improved a lot in the last two centuries. In 1796, Edward Jenner developed the first vaccine. In 1895, Wilhelm Röntgen discovered X-rays, so doctors could see inside the body without surgery. In 1928, Alexander Fleming discovered penicillin. Today, doctors use high-tech machines to diagnose and treat diseases more efficiently.",
+     "tr": "Tıp son iki yüzyılda çok gelişti. 1796'da Edward Jenner ilk aşıyı geliştirdi. 1895'te Wilhelm Röntgen X ışınlarını keşfetti; böylece doktorlar ameliyat olmadan vücudun içini görebildi. 1928'de Alexander Fleming penisilini keşfetti. Bugün doktorlar hastalıkları daha verimli teşhis ve tedavi etmek için ileri teknoloji makineler kullanıyor.",
+     "items": [
+      [
+       "Edward Jenner developed the first vaccine.",
+       true
+      ],
+      [
+       "X-rays were discovered in 1928.",
+       false
+      ],
+      [
+       "X-rays help doctors see inside the body.",
+       true
+      ],
+      [
+       "Fleming discovered the first vaccine.",
+       false
+      ],
+      [
+       "Today doctors use high-tech machines.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q9-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🏚️",
+       "color": "#b91c1c",
+       "title": "DURING AN EARTHQUAKE",
+       "lines": [
+        "✔ Drop, cover and hold on.",
+        "✔ Hide under a strong table.",
+        "✘ Don't use the elevator.",
+        "✘ Don't stand near windows.",
+        "✔ Stay away from buildings if you are outside."
+       ]
+      },
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Ece",
+         "I hid under my desk and held on."
+        ],
+        [
+         "Can",
+         "I ran to the elevator to go out quickly."
+        ],
+        [
+         "Lale",
+         "I went to an open area away from buildings."
+        ],
+        [
+         "Mert",
+         "I covered my head and stayed away from the windows."
+        ]
+       ]
+      }
+     ],
+     "q": "Who did NOT follow the instructions?",
+     "opts": [
+      "Ece",
+      "Can",
+      "Lale",
+      "Mert"
+     ],
+     "a": 1,
+     "exp": "Deprem sırasında asansör kullanılmamalı; Can asansöre koştu."
+    },
+    {
+     "id": "q9-2",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Natural disasters in Turkey (2010–2020)",
+       "items": [
+        [
+         "Floods",
+         40
+        ],
+        [
+         "Landslides",
+         25
+        ],
+        [
+         "Earthquakes",
+         20
+        ],
+        [
+         "Avalanches",
+         10
+        ],
+        [
+         "Wildfires",
+         5
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Earthquakes are the most common disaster.",
+      "Floods happened more than landslides.",
+      "Wildfires are in the second rank.",
+      "Avalanches happened more than earthquakes."
+     ],
+     "a": 1,
+     "exp": "Seller 40, heyelanlar 25; sel daha sık yaşanmış."
+    },
+    {
+     "id": "q9-3",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Tsunami",
+       "text": "A tsunami is a series of huge waves. It usually forms after an earthquake under the sea. The waves can travel as fast as a plane and reach the coast in minutes. In 2004, a massive tsunami in the Indian Ocean killed about 230,000 people in 14 countries."
+      }
+     ],
+     "q": "Which question can NOT be answered according to the text?",
+     "opts": [
+      "What causes a tsunami?",
+      "How fast can tsunami waves travel?",
+      "How can we prevent a tsunami?",
+      "How many people died in the 2004 tsunami?"
+     ],
+     "a": 2,
+     "exp": "Metinde tsunaminin nasıl önlenebileceği yazmıyor."
+    },
+    {
+     "id": "q9-4",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Disasters and their causes",
+       "head": [
+        "Disaster",
+        "Possible cause"
+       ],
+       "rows": [
+        [
+         "flood",
+         "heavy rain"
+        ],
+        [
+         "landslide",
+         "heavy rain, earthquakes"
+        ],
+        [
+         "wildfire",
+         "lightning, people"
+        ],
+        [
+         "drought",
+         "no rain for a long time"
+        ]
+       ]
+      }
+     ],
+     "q": "Which disaster can people cause?",
+     "opts": [
+      "flood",
+      "landslide",
+      "wildfire",
+      "drought"
+     ],
+     "a": 2,
+     "exp": "Tabloya göre orman yangınlarına insanlar da neden olabilir."
+    },
+    {
+     "id": "q9-5",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Kaan",
+         "I'm worried about global warming."
+        ],
+        [
+         "Su",
+         "Me too. - - - -"
+        ],
+        [
+         "Kaan",
+         "Good idea! Cars pollute the air a lot."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "We should use public transportation.",
+      "Let's leave the taps on.",
+      "We should cut down more trees.",
+      "Let's use our own cars."
+     ],
+     "a": 0,
+     "exp": "Kaan arabaların havayı kirlettiğini söylüyor; Su toplu taşıma önermiş olmalı."
+    },
+    {
+     "id": "q9-6",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "💧",
+       "color": "#0369a1",
+       "title": "SAVE WATER!",
+       "lines": [
+        "🚿 Take shorter showers.",
+        "🪥 Turn off the tap when you brush your teeth.",
+        "🍽️ Use the dishwasher only when it's full.",
+        "🌱 Water plants in the evening."
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Ali takes a 30-minute shower every morning and leaves the tap on when he brushes his teeth."
+      }
+     ],
+     "q": "Which tips doesn't Ali follow?",
+     "opts": [
+      "the first and second tips",
+      "the second and third tips",
+      "the third and fourth tips",
+      "the first and fourth tips"
+     ],
+     "a": 0,
+     "keep": true,
+     "exp": "Uzun duş alıyor (1. öneri) ve dişlerini fırçalarken musluğu açık bırakıyor (2. öneri)."
+    },
+    {
+     "id": "q9-7",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "On 6 February 2023, two massive earthquakes hit southern Turkey. Their magnitudes were 7.7 and 7.6 on the Richter scale. Eleven cities were affected. Rescue teams from many countries came to help, and people all over Turkey sent food, clothes and blankets."
+      }
+     ],
+     "q": "Which of the following is NOT correct?",
+     "opts": [
+      "Two earthquakes happened on the same day.",
+      "Eleven cities were affected.",
+      "Only Turkish rescue teams helped.",
+      "People sent food and blankets."
+     ],
+     "a": 2,
+     "exp": "Metinde birçok ülkeden kurtarma ekiplerinin geldiği yazıyor."
+    },
+    {
+     "id": "q9-8",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "How can we protect the environment?",
+       "items": [
+        [
+         "Nil",
+         "We can plant trees in our school garden."
+        ],
+        [
+         "Bora",
+         "We should recycle plastic and paper."
+        ],
+        [
+         "Defne",
+         "I use my own car every day; it's faster."
+        ],
+        [
+         "Taha",
+         "Factories should use filters."
+        ]
+       ]
+      }
+     ],
+     "q": "Whose idea is NOT environmentally friendly?",
+     "opts": [
+      "Nil",
+      "Bora",
+      "Defne",
+      "Taha"
+     ],
+     "a": 2,
+     "exp": "Her gün kendi arabasını kullanmak havayı kirletir; çevre dostu değil."
+    },
+    {
+     "id": "q9-9",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Reporter",
+         "What happened during the flood?"
+        ],
+        [
+         "Survivor",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the best answer?",
+     "opts": [
+      "The water rose quickly and we climbed onto the roof.",
+      "I love swimming in the sea.",
+      "It didn't rain for two years.",
+      "The volcano erupted."
+     ],
+     "a": 0,
+     "exp": "Sel sırasında suyun hızla yükselmesi ve çatıya çıkmak uygun bir cevaptır."
+    },
+    {
+     "id": "q9-10",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Grandma 👵",
+       "msgs": [
+        [
+         0,
+         "There's a heavy storm warning for tonight. Stay at home!",
+         "17:10"
+        ],
+        [
+         1,
+         "OK. Should I do anything else?",
+         "17:12"
+        ],
+        [
+         0,
+         "Bring the chairs in from the balcony. The wind can blow them off.",
+         "17:12"
+        ],
+        [
+         1,
+         "Done! Thanks, Grandma ❤️",
+         "17:20"
+        ]
+       ]
+      }
+     ],
+     "q": "Why does Grandma want the chairs inside?",
+     "opts": [
+      "Because they are dirty.",
+      "Because the wind can blow them off.",
+      "Because she needs them.",
+      "Because it is going to snow."
+     ],
+     "a": 1,
+     "exp": "Rüzgarın sandalyeleri uçurabileceğini söylüyor."
+    },
+    {
+     "id": "q9-11",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Emergency Bag Checklist 🎒",
+       "head": [
+        "Item",
+        "Packed?"
+       ],
+       "rows": [
+        [
+         "water",
+         "✔"
+        ],
+        [
+         "torch",
+         "✔"
+        ],
+        [
+         "first aid kit",
+         "✘"
+        ],
+        [
+         "whistle",
+         "✔"
+        ],
+        [
+         "blanket",
+         "✘"
+        ]
+       ]
+      }
+     ],
+     "q": "What should the family add to their emergency bag?",
+     "opts": [
+      "water and a torch",
+      "a whistle and water",
+      "a first aid kit and a blanket",
+      "a torch and a whistle"
+     ],
+     "a": 2,
+     "exp": "İlk yardım çantası ve battaniye henüz konmamış (✘)."
+    },
+    {
+     "id": "q9-12",
+     "q": "\"If we don't save water, we will - - - - it in the future.\"",
+     "opts": [
+      "run out of",
+      "deal with",
+      "keep on",
+      "draw attention"
+     ],
+     "a": 0,
+     "exp": "run out of = tükenmek, bitmek."
+    },
+    {
+     "id": "q9-13",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Global Warming",
+       "text": "The temperature of the Earth is rising gradually. The main reason is the gases from factories and cars. Because of this, glaciers melt and sea levels rise. Some animal species, like polar bears, lose their habitats. If we don't take action now, the results will be terrible."
+      }
+     ],
+     "q": "According to the text, polar bears are in danger because - - - -.",
+     "opts": [
+      "people hunt them",
+      "they lose their habitats",
+      "there is too much ice",
+      "they eat too much"
+     ],
+     "a": 1,
+     "exp": "Buzullar eridiği için kutup ayıları yaşam alanlarını kaybediyor."
+    },
+    {
+     "id": "q9-14",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Average summer temperature in our city (°C)",
+       "items": [
+        [
+         "1990",
+         28
+        ],
+        [
+         "2000",
+         29
+        ],
+        [
+         "2010",
+         31
+        ],
+        [
+         "2020",
+         33
+        ]
+       ]
+      }
+     ],
+     "q": "What does the chart show?",
+     "opts": [
+      "Temperatures decreased.",
+      "Temperatures stayed the same.",
+      "Temperatures increased every decade.",
+      "2000 was the hottest year."
+     ],
+     "a": 2,
+     "exp": "Sıcaklık her on yılda arttı: 28 → 29 → 31 → 33."
+    },
+    {
+     "id": "q9-15",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Teacher",
+         "What should you do if you smell smoke in a forest?"
+        ],
+        [
+         "Elif",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is the best answer?",
+     "opts": [
+      "Call 112 and leave the area quickly.",
+      "Light a campfire.",
+      "Go closer to take photos.",
+      "Hide behind a tree."
+     ],
+     "a": 0,
+     "exp": "Ormanda duman kokusu alınca 112 aranmalı ve bölgeden hızla uzaklaşılmalı."
+    },
+    {
+     "id": "q9-16",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "Disaster Facts",
+       "items": [
+        [
+         "Avalanche",
+         "A large amount of snow falls down a mountain.",
+         "Fact 1"
+        ],
+        [
+         "Drought",
+         "A long period with no rain.",
+         "Fact 2"
+        ],
+        [
+         "Tornado",
+         "A spinning column of strong wind.",
+         "Fact 3"
+        ],
+        [
+         "Landslide",
+         "Earth and rocks slide down a hill.",
+         "Fact 4"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The farmers couldn't grow any crops this year because it didn't rain for eight months."
+      }
+     ],
+     "q": "Which disaster did the farmers experience?",
+     "opts": [
+      "Avalanche",
+      "Drought",
+      "Tornado",
+      "Landslide"
+     ],
+     "a": 1,
+     "exp": "Sekiz ay yağmur yağmaması kuraklıktır (drought)."
+    },
+    {
+     "id": "q9-17",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Arda",
+         "I take shorter showers."
+        ],
+        [
+         "Melis",
+         "I ride my bike to school."
+        ],
+        [
+         "Toprak",
+         "I turn off the lights when I leave a room."
+        ],
+        [
+         "Yaren",
+         "I never leave the tap on."
+        ]
+       ]
+      }
+     ],
+     "q": "Who helps to reduce air pollution?",
+     "opts": [
+      "Arda",
+      "Melis",
+      "Toprak",
+      "Yaren"
+     ],
+     "a": 1,
+     "exp": "Okula bisikletle gitmek araba kullanımını azaltır, hava kirliliğini düşürür."
+    },
+    {
+     "id": "q9-18",
+     "ctx": [
+      {
+       "t": "text",
+       "text": "Earthquakes can't be prevented, but we can reduce their effects. Buildings should be strong. Families should prepare an emergency bag and decide on a meeting point. Schools should do earthquake drills regularly."
+      }
+     ],
+     "q": "The main idea of the text is that - - - -.",
+     "opts": [
+      "we can stop earthquakes",
+      "being prepared reduces the damage of earthquakes",
+      "schools are dangerous",
+      "emergency bags are expensive"
+     ],
+     "a": 1,
+     "exp": "Metin depremlere hazırlıklı olmanın etkileri azalttığını anlatıyor."
+    },
+    {
+     "id": "q9-19",
+     "q": "Which of the following is NOT a natural disaster?",
+     "opts": [
+      "hurricane",
+      "avalanche",
+      "war",
+      "volcanic eruption"
+     ],
+     "a": 2,
+     "exp": "Savaş insan kaynaklıdır, doğal afet değildir."
+    },
+    {
+     "id": "q9-20",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Earthquakes on the Richter scale",
+       "head": [
+        "Magnitude",
+        "Effect"
+       ],
+       "rows": [
+        [
+         "below 3.0",
+         "People usually don't feel it."
+        ],
+        [
+         "4.0 – 4.9",
+         "Objects shake; little damage."
+        ],
+        [
+         "6.0 – 6.9",
+         "Serious damage in cities."
+        ],
+        [
+         "7.0 and above",
+         "Major destruction over large areas."
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Last night, the pictures on our walls shook, but there was no real damage."
+      }
+     ],
+     "q": "What was the magnitude of the earthquake probably?",
+     "opts": [
+      "2.5",
+      "4.3",
+      "6.5",
+      "7.4"
+     ],
+     "a": 1,
+     "keep": true,
+     "exp": "Eşyalar sallanmış ama hasar yok: 4.0–4.9 aralığı, yani 4.3."
+    },
+    {
+     "id": "q9-21",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Eco Club 🌳",
+       "msgs": [
+        [
+         0,
+         "Our tree-planting day is on Sunday at 10 a.m.",
+         "19:00"
+        ],
+        [
+         1,
+         "Where will we meet?",
+         "19:02"
+        ],
+        [
+         0,
+         "In front of the school. Bring gloves and water.",
+         "19:03"
+        ],
+        [
+         1,
+         "Should we bring shovels?",
+         "19:04"
+        ],
+        [
+         0,
+         "No, the municipality will give them.",
+         "19:04"
+        ]
+       ]
+      }
+     ],
+     "q": "What do the members NOT need to bring?",
+     "opts": [
+      "gloves",
+      "water",
+      "shovels",
+      "nothing"
+     ],
+     "a": 2,
+     "keep": true,
+     "exp": "Kürekleri belediye verecek; getirmeye gerek yok."
+    },
+    {
+     "id": "q9-22",
+     "q": "\"The wildfire - - - - quickly because of the strong wind and dry weather.\"",
+     "opts": [
+      "spread out",
+      "melted",
+      "froze",
+      "planted"
+     ],
+     "a": 0,
+     "exp": "Yangın rüzgar ve kuru hava yüzünden hızla yayıldı (spread out)."
+    },
+    {
+     "id": "q9-23",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Ela",
+         "Did you hear about the landslide near Rize?"
+        ],
+        [
+         "Can",
+         "Yes. - - - -"
+        ],
+        [
+         "Ela",
+         "Luckily! I hope they will repair the road soon."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Many people died.",
+      "Nobody was hurt, but the road was closed.",
+      "The whole town was destroyed.",
+      "There was a big fire."
+     ],
+     "a": 1,
+     "exp": "Ela \"Luckily!\" diyor ve yolun onarılmasını umuyor; kimse yaralanmamış ama yol kapanmış olmalı."
+    },
+    {
+     "id": "q9-24",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Rainforests",
+       "text": "Rainforests cover only 6% of the Earth's surface, but they are home to more than half of the world's animal and plant species. Unfortunately, people cut down trees for farming and wood. This deforestation threatens many animals and leads to climate change."
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the text?",
+     "opts": [
+      "Rainforests cover most of the Earth.",
+      "Rainforests are home to many species.",
+      "Deforestation protects animals.",
+      "Nobody cuts down trees in rainforests."
+     ],
+     "a": 1,
+     "exp": "Yağmur ormanları dünyadaki türlerin yarısından fazlasına ev sahipliği yapıyor."
+    },
+    {
+     "id": "q9-25",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "items": [
+        [
+         "Expert",
+         "Volcanoes erupt when hot magma rises from deep inside the Earth. The lava is usually slow, but the ash can travel hundreds of kilometres."
+        ]
+       ]
+      }
+     ],
+     "q": "According to the expert, - - - -.",
+     "opts": [
+      "lava moves very fast",
+      "ash can travel very far",
+      "volcanoes never erupt",
+      "magma is cold"
+     ],
+     "a": 1,
+     "exp": "Uzman külün yüzlerce kilometre gidebildiğini söylüyor; lav genellikle yavaştır."
+    }
+   ],
+   "halves": [
+    [
+     "Heavy rain can cause",
+     "floods and landslides."
+    ],
+    [
+     "During an earthquake,",
+     "hide under a strong table."
+    ],
+    [
+     "If we waste water,",
+     "we will run out of it."
+    ],
+    [
+     "Factories should use filters",
+     "to reduce air pollution."
+    ],
+    [
+     "Global warming makes the ice melt,",
+     "so sea levels rise."
+    ],
+    [
+     "Luckily, the rescue team",
+     "found a survivor under the debris."
+    ],
+    [
+     "Don't leave the taps on",
+     "when you brush your teeth."
+    ],
+    [
+     "Cutting down trees",
+     "destroys animal habitats."
+    ],
+    [
+     "A tsunami forms",
+     "after an earthquake under the sea."
+    ],
+    [
+     "We should use public transportation",
+     "instead of our own cars."
+    ],
+    [
+     "The wildfire spread out quickly",
+     "because of the strong wind."
+    ],
+    [
+     "Many countries suffer from",
+     "water shortage in summer."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d9-1",
+     "title": "Earthquake Drill 🏫",
+     "extra": [
+      "drought"
+     ],
+     "lines": [
+      [
+       "Teacher",
+       "Today we'll have an [earthquake] drill."
+      ],
+      [
+       "Ali",
+       "What should we do when the alarm rings?"
+      ],
+      [
+       "Teacher",
+       "[Hide] under your desks and cover your heads."
+      ],
+      [
+       "Ece",
+       "Can we use the [elevator] to go out?"
+      ],
+      [
+       "Teacher",
+       "No! It's very [dangerous]. Use the stairs [carefully]."
+      ],
+      [
+       "Ali",
+       "Should we take a [first aid] kit?"
+      ]
+     ]
+    },
+    {
+     "id": "d9-2",
+     "title": "Save the Planet 🌍",
+     "extra": [
+      "lava"
+     ],
+     "lines": [
+      [
+       "Kaan",
+       "Did you watch the news? The [temperature] reached 45°C!"
+      ],
+      [
+       "Su",
+       "Yes. It's because of [global warming]."
+      ],
+      [
+       "Kaan",
+       "What can we do to [protect] the environment?"
+      ],
+      [
+       "Su",
+       "We can [plant trees] and use [public transportation]."
+      ],
+      [
+       "Kaan",
+       "And we shouldn't [waste water]."
+      ],
+      [
+       "Su",
+       "Exactly. Small steps can [reduce] the damage."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r9-1",
+     "title": "How Do Earthquakes Happen?",
+     "text": "The Earth's crust is made of big pieces called plates. These plates move very slowly. Sometimes they get stuck, and tension builds up. When the rocks can't take the force anymore, they break suddenly and the ground shakes. This is an earthquake. Turkey is on active fault lines, so earthquakes happen often. That's why we must build strong buildings and be prepared.",
+     "tr": "Yer kabuğu levha denen büyük parçalardan oluşur. Bu levhalar çok yavaş hareket eder. Bazen sıkışırlar ve gerilim birikir. Kayalar bu güce daha fazla dayanamayınca aniden kırılır ve yer sallanır. Bu bir depremdir. Türkiye aktif fay hatları üzerindedir, bu yüzden depremler sık olur. Bu nedenle sağlam binalar yapmalı ve hazırlıklı olmalıyız.",
+     "items": [
+      [
+       "The Earth's crust is made of plates.",
+       true
+      ],
+      [
+       "The plates move very fast.",
+       false
+      ],
+      [
+       "Tension builds up when the plates get stuck.",
+       true
+      ],
+      [
+       "Earthquakes rarely happen in Turkey.",
+       false
+      ],
+      [
+       "The writer says we should be prepared.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r9-2",
+     "title": "A Hero Dog",
+     "text": "Karabaş is a rescue dog. He works with a rescue team in Ankara. After an earthquake in a small town, the team took him there. For three days, Karabaş searched the debris carefully. On the second day, he found a little girl who was stuck under a wall. Luckily, she was alive. Today, Karabaş is a hero in the town, and children visit him every week.",
+     "tr": "Karabaş bir arama kurtarma köpeğidir. Ankara'da bir kurtarma ekibiyle çalışır. Küçük bir kasabadaki depremden sonra ekip onu oraya götürdü. Karabaş üç gün boyunca enkazı dikkatle aradı. İkinci gün bir duvarın altında sıkışmış küçük bir kız buldu. Neyse ki kız hayattaydı. Bugün Karabaş kasabada bir kahraman ve çocuklar onu her hafta ziyaret ediyor.",
+     "items": [
+      [
+       "Karabaş works with a rescue team.",
+       true
+      ],
+      [
+       "He searched the debris for a week.",
+       false
+      ],
+      [
+       "He found a little girl on the second day.",
+       true
+      ],
+      [
+       "The girl didn't survive.",
+       false
+      ],
+      [
+       "Children visit Karabaş every week.",
+       true
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
