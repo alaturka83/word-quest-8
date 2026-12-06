@@ -1277,6 +1277,36 @@ textarea.winp{resize:vertical;font-family:inherit}
 #app.r-home .exhome{padding:9px 14px}#app.r-home .exhome .exi{width:42px;height:42px;font-size:24px}#app.r-home .exht b{font-size:18px}
 }
 @container (max-height:78px){#app.r-home .split>aside .qbtn small{display:none}}
+/* --- LGS Denemeleri: masaüstü geniş düzen + rozet ızgarası --- */
+.exgpanel{display:none}
+.exbdg2 button{background:#fff;color:var(--ink);border-radius:14px;padding:8px 4px 7px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.15);font:inherit;position:relative;min-width:0}
+.exbdg2 button span{font-size:24px;display:block;filter:grayscale(1);opacity:.35}.exbdg2 button small{font-size:10.5px;font-weight:700;display:block;line-height:1.15;opacity:.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exbdg2 button.on{background:linear-gradient(180deg,#fffbeb,#fff);box-shadow:0 4px 0 #f59e0b}.exbdg2 button.on span{filter:none;opacity:1}.exbdg2 button.on small{opacity:1}
+.exbdg2 button i{display:block;height:4px;background:#ede9fe;border-radius:4px;margin:4px 6px 0;overflow:hidden}.exbdg2 button i u{display:block;height:100%;background:#8b5cf6}
+.exballbtn{display:block;margin:10px auto 0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:13px;border-radius:99px;padding:7px 14px}
+@media(min-width:1000px){
+#app.r-exams{max-width:1640px!important}
+.exhub{grid-template-columns:360px 1fr!important;gap:24px!important}
+.exbdg2{grid-template-columns:repeat(4,1fr)!important}
+.exrows{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(min-width:1400px){
+.exhub{grid-template-columns:340px minmax(0,1fr) 290px!important}
+.exgpanel{display:block;position:sticky;top:20px;align-self:start}
+.exgpanel .sect{margin-top:4px}
+.exgplist{display:flex;flex-direction:column;gap:8px}
+.exgp{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);color:#fff;border:2px solid transparent;border-radius:16px;padding:9px 10px;text-align:left;font:inherit;width:100%}
+.exgp:hover{background:rgba(255,255,255,.14)}
+.exgp.on{background:#fff;color:var(--ink);border-color:#a78bfa}
+.exgp .gic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.exgp .gtx{flex:1;min-width:0;display:flex;flex-direction:column}.exgp b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exgp small{font-size:11.5px;opacity:.9;font-weight:600}
+.exgp i{display:block;height:5px;border-radius:5px;background:rgba(0,0,0,.18);margin-top:5px;overflow:hidden}.exgp.on i{background:#ede9fe}.exgp i u{display:block;height:100%;background:#22c55e}
+.exrows{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.exhub>main{min-width:0}.exhub .exddbtn .exdd{display:none}
+}
+
+.exrows>.exrow{min-width:0}.exrows .exrm{min-width:0}.exrt{min-width:0}.exrt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style>
 <script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
@@ -1990,9 +2020,38 @@ const EX_BADGES=[
  {id:"exday",e:"🔁",t:"Deneme Maratonu",d:"Bir günde 3 deneme bitir"},
  {id:"exlisten",e:"🎧",t:"Kulak Misafiri",d:"Denemelerde 20 soruyu sesli dinle"},
  {id:"exall",e:"🏛️",t:"Çıkmış Soru Avcısı",d:"Tüm çıkmış soru denemelerini bitir"},
- {id:"exnet",e:"🚀",t:"Net Canavarı",d:"Bir grubun tüm denemelerinde %80+ net yap"}
+ {id:"exnet",e:"🚀",t:"Net Canavarı",d:"Bir grubun tüm denemelerinde %80+ net yap"},
+ {id:"ex5",e:"✋",t:"Beşinci Deneme",d:"5 farklı deneme bitir"},
+ {id:"ex25",e:"🎖️",t:"Deneme Kurdu",d:"25 farklı deneme bitir"},
+ {id:"exhalf",e:"🌓",t:"Yarısı Tamam",d:"Tüm denemelerin yarısını bitir"},
+ {id:"exevery",e:"🌕",t:"Hepsini Bitirdim",d:"Uygulamadaki tüm denemeleri bitir"},
+ {id:"ex250",e:"🧩",t:"250 Doğru",d:"Denemelerde toplam 250 doğru"},
+ {id:"ex500",e:"🏔️",t:"500 Doğru",d:"Denemelerde toplam 500 doğru"},
+ {id:"exgrp",e:"📦",t:"Grup Bitirici",d:"Bir deneme grubunun tüm denemelerini bitir"},
+ {id:"exgrp3",e:"🗃️",t:"Koleksiyoncu",d:"3 deneme grubunu tamamen bitir"},
+ {id:"experf5",e:"🌟",t:"Mükemmeliyetçi",d:"5 farklı denemede tüm soruları doğru yap"},
+ {id:"exnet9",e:"🎯",t:"Nokta Atışı",d:"Bir denemede %90 ve üzeri net yap"},
+ {id:"exweek",e:"📆",t:"Düzenli Çalışan",d:"7 farklı günde deneme çöz"},
+ {id:"exmock10",e:"⏰",t:"Sınav Provası",d:"Sınav modunda 10 deneme bitir"},
+ {id:"exretry",e:"🔄",t:"Hatadan Ders",d:"Bir denemedeki yanlışlarını tekrar çöz"},
+ {id:"exlisten100",e:"🎙️",t:"Dikkatli Dinleyici",d:"Denemelerde 100 soruyu sesli dinle"},
+ {id:"exkarma",e:"🗺️",t:"İl İl Gezgin",d:"Karma Denemeler'den 5 il denemesi bitir"},
+ {id:"exunit",e:"🔬",t:"Ünite Uzmanı",d:"Bir ünitenin en az 20 sorusunda %90 başarı"},
+ {id:"exallunit",e:"🧱",t:"Sağlam Temel",d:"10 ünitenin her birinde en az 10 soruda %70 başarı"}
 ];
-BADGES.push(...EX_BADGES);
+function exDoneIds(){const X=EXS();return EXD.groups.flatMap(g=>g.exams).filter(e=>X.res[e.id]&&X.res[e.id].length)}
+function exGrpDone(){const X=EXS();return EXD.groups.filter(g=>g.exams.length&&g.exams.every(e=>X.res[e.id]&&X.res[e.id].length)).length}
+Object.assign(BPROG,{ex1:()=>[exDoneIds().length,1],ex5:()=>[exDoneIds().length,5],ex25:()=>[exDoneIds().length,25],
+ exhalf:()=>{const a=EXD.groups.flatMap(g=>g.exams).length;return[exDoneIds().length,Math.max(1,Math.ceil(a/2))]},exevery:()=>[exDoneIds().length,Math.max(1,EXD.groups.flatMap(g=>g.exams).length)],
+ ex250:()=>[EXS().tot,250],ex500:()=>[EXS().tot,500],ex100:()=>[EXS().tot,100],exgrp:()=>[exGrpDone(),1],exgrp3:()=>[exGrpDone(),3],
+ experf5:()=>{const X=EXS();return[EXD.groups.flatMap(g=>g.exams).filter(e=>(X.res[e.id]||[]).some(r=>r.ok===e.qs.length)).length,5]},
+ exnet9:()=>{const X=EXS();return[EXD.groups.flatMap(g=>g.exams).some(e=>{const b=exBest(e.id);return b&&exNet(b)>=e.qs.length*.9})?1:0,1]},
+ exweek:()=>[Object.keys(EXS().days||{}).length,7],exmock10:()=>[Object.values(EXS().res).flat().filter(r=>r.mode==="exam").length,10],
+ exretry:()=>[EXS().rt||0,1],exlisten:()=>[EXS().listen||0,20],exlisten100:()=>[EXS().listen||0,100],
+ exkarma:()=>{const g=EXD.groups.find(x=>x.id==="karma");const X=EXS();return[g?g.exams.filter(e=>X.res[e.id]&&X.res[e.id].length).length:0,5]},
+ exunit:()=>[exUnitStats(exAllPairs()).some(s=>s.n>=20&&s.ok/s.n>=.9)?1:0,1],
+ exallunit:()=>[exUnitStats(exAllPairs()).filter(s=>s.n>=10&&s.ok/s.n>=.7).length,10]});
+BADGES.push(...EX_BADGES);{const c=BCAT.find(x=>x[0]==="exam");if(c)c[3]=EX_BADGES.map(b=>b.id)}
 function EXS(){S.ex=S.ex||{res:{},tot:0,listen:0,days:{},cur:null};return S.ex}
 function exById(id){for(const g of EXD.groups)for(const e of g.exams)if(e.id===id)return{g,e};return null}
 function exBest(id){const r=(EXS().res[id]||[]);return r.length?r.reduce((a,b)=>b.ok-b.bad/3>a.ok-a.bad/3?b:a):null}
@@ -2017,11 +2076,12 @@ function renderExams(){const X=EXS();const all=EXD.groups.flatMap(g=>g.exams);co
  app.innerHTML=topBar("LGS Denemeleri")+`<div class="split exhub"><aside>
  <div class="exstrip"><div><b>${solved}<small>/${all.length}</small></b><span>deneme</span></div><div><b>${X.tot}</b><span>doğru</span></div><div><b>${Object.values(X.res).reduce((a,b)=>a+b.length,0)}</b><span>çözüm</span></div><button onclick="exBadgeSheet()"><b>🏅 ${exb}<small>/${EX_BADGES.length}</small></b><span>rozet ›</span></button></div>
  ${cur?`<button class="exresume" onclick="exResume()">⏸️ <div><b>Yarım kalan deneme</b><small>${esc(cur.g.t)} · ${esc(cur.e.t)} · ${X.cur.ans.filter(a=>a!=null).length}/${cur.e.qs.length} cevap</small></div><span>Devam ›</span></button>`:""}
- ${(()=>{const pr=exAllPairs();return exUnitHTML(exUnitStats(pr),"📊 Ünite karnem",pr.length?`Çözdüğün denemelerdeki ${pr.length} soruya göre`:"",3)})()}<div class="exbdgside"><div class="sect">🏅 Deneme Rozetleri <span class="sp"></span><small style="font-size:13px;opacity:.8">${exb}/${EX_BADGES.length}</small></div><div class="exbdg">${EX_BADGES.map(b=>`<div class="${S.badges[b.id]?"on":""}" title="${esc(b.d)}"><span>${b.e}</span><small>${b.t}</small></div>`).join("")}</div></div></aside>
+ ${(()=>{const pr=exAllPairs();return exUnitHTML(exUnitStats(pr),"📊 Ünite karnem",pr.length?`Çözdüğün denemelerdeki ${pr.length} soruya göre`:"",3)})()}<div class="exbdgside"><div class="sect">🏅 Deneme Rozetleri <span class="sp"></span><small style="font-size:13px;opacity:.8">${exb}/${EX_BADGES.length}</small></div><div class="exbdg exbdg2">${EX_BADGES.map(b=>{const {got,pr}=bInfo(b);return `<button class="${got?"on":""}" title="${esc(b.t)} — ${esc(b.d)}" onclick="bShow('${b.id}')"><span>${b.e}</span><small>${b.t}</small>${!got&&pr&&pr[0]>0?`<i><u style="width:${Math.round(pr[0]/pr[1]*100)}%"></u></i>`:""}</button>`}).join("")}</div><button class="exballbtn" onclick="go('badges')">Tüm rozetlerim ›</button></div></aside>
  <main><div class="sect exsel">📚 Yayınevi / Deneme grubu</div>
  <button class="exgh exddbtn" style="${grad(g.c||["#6366f1","#4338ca"])}" onclick="exGroupMenu()"><div class="exghl"><span class="em">${g.e||"📘"}</span><div style="flex:1;min-width:0"><b>${esc(g.t)}</b><small>${esc(g.sub||"")}</small></div><span class="exdd">Değiştir ▾</span></div><div class="exghs"><span>${s.done}/${g.exams.length} çözüldü</span>${s.done?`<span>ort. ${fmtNet(s.avg)} net</span>`:""}<span>${EXD.groups.length} grup</span></div><div class="bar"><i style="width:${p}%"></i></div></button>
  <div class="exoff" id="exoff" data-g="${g.id}"></div><div class="exrows">${g.exams.map(e=>{const R=X.res[e.id]||[],b=exBest(e.id),n=e.qs.length;const st=b?exStars(b.ok,n):-1;const net=b?exNet(b):0;return `<div class="exrow${b?"":" new"}"><button class="exrm" onclick="exPick('${e.id}')"><div class="exrs ${b?"s"+st:""}">${b?["😅","🙂","😃","🤩"][st]:"📝"}</div><div class="exrt"><b>${esc(e.t)}</b><small>${b?`En iyi: ${b.ok}/${n} doğru · ${fmtNet(net)} net · ${R.length} çözüm`:`${n} soru · ${e.min||15} dk · henüz çözülmedi`}</small>${b?`<div class="exrb"><i style="width:${Math.max(4,net/n*100)}%;background:${net/n>=.8?"#22c55e":net/n>=.5?"#f59e0b":"#ef4444"}"></i></div>`:""}</div><span class="explay">${b?"↻":"▶"}</span></button>${b?`<button class="exrr" title="Son sonuç" onclick="go('exres','${e.id}',${R.length-1})">📊</button>`:""}</div>`}).join("")}</div>
- <p class="note">LGS'de 3 yanlış 1 doğruyu götürür · Net = Doğru − Yanlış ÷ 3</p></main></div>`;exOffRender();
+ <p class="note">LGS'de 3 yanlış 1 doğruyu götürür · Net = Doğru − Yanlış ÷ 3</p></main>
+ <nav class="exgpanel"><div class="sect">🗂️ Deneme grupları <span class="sp"></span><small style="font-size:13px;opacity:.8">${EXD.groups.length}</small></div><div class="exgplist">${EXD.groups.map(x=>{const st=grpStats(x);const pp=Math.round(st.done/x.exams.length*100);return `<button class="exgp${x.id===g.id?" on":""}" onclick="exSelG('${x.id}')"><span class="gic" style="${grad(x.c||["#6366f1","#4338ca"])}">${x.e||"📘"}</span><span class="gtx"><b>${esc(x.t)}</b><small>${st.done}/${x.exams.length} çözüldü${st.done?` · ort. ${fmtNet(st.avg)} net`:""}</small><i><u style="width:${pp}%"></u></i></span></button>`}).join("")}</div></nav></div>`;exOffRender();
  }
 /* ---------- çevrimdışı deneme indirme ---------- */
 let exDl=null;
@@ -2098,7 +2158,7 @@ function exFinish(auto){clearInterval(exTimer);stopSpeech();exSpk=null;const {g,
  const n=EX.order.length;const xp=ok*10+(EX.mode==="exam"?20:5)+(ok===n?30:0);
  const R={d:Date.now(),day:today(),mode:EX.mode,ok,bad,emp,sec,ans:e.qs.map((q,k)=>EX.order.includes(k)?EX.ans[k]:null),retry:EX.retry,n};
  const prevBest=exBest(e.id);let newRec=false;
- if(!EX.retry){X.res[e.id]=X.res[e.id]||[];X.res[e.id].push(R);X.cur=null;newRec=!prevBest||exNet(R)>exNet(prevBest);X.days[R.day]=(X.days[R.day]||0)+1}
+ if(EX.retry)X.rt=(X.rt||0)+1;if(!EX.retry){X.res[e.id]=X.res[e.id]||[];X.res[e.id].push(R);X.cur=null;newRec=!prevBest||exNet(R)>exNet(prevBest);X.days[R.day]=(X.days[R.day]||0)+1}
  X.tot+=ok;save();addXp(xp);
  award("ex1");if(ok===n&&n>=5)award("ex10");if(EX.mode==="exam"&&n>=5&&ok/n>=.8&&sec<n*48)award("exfast");if(prevBest&&!EX.retry&&ok-prevBest.ok>=2)award("exup");if(X.tot>=100)award("ex100");if((X.days[today()]||0)>=3)award("exday");
  EXD.groups.forEach(gg=>{if(gg.id==="cikmis"&&gg.exams.every(x=>X.res[x.id]&&X.res[x.id].length))award("exall");if(gg.exams.length>=3&&gg.exams.every(x=>{const b=exBest(x.id);return b&&exNet(b)>=x.qs.length*.8}))award("exnet")});
