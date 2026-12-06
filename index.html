@@ -1323,10 +1323,12 @@ textarea.winp{resize:vertical;font-family:inherit}
 .exkarne{margin-top:12px}
 .exkempty{background:#fff;color:var(--ink);border-radius:20px;padding:26px 18px;text-align:center;box-shadow:var(--sh)}.exkempty div{font-size:42px}.exkempty b{display:block;font-size:16px;margin-top:4px}.exkempty small{color:var(--mut);font-size:13px}
 .exhub main .exsel{margin-top:12px}
-.exgchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px;margin:-2px -2px 2px}.exgchips::-webkit-scrollbar{display:none}
-.exgchips button{flex:none;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;border-radius:14px;padding:6px 10px;font:inherit}
-.exgchips span{font-size:18px}.exgchips b{font-size:13px;white-space:nowrap}.exgchips small{font-size:10.5px;font-weight:800;background:rgba(0,0,0,.22);border-radius:99px;padding:1px 6px}
-.exgchips button.on{background:#fff;color:var(--ink);border-color:var(--gc)}.exgchips button.on small{background:var(--gc);color:#fff}
+.exgchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.exgchips button{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;border-radius:14px;padding:7px 4px 6px;font:inherit;min-width:0;position:relative}
+.exgchips span{font-size:22px;line-height:1.1}.exgchips b{font-size:12px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exgchips small{font-size:10px;font-weight:800;opacity:.85}
+.exgchips i{display:block;width:80%;height:4px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:2px}.exgchips i u{display:block;height:100%;background:#22c55e}
+.exgchips button.on{background:#fff;color:var(--ink);border-color:var(--gc);box-shadow:0 3px 0 var(--gc)}.exgchips button.on i{background:#ede9fe}
 .exhub .exddbtn .exdd{display:none}
 .exhub .exresume{margin-top:10px}
 }
@@ -1334,13 +1336,14 @@ textarea.winp{resize:vertical;font-family:inherit}
 .exrows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exrows>.exrow{min-width:0}.exhub .exrt small{white-space:normal!important;line-height:1.3}
 .exbdg2{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important}.exbdg2 button span{font-size:28px}.exbdg2 button small{font-size:11.5px}
 .extabs button{font-size:16px;padding:11px 4px}.extabs button span{font-size:22px}
-.exgchips b{font-size:14px}.exgchips button{padding:8px 12px}
+.exgchips{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.exgchips b{font-size:13.5px}.exgchips span{font-size:26px}.exgchips small{font-size:11px}.exgchips button{padding:9px 6px 8px}
 }
 @media(max-width:640px){
 .extabs button{font-size:13px;gap:4px;padding:8px 2px}.extabs button small{display:none}
 .exbdg2 button{padding:7px 2px 6px}.exbdg2 button span{font-size:22px}.exbdg2 button small{font-size:9.5px}
 .exgh .exghl b{font-size:16px}
 }
+@media(max-width:999px){.exhub .exgh .exghl small{display:none}.exhub .exgh{padding-top:10px;padding-bottom:10px}}
 </style>
 <script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
@@ -2115,7 +2118,7 @@ function renderExams(){const X=EXS();const all=EXD.groups.flatMap(g=>g.exams);co
  ${cur?`<button class="exresume" onclick="exResume()">⏸️ <div><b>Yarım kalan deneme</b><small>${esc(cur.g.t)} · ${esc(cur.e.t)} · ${X.cur.ans.filter(a=>a!=null).length}/${cur.e.qs.length} cevap</small></div><span>Devam ›</span></button>`:""}
  <div class="exkarne">${(()=>{const pr=exAllPairs();return exUnitHTML(exUnitStats(pr),"📊 Ünite karnem",pr.length?`Çözdüğün denemelerdeki ${pr.length} soruya göre`:"",exTab==="karne"&&innerWidth<1000?10:3)||`<div class="exkempty"><div>📊</div><b>Ünite karnen henüz boş</b><small>Bir deneme çözünce her ünitedeki başarın burada görünür.</small></div>`})()}</div><div class="exbdgside"><div class="sect">🏅 Deneme Rozetleri <span class="sp"></span><small style="font-size:13px;opacity:.8">${exb}/${EX_BADGES.length}</small></div><div class="exbdg exbdg2">${EX_BADGES.map(b=>{const {got,pr}=bInfo(b);return `<button class="${got?"on":""}" title="${esc(b.t)} — ${esc(b.d)}" onclick="bShow('${b.id}')"><span>${b.e}</span><small>${b.t}</small>${!got&&pr&&pr[0]>0?`<i><u style="width:${Math.round(pr[0]/pr[1]*100)}%"></u></i>`:""}</button>`}).join("")}</div><button class="exballbtn" onclick="go('badges')">Tüm rozetlerim ›</button></div></aside>
  <main><div class="sect exsel">📚 Yayınevi / Deneme grubu</div>
- <div class="exgchips">${EXD.groups.map(x=>{const st=grpStats(x);return `<button class="${x.id===g.id?"on":""}" style="--gc:${(x.c||["#6366f1"])[0]}" onclick="exSelG('${x.id}')"><span>${x.e||"📘"}</span><b>${esc(x.t.replace(/ (İl|İlçe) MEM.*$| Yayınları$| Denemeleri$/,""))}</b><small>${st.done}/${x.exams.length}</small></button>`}).join("")}</div>
+ <div class="exgchips">${EXD.groups.map(x=>{const st=grpStats(x);return `<button class="${x.id===g.id?"on":""}" style="--gc:${(x.c||["#6366f1"])[0]}" onclick="exSelG('${x.id}')"><span>${x.e||"📘"}</span><b>${esc(x.t.replace(/ (İl|İlçe) MEM.*$| Yayınları$| Denemeleri$/,"").replace(/^LGS /,""))}</b><small>${st.done}/${x.exams.length} çözüldü</small><i><u style="width:${Math.round(st.done/x.exams.length*100)}%"></u></i></button>`}).join("")}</div>
  <button class="exgh exddbtn" style="${grad(g.c||["#6366f1","#4338ca"])}" onclick="exGroupMenu()"><div class="exghl"><span class="em">${g.e||"📘"}</span><div style="flex:1;min-width:0"><b>${esc(g.t)}</b><small>${esc(g.sub||"")}</small></div><span class="exdd">Değiştir ▾</span></div><div class="exghs"><span>${s.done}/${g.exams.length} çözüldü</span>${s.done?`<span>ort. ${fmtNet(s.avg)} net</span>`:""}<span>${EXD.groups.length} grup</span></div><div class="bar"><i style="width:${p}%"></i></div></button>
  <div class="exoff" id="exoff" data-g="${g.id}"></div><div class="exrows">${g.exams.map(e=>{const R=X.res[e.id]||[],b=exBest(e.id),n=e.qs.length;const st=b?exStars(b.ok,n):-1;const net=b?exNet(b):0;return `<div class="exrow${b?"":" new"}"><button class="exrm" onclick="exPick('${e.id}')"><div class="exrs ${b?"s"+st:""}">${b?["😅","🙂","😃","🤩"][st]:"📝"}</div><div class="exrt"><b>${esc(e.t)}</b><small>${b?`En iyi: ${b.ok}/${n} doğru · ${fmtNet(net)} net · ${R.length} çözüm`:`${n} soru · ${e.min||15} dk · henüz çözülmedi`}</small>${b?`<div class="exrb"><i style="width:${Math.max(4,net/n*100)}%;background:${net/n>=.8?"#22c55e":net/n>=.5?"#f59e0b":"#ef4444"}"></i></div>`:""}</div><span class="explay">${b?"↻":"▶"}</span></button>${b?`<button class="exrr" title="Son sonuç" onclick="go('exres','${e.id}',${R.length-1})">📊</button>`:""}</div>`}).join("")}</div>
  <p class="note">LGS'de 3 yanlış 1 doğruyu götürür · Net = Doğru − Yanlış ÷ 3</p></main>
