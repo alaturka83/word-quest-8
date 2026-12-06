@@ -374,6 +374,56 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
  .r-mix .ucheck{padding:4px 8px}
  .r-mix .mode{padding:6px 8px}.r-mix .mode b{font-size:12.5px}
 }
+
+.sgrid>aside,.sgrid>main{min-width:0}
+.pcard{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:24px;padding:16px;box-shadow:var(--sh);display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}
+.pav{width:72px;height:72px;border-radius:22px;background:#fff;font-size:42px;display:grid;place-items:center;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.pav span{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#1d1b3a;color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
+.pinfo h2{font-size:22px;font-weight:900}
+.ptitle{font-size:13px;font-weight:700;opacity:.9;margin-top:2px}
+.mini{background:rgba(255,255,255,.22);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.avpick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:rgba(255,255,255,.95);border-radius:16px;padding:8px}
+.avpick button{font-size:28px;padding:4px 0;border-radius:12px;border:2px solid transparent}
+.avpick button.on{background:#ede9fe;border-color:#7c3aed}
+.pstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pstats div{background:rgba(0,0,0,.18);border-radius:12px;padding:7px 4px;text-align:center}
+.pstats b{display:block;font-size:15px;font-weight:900}
+.pstats small{font-size:10px;opacity:.9;font-weight:600}
+.pswitch{grid-column:1/-1;background:#fff;color:#5b21b6;border-radius:14px;padding:11px;font-weight:900;font-size:15px;display:flex;justify-content:center;gap:8px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.pswitch span{background:#ede9fe;border-radius:99px;padding:2px 8px;font-size:11px}
+.sgroup{background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--sh);margin-top:14px;overflow:hidden}
+.sgh{padding:12px 16px 8px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#6d28d9;background:#faf7ff;border-bottom:1px solid #f0ebfa}
+.danger .sgh{color:#b91c1c;background:#fff7f7;border-bottom-color:#fde2e2}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f3f1f8}
+.srow:last-child{border-bottom:0}
+.sic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.stx{flex:1;min-width:0}
+.stx b{display:block;font-size:15px;font-weight:800}
+.stx small{display:block;font-size:12px;color:var(--mut);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sct{flex:none;display:flex;align-items:center}
+.seg{display:inline-flex;background:#f1effa;border-radius:12px;padding:3px;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;font-weight:800;font-size:13px;color:#6b6890}
+.seg button.on{background:#fff;color:#5b21b6;box-shadow:0 2px 6px rgba(76,29,149,.18)}
+.gobtn{padding:8px 14px;border-radius:11px;font-weight:900;font-size:13px;background:#ede9fe;color:#5b21b6}
+.gobtn.g{background:#dcfce7;color:#166534}.gobtn.b{background:#dbeafe;color:#1e40af}.gobtn.r{background:#fee2e2;color:#991b1b}
+@media(max-width:640px){
+ .pcard{padding:12px;gap:10px 12px;border-radius:20px}.pav{width:58px;height:58px;font-size:34px;border-radius:18px}.pinfo h2{font-size:19px}
+ .pstats b{font-size:13px}.pstats small{font-size:9px}.pswitch{padding:9px;font-size:14px}
+ .sgroup{margin-top:10px;border-radius:18px}.sgh{padding:9px 14px 6px;font-size:11px}
+ .srow{padding:9px 12px;gap:10px}.sic{width:34px;height:34px;font-size:17px;border-radius:10px}.stx b{font-size:14px}.stx small{font-size:11px}
+ .srow.wide{flex-wrap:wrap}.srow.wide .sct{width:100%;padding-left:44px}.srow.wide .seg{width:100%}.srow.wide .seg button{flex:1;padding:7px 4px}
+ .avpick button{font-size:24px}
+}
+@media(min-width:1000px){
+ #app.r-settings{max-width:1180px!important}
+ .sgrid{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+ .sgrid>aside{position:sticky;top:20px}
+ .sgrid>main{columns:2;column-gap:18px}
+ .sgrid>main .sgroup{margin:0 0 18px;break-inside:avoid;display:inline-block;width:100%}
+ .sgrid>main .note{column-span:all}
+ .srow.wide{flex-wrap:wrap}.srow.wide .sct{width:100%;padding-left:52px}.srow.wide .seg{width:100%}.srow.wide .seg button{flex:1}
+ .pcard{padding:22px}.pav{width:84px;height:84px;font-size:50px}
+}
 </style>
 </head>
 <body>
@@ -561,18 +611,38 @@ function renderMix(){const cnt=W.filter(w=>mixSel.includes(w.u)).length;app.inne
  <main><div class="sect" style="margin-top:4px">2️⃣ Modu seç</div>${mixSel.length?modeTiles(mixSel,["mix"]):`<div class="empty">En az bir ünite seç 👆</div>`}</main></div>`}
 function togMix(i){mixSel=mixSel.includes(i)?mixSel.filter(x=>x!==i):[...mixSel,i].sort((a,b)=>a-b);render()}
 
-function renderSettings(){app.innerHTML=topBar("Ayarlar")+`
- <div class="setrow"><div class="sp">Ses efektleri<small>Doğru/yanlış sesleri</small></div><button class="sw ${S.set.sound?"on":""}" onclick="S.set.sound=!S.set.sound;save();render()"></button></div>
- <div class="setrow"><div class="sp">Okuma hızı<small>${S.set.rate<.8?"Yavaş":S.set.rate<.95?"Normal":"Hızlı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="S.set.rate=S.set.rate<.8?.85:S.set.rate<.95?1:.7;save();render();speak('Hello, how are you?')">Değiştir</button></div>
- <div class="setrow"><div class="sp">Günlük hedef<small>${S.goal} XP</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="S.goal=S.goal>=200?50:S.goal+50;save();render()">Değiştir</button></div>
- <div class="setrow"><div class="sp">Adım<small>${esc(S.name)}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="const v=prompt('Yeni adın',S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);curProf().name=S.name;savePP();save();render()}">Değiştir</button></div>
- <div class="setrow"><div class="sp">Oyuncu değiştir<small>${P.list.length} oyuncu kayıtlı</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="switchProfile()">${curProf().av||""} ⇄</button></div>
- <div class="setrow"><div class="sp">Yedek al<small>${esc(S.name)} için ilerlemeyi indir</small></div><button class="tool" style="background:#dcfce7;color:#166534" onclick="backup()">İndir</button></div>
- <div class="setrow"><div class="sp">Yedeği geri yükle<small>Başka cihaza taşımak için</small></div><button class="tool" style="background:#dbeafe;color:#1e40af" onclick="$('#rf').click()">Yükle</button><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></div>
- <div class="setrow"><div class="sp">🎙️ Seslendiren<small>${voice?`${vGender(voice)==="m"?"👨 ":vGender(voice)==="f"?"👩 ":""}${esc(voice.name)} · ${vAcc(voice)}`:"İngilizce ses bulunamadı"}</small></div><button class="tool" style="background:#ede9fe;color:#5b21b6" onclick="go('voices')">Değiştir</button></div>
- <div class="setrow"><div class="sp">İlerlemeyi sıfırla<small>${esc(S.name)} sıfırdan başlar</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="if(confirm('Bu oyuncunun tüm ilerlemesi silinsin mi? Bu geri alınamaz.')){const n=S.name;S=defState();S.name=n;save();go('home')}">Sıfırla</button></div>
- <div class="setrow"><div class="sp">Bu oyuncuyu sil<small>Profil ve ilerlemesi tamamen silinir</small></div><button class="tool" style="background:#fee2e2;color:#991b1b" onclick="deleteProfile()">Sil</button></div>
- <p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p>`}
+let avOpen=false;
+function seg(opts,cur,fn){return `<div class="seg">${opts.map(([v,t])=>`<button class="${Math.abs(v-cur)<.001?"on":""}" onclick="${fn}(${v})">${t}</button>`).join("")}</div>`}
+function sRow(ic,bg,title,sub,ctrl,extra){return `<div class="srow${extra?" "+extra:""}"><div class="sic" style="background:${bg}">${ic}</div><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div><div class="sct">${ctrl}</div></div>`}
+function setRate(v){S.set.rate=v;save();render();speak("Hello, how are you today?")}
+function setGoal(v){S.goal=v;save();render()}
+function setAv(a){curProf().av=a;savePP();avOpen=false;SFX.tap();render()}
+function renameMe(){const v=prompt("Yeni adın",S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);curProf().name=S.name;savePP();save();render()}}
+function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((S.xp-a)/(b-a)*100),pr=curProf();const vg=voice?vGender(voice):"?";
+ const card=`<div class="pcard"><button class="pav" onclick="avOpen=!avOpen;render()" title="Karakteri değiştir">${pr.av||"🙂"}<span>✎</span></button>
+  <div class="pinfo"><div class="row" style="gap:8px"><h2>${esc(S.name)}</h2><button class="mini" onclick="renameMe()">✎ Düzenle</button></div><div class="ptitle">Seviye ${n} · ${TITLES[Math.min(n-1,TITLES.length-1)]}</div><div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
+  ${avOpen?`<div class="avpick">${AVATARS.map(x=>`<button class="${x===pr.av?"on":""}" onclick="setAv('${x}')">${x}</button>`).join("")}</div>`:""}
+  <div class="pstats"><div><b>⭐ ${S.xp}</b><small>Toplam XP</small></div><div><b>🔥 ${S.streak}</b><small>Gün serisi</small></div><div><b>📗 ${learnedCount()}</b><small>Öğrenilen</small></div><div><b>🏅 ${Object.keys(S.badges).length}</b><small>Rozet</small></div></div>
+  <button class="pswitch" onclick="switchProfile()">⇄ Oyuncu değiştir <span>${P.list.length} oyuncu</span></button></div>`;
+ app.innerHTML=topBar("Ayarlar")+`<div class="sgrid"><aside>${card}</aside><main>
+ <div class="sgroup"><div class="sgh">🔊 Ses ve Seslendirme</div>
+  ${sRow("🎵","#fce7f3","Ses efektleri","Doğru, yanlış ve kutlama sesleri",`<button class="sw ${S.set.sound?"on":""}" onclick="S.set.sound=!S.set.sound;save();render()"></button>`)}
+  ${sRow("🎙️","#ede9fe","Seslendiren",voice?`${vg==="m"?"👨 ":vg==="f"?"👩 ":""}${esc(voice.name)} · ${vAcc(voice)}`:"İngilizce ses bulunamadı",`<button class="gobtn" onclick="go('voices')">Seç ›</button>`)}
+  ${sRow("🐢","#dcfce7","Okuma hızı","Kelimelerin okunma hızı",seg([[.7,"Yavaş"],[.85,"Normal"],[1,"Hızlı"]],S.set.rate,"setRate"),"wide")}
+  ${sRow("🎚️","#fef3c7","Ses tonu","Kalın ton sesi erkeksi yapar",seg([[.75,"Kalın"],[1,"Normal"],[1.25,"İnce"]],S.set.pitch||1,"setPitch"),"wide")}
+ </div>
+ <div class="sgroup"><div class="sgh">🎯 Çalışma Hedefi</div>
+  ${sRow("📅","#dbeafe","Günlük hedef",`Bugün ${S.todayXp} / ${S.goal} XP`,seg([[50,"50"],[100,"100"],[150,"150"],[200,"200"]],S.goal,"setGoal"),"wide")}
+ </div>
+ <div class="sgroup"><div class="sgh">💾 Yedekleme</div>
+  ${sRow("⬇️","#dcfce7","Yedek al",`${esc(S.name)} için ilerlemeyi dosyaya indir`,`<button class="gobtn g" onclick="backup()">İndir</button>`)}
+  ${sRow("⬆️","#dbeafe","Yedeği geri yükle","Başka cihazdan ilerlemeyi aktar",`<button class="gobtn b" onclick="$('#rf').click()">Yükle</button><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)">`)}
+ </div>
+ <div class="sgroup danger"><div class="sgh">⚠️ Tehlikeli Bölge</div>
+  ${sRow("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="gobtn r" onclick="if(confirm('Bu oyuncunun tüm ilerlemesi silinsin mi? Bu geri alınamaz.')){const n=S.name;S=defState();S.name=n;save();go('home')}">Sıfırla</button>`)}
+  ${sRow("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="gobtn r" onclick="deleteProfile()">Sil</button>`)}
+ </div>
+ <p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></main></div>`}
 let vFilter="all";
 function renderVoices(){pickVoiceList();const L=EN_VOICES.filter(v=>vFilter==="all"||vGender(v)===vFilter);const nm=EN_VOICES.filter(v=>vGender(v)==="m").length,nf=EN_VOICES.filter(v=>vGender(v)==="f").length;const pt=S.set.pitch||1;
  app.innerHTML=topBar("Seslendiren Seç")+`<div class="empty" style="text-align:left;padding:14px 16px;margin-bottom:12px;font-size:14px">🎧 Sesler cihazının kendi İngilizce seslerinden gelir. Telefonda, tablette ve bilgisayarda farklı sesler görebilirsin. ▶ ile dinle, beğendiğini seç.</div>
