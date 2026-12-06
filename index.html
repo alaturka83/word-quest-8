@@ -1207,6 +1207,52 @@ textarea.winp{resize:vertical;font-family:inherit}
 .katool.xl small{color:rgba(255,255,255,.88)}
 @media(max-width:640px){.katool.xl small{display:inline;font-size:10px}.katool.xl{flex-wrap:wrap;column-gap:8px}.katool.xl b{font-size:13px}}
 @media(min-width:1000px){.katool.xl{display:grid;justify-content:start;padding:12px 14px}.katool.xl b{font-size:15px;white-space:nowrap}}
+/* --- Karışık Tekrar: telefon/tablet tek ekran --- */
+@media(max-width:999px){
+#app.r-mix{display:flex;flex-direction:column;height:100vh;height:100dvh;height:min(var(--ah,100dvh),100dvh);overflow:hidden;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.r-mix .top{margin-bottom:6px}
+.r-mix .split{flex:1;display:flex;flex-direction:column;min-height:0}
+.r-mix .split>aside{flex:none}
+.r-mix .split>main{flex:1;display:flex;flex-direction:column;min-height:0}
+.r-mix .sect{margin:4px 2px 6px!important;font-size:14px}
+.r-mix .ugrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.r-mix .ucheck{flex-direction:column;align-items:center;gap:2px;padding:6px 3px 5px!important;position:relative;border-radius:13px;text-align:center}
+.r-mix .ucheck .uem{width:30px;height:30px;font-size:17px;border-radius:9px}
+.r-mix .ucheck .ut{align-items:center;width:100%}
+.r-mix .ucheck .ut small{font-size:8.5px}
+.r-mix .ucheck .ut b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.r-mix .ucheck .ck{position:absolute;top:3px;right:3px;width:17px;height:17px;font-size:10px}
+.r-mix .selinfo{margin-top:6px;padding:5px 10px;font-size:12px}
+.r-mix .mgh{margin:6px 2px 4px!important;font-size:12px}
+.r-mix .modes{display:grid;gap:6px!important}
+.r-mix .modes.mg7{flex:7 1 0;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
+.r-mix .modes.mg7>.mode{grid-column:span 3}.r-mix .modes.mg7>.mode:nth-child(n+5){grid-column:span 4}
+.r-mix .modes.mg5{flex:7 1 0;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
+.r-mix .modes.mg5>.mode{grid-column:span 2}.r-mix .modes.mg5>.mode:nth-child(n+4){grid-column:span 3}
+.r-mix .modes.mg1{flex:1.3 1 0;min-height:40px;max-height:80px;grid-template-columns:1fr!important;grid-auto-rows:minmax(0,1fr)!important}
+.r-mix .mode{min-height:0!important;overflow:hidden;container-type:size;padding:4px!important;gap:0!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:14px}
+.r-mix .mode .mi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;width:100%;height:100%}
+.r-mix .mode .ic{width:clamp(20px,34cqh,52px)!important;height:clamp(20px,34cqh,52px)!important;font-size:clamp(12px,20cqh,28px)!important;border-radius:28%!important;flex:none}
+.r-mix .mode b{font-size:clamp(10.5px,min(14cqh,9cqw),17px)!important;line-height:1.15;margin:0}
+.r-mix .mode small{display:none!important}
+@container (min-height:105px) and (min-width:150px){.r-mix .mode small{display:block!important;font-size:clamp(10px,10cqh,13px)}}
+.r-mix .mg1 .mode .mi{flex-direction:row;gap:12px}.r-mix .mg1 .mode .mt{text-align:left}
+.r-mix .mg1 .mode .ic{width:clamp(24px,56cqh,44px)!important;height:clamp(24px,56cqh,44px)!important;font-size:clamp(14px,32cqh,24px)!important}
+.r-mix .mg1 .mode b{font-size:clamp(13px,24cqh,17px)!important}
+.r-mix .soonb{top:3px;right:3px;font-size:8px;padding:1px 5px}
+.r-mix .empty{flex:1}
+}
+@media(min-width:641px) and (max-width:999px){
+.r-mix .sect{font-size:15px}
+.r-mix .ugrid{gap:8px}
+.r-mix .ucheck{padding:8px 4px!important}
+.r-mix .ucheck .uem{width:40px;height:40px;font-size:22px}
+.r-mix .ucheck .ut small{font-size:10px}.r-mix .ucheck .ut b{font-size:13px}
+.r-mix .ucheck .ck{width:20px;height:20px;font-size:12px}
+.r-mix .selinfo{padding:7px 12px;font-size:13px}
+.r-mix .mgh{font-size:13px}
+.r-mix .modes{gap:10px!important}
+}
 </style>
 <script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
