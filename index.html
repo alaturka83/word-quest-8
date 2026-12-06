@@ -578,6 +578,31 @@ textarea.winp{resize:vertical;font-family:inherit}
 .readcard .say,.readcard .trrow{align-self:flex-start}
 @media(min-width:1000px){#app.r-game .cx-cb,#app.r-game .cx-dlg,#app.r-game .cx-text,#app.r-game .cx-bars,#app.r-game .cx-bub,#app.r-game .cx-notes,#app.r-game .cx-m{font-size:16px}#app.r-game .cx-tbl table{font-size:15px}#app.r-game .qq{font-size:19px}#app.r-game .opt.lg{font-size:17px}
  .r-unit .mode,.r-mix .mode{min-height:98px!important;padding:13px 16px!important}.r-unit .mgh{margin:12px 4px 8px}}
+
+.wmore{background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.wmh{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;background:#fff;color:var(--ink)}
+.wmi{width:38px;height:38px;border-radius:12px;background:#f1f5f9;display:grid;place-items:center;font-size:19px;flex:none}
+.wmt{flex:1}.wmt b{display:block;font-size:15px}.wmt small{color:var(--mut);font-size:12px}
+.wmc{color:#7c3aed;font-size:13px;background:#ede9fe;border-radius:99px;width:28px;height:28px;display:grid;place-items:center}
+.wmbtns{padding:0 12px 12px;margin-top:0}
+.wmbtns button{background:#f8fafc;color:var(--ink);border:1px solid #e2e8f0}
+.wmbtns button:active{background:#ede9fe}
+.cmodal{position:fixed;inset:0;z-index:80;background:rgba(15,10,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfade .18s ease-out}
+.cmodal.out{animation:cfadeout .18s ease-in forwards}
+.cbox{background:#fff;color:var(--ink);border-radius:28px;padding:26px 22px 20px;width:100%;max-width:380px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35);animation:cpop .28s cubic-bezier(.2,1.4,.4,1)}
+.cic{width:76px;height:76px;margin:-64px auto 10px;border-radius:24px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-size:38px;box-shadow:0 10px 24px rgba(139,92,246,.45);border:4px solid #fff;color:#fff}
+.cbox.danger .cic{background:linear-gradient(135deg,#f43f5e,#f97316);box-shadow:0 10px 24px rgba(244,63,94,.45)}
+.cbox h3{font-size:20px;margin:6px 0 6px}
+.cbox p{color:var(--mut);font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.cbox p b{color:var(--ink)}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbtns button{padding:14px 10px;border-radius:16px;font-weight:700;font-size:15px}
+.cno{background:#f1f5f9;color:#334155}
+.cyes{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 5px 0 rgba(76,29,149,.35)}
+.cbox.danger .cyes{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 5px 0 rgba(153,27,27,.35)}
+.cbtns button:active{transform:translateY(2px)}
+@keyframes cfade{from{opacity:0}}@keyframes cfadeout{to{opacity:0}}
+@keyframes cpop{from{transform:scale(.8) translateY(20px);opacity:0}}
 </style>
 </head>
 <body>
@@ -683,7 +708,7 @@ function renderNewProfile(){app.innerHTML=`<div style="padding-top:5vh;text-alig
 <button class="next bigbtn" onclick="createProfile()">Maceraya Başla 🎮</button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
 function renderNewProfileKeep(){const v=$("#nm").value;renderNewProfile();$("#nm").value=v}
 function createProfile(){const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v;save();SFX.win();confetti(80);go("home")}
-function deleteProfile(){const p=curProf();if(!confirm(`${p.name} profili ve tüm ilerlemesi silinsin mi? Bu geri alınamaz.`))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
+async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function ws(id){return S.w[id]||{b:0,d:0}}
 function box(id){return ws(id).b}
@@ -742,8 +767,13 @@ function markWrong(id){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);s.b=1;
 
 /* ---------- navigation ---------- */
 let route=["home"];
-function go(...r){route=r;render();scrollTo(0,0)}
-function back(){if(route[0]==="voices"||route[0]==="words"){go("settings");return}if(route[0]==="game"&&G&&!G.done){if(!confirm("Turdan çıkmak istiyor musun? İlerlemen kaydedildi."))return}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}try{if(rec)rec.abort()}catch(e){}}
+function askConfirm(o){return new Promise(res=>{const m=document.createElement("div");m.className="cmodal";
+ m.innerHTML=`<div class="cbox ${o.danger?"danger":""}"><div class="cic">${o.icon||"❓"}</div><h3>${o.title||"Emin misin?"}</h3>${o.text?`<p>${o.text}</p>`:""}<div class="cbtns"><button class="cno">${o.no||"Vazgeç"}</button><button class="cyes">${o.yes||"Tamam"}</button></div></div>`;
+ const done=v=>{m.classList.add("out");setTimeout(()=>m.remove(),180);document.removeEventListener("keydown",kd);res(v)};const kd=e=>{if(e.key==="Escape")done(false);if(e.key==="Enter")done(true)};
+ m.querySelector(".cno").onclick=()=>done(false);m.querySelector(".cyes").onclick=()=>done(true);m.onclick=e=>{if(e.target===m)done(false)};document.addEventListener("keydown",kd);document.body.appendChild(m);SFX.tap();buzz(15)})}
+function go(...r){stopSpeech();route=r;render();scrollTo(0,0)}
+async function back(){stopSpeech();if(document.querySelector(".cmodal"))return;if(route[0]==="voices"||route[0]==="words"){go("settings");return}if(route[0]==="game"&&G&&!G.done){const left=G.total-G.i;if(!await askConfirm({icon:"🚪",title:"Turdan çıkmak istiyor musun?",text:`Şu ana kadarki ilerlemen kaydedildi.${left>0?`<br>Bitirmene <b>${left}</b> adım kaldı; bitirirsen ekstra XP kazanırsın!`:""}`,no:"Devam et 💪",yes:"Çık"}))return;if(G)G.done=true}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
 history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({},"");if(route[0]!=="home")back()});history.pushState({},"");
 
 function topBar(title){const n=lvlOf(S.xp);return `<div class="top">${route[0]==="home"?`<button class="chip" onclick="switchProfile()">${curProf().av||"👋"} ${esc(S.name||"Oyuncu")} <span style="opacity:.7">⇄</span></button>`:`<button class="iconbtn" onclick="back()">←</button>${title?`<h2 style="font-size:19px;font-weight:700">${title}</h2>`:""}`}<div class="sp"></div><div class="chip" title="Seri">🔥 ${S.streak}</div><div class="chip">⭐ ${S.xp}</div>${route[0]==="home"?`<button class="iconbtn" onclick="go('settings')">⚙️</button>`:""}</div>`}
@@ -829,7 +859,7 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
   ${sRow("📚","#e0e7ff","Kelime Yönetimi",`${W.length} kelime · ${hasDraft()?"⚠️ yayınlanmamış değişiklik var":"liste güncel"}`,`<button class="gobtn" onclick="openWordsAdmin()">🔒 Aç</button>`)}
  </div>
  <div class="sgroup danger"><div class="sgh">⚠️ Tehlikeli Bölge</div>
-  ${sRow("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="gobtn r" onclick="if(confirm('Bu oyuncunun tüm ilerlemesi silinsin mi? Bu geri alınamaz.')){const n=S.name;S=defState();S.name=n;save();go('home')}">Sıfırla</button>`)}
+  ${sRow("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="gobtn r" onclick="askConfirm({icon:'↺',danger:1,title:'İlerleme sıfırlansın mı?',text:'Bu oyuncunun XP, rozet ve kelime ilerlemesi silinir. Geri alınamaz.',yes:'Sıfırla'}).then(ok=>{if(ok){const n=S.name;S=defState();S.name=n;save();go('home')}})">Sıfırla</button>`)}
   ${sRow("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="gobtn r" onclick="deleteProfile()">Sil</button>`)}
  </div>
  <p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></main></div>`}
@@ -855,21 +885,21 @@ function saveDraft(){const units=curUnits();try{localStorage.setItem(DKEY,JSON.s
 function newId(u){return u+"-n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function normEn(x){return x.toLowerCase().replace(/\s+/g," ").trim()}
 function dupInfo(en,exceptId){const n=normEn(en);return W.filter(w=>w.id!==exceptId&&normEn(w.en)===n)}
-function addWord(u,en,tr,silent){en=en.trim().replace(/\s+/g," ");tr=tr.trim().replace(/\s+/g," ");if(!en||!tr){if(!silent)toast("İngilizce ve Türkçe alanlarını doldur");return false}
+function addWord(u,en,tr,silent,force){en=en.trim().replace(/\s+/g," ");tr=tr.trim().replace(/\s+/g," ");if(!en||!tr){if(!silent)toast("İngilizce ve Türkçe alanlarını doldur");return false}
  const d=dupInfo(en);if(d.some(w=>w.u===u)){if(!silent)toast(`"${esc(en)}" bu ünitede zaten var`);return false}
- if(d.length&&!silent&&!confirm(`"${en}" ${d.map(w=>w.u+1+". ünite").join(", ")}'de de var. Yine de eklensin mi?`))return false;
+ if(d.length&&!silent&&!force)return "ask";
  const o={id:newId(u),u,en,tr};W.push(o);BYID[o.id]=o;return true}
-function admAdd(){const en=$("#aen").value,tr=$("#atr").value;if(addWord(admU,en,tr)){saveDraft();SFX.ok();toast(`➕ "${esc(en.trim())}" eklendi`);render();setTimeout(()=>$("#aen")&&$("#aen").focus(),50)}}
+async function admAdd(){const en=$("#aen").value,tr=$("#atr").value;let r=addWord(admU,en,tr);if(r==="ask"){const d=dupInfo(en.trim());r=await askConfirm({icon:"🔁",title:"Bu kelime başka ünitede var",text:`<b>${esc(en.trim())}</b> ${d.map(w=>w.u+1+". ünite").join(", ")}'de de bulunuyor. Yine de eklensin mi?`,yes:"Ekle"})?addWord(admU,en,tr,false,true):false}if(r===true){saveDraft();SFX.ok();toast(`➕ "${esc(en.trim())}" eklendi`);render();setTimeout(()=>$("#aen")&&$("#aen").focus(),50)}}
 function admBulkAdd(){const lines=$("#bulk").value.split(/\n/).map(x=>x.trim()).filter(Boolean);let ok=0,skip=[];
  lines.forEach(l=>{const i=l.indexOf(":");if(i<1){skip.push(l);return}if(addWord(admU,l.slice(0,i),l.slice(i+1),true))ok++;else skip.push(l)});
  if(ok){saveDraft();SFX.ok()}admBulk=false;render();toast(`➕ ${ok} kelime eklendi${skip.length?` · ${skip.length} satır atlandı`:""}`,3200)}
 function admSaveEdit(id){const w=BYID[id];const en=$("#een").value.trim().replace(/\s+/g," "),tr=$("#etr").value.trim().replace(/\s+/g," ");if(!en||!tr){toast("Alanlar boş olamaz");return}
  if(dupInfo(en,id).some(x=>x.u===w.u)){toast("Bu ünitede aynı kelime var");return}w.en=en;w.tr=tr;admEdit=null;saveDraft();SFX.ok();render()}
-function admDel(id){const w=BYID[id];if(!confirm(`"${w.en}" silinsin mi? Öğrencinin bu kelimedeki ilerlemesi de kaybolur.`))return;W.splice(W.indexOf(w),1);delete BYID[id];if(S.wrong[id])delete S.wrong[id];save();saveDraft();render()}
+async function admDel(id){const w=BYID[id];if(!await askConfirm({icon:"🗑️",danger:1,title:`"${esc(w.en)}" silinsin mi?`,text:"Öğrencilerin bu kelimedeki ilerlemesi de kaybolur.",yes:"Sil"}))return;W.splice(W.indexOf(w),1);delete BYID[id];if(S.wrong[id])delete S.wrong[id];save();saveDraft();render()}
 function admMove(id,to){const w=BYID[id];to=+to;if(to===w.u)return;if(dupInfo(w.en,id).some(x=>x.u===to)){toast("Hedef ünitede aynı kelime var");return}w.u=to;saveDraft();render();toast(`"${esc(w.en)}" ${to+1}. üniteye taşındı`)}
 function exportWords(){const j={version:2,updated:new Date().toISOString().slice(0,10),count:W.length,units:curUnits()};const b=new Blob([JSON.stringify(j,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kelimeler.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("⬇️ kelimeler.json indirildi")}
-function importWords(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!validUnits(j.units))throw 0;if(!confirm(`${j.units.flat().length} kelimelik liste yüklensin mi? Bu cihazdaki liste bununla değişir.`))return;setWords(j.units);saveDraft();render();toast("✅ Liste yüklendi")}catch(e){toast("❌ Geçerli bir kelimeler.json değil")}};r.readAsText(f)}
-function dropDraft(){if(!confirm("Bu cihazdaki yayınlanmamış değişiklikler silinsin ve GitHub'daki liste kullanılsın mı?"))return;localStorage.removeItem(DKEY);const c=readJSON(WKEY);setWords(c&&validUnits(c.units)?c.units:defaultUnits());WSRC=c?"sunucu":"gömülü";render();syncWords()}
+function importWords(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result);if(!validUnits(j.units))throw 0;if(!await askConfirm({icon:"⬆️",title:"Liste yüklensin mi?",text:`${j.units.flat().length} kelimelik liste bu cihazdaki listenin yerine geçecek.`,yes:"Yükle"}))return;setWords(j.units);saveDraft();render();toast("✅ Liste yüklendi")}catch(e){toast("❌ Geçerli bir kelimeler.json değil")}};r.readAsText(f)}
+async function dropDraft(){if(!await askConfirm({icon:"↺",danger:1,title:"Değişiklikler geri alınsın mı?",text:"Bu cihazdaki yayınlanmamış değişiklikler silinir ve GitHub'daki liste kullanılır.",yes:"Geri al"}))return;localStorage.removeItem(DKEY);const c=readJSON(WKEY);setWords(c&&validUnits(c.units)?c.units:defaultUnits());WSRC=c?"sunucu":"gömülü";render();syncWords()}
 function draftDiff(){const c=readJSON(WKEY);const base=c&&validUnits(c.units)?c.units:defaultUnits();const bm={};base.forEach((L,u)=>L.forEach(w=>bm[w.id]={...w,u}));let add=0,ed=0,del=0;const seen={};
  const sig=x=>JSON.stringify([x.en,x.tr,x.u,x.ex||"",x.exTr||"",(x.dis||[]).join(";")]);W.forEach(w=>{seen[w.id]=1;const o=bm[w.id];if(!o)add++;else if(sig(o)!==sig(w))ed++});for(const k in bm)if(!seen[k])del++;return{add,ed,del,total:add+ed+del}}
 let admHelp=false,admMore=false;
@@ -903,7 +933,7 @@ function renderWordsAdmin(){if(!adminOk){go("settings");return}const q=admQ.trim
    <button class="linkb" onclick="admBulk=!admBulk;render()">${admBulk?"▲ Toplu eklemeyi kapat":"📋 Birden çok kelime mi var? Toplu ekle"}</button>
    ${admBulk?`<div class="bulk"><small>Her satıra bir kelime yaz: <b>kelime: anlam</b></small><textarea id="bulk" placeholder="hang out: takılmak&#10;look forward to: dört gözle beklemek"></textarea><button class="next" style="width:100%" onclick="admBulkAdd()">Hepsini ekle</button></div>`:""}
   </div>
-  <div class="wmore"><button class="linkb" onclick="admMore=!admMore;render()">⚙️ Diğer işlemler ${admMore?"▲":"▼"}</button>
+  <div class="wmore"><button class="wmh" onclick="admMore=!admMore;render()"><span class="wmi">⚙️</span><span class="wmt"><b>Diğer işlemler</b><small>Yedek · dosya yükle · PIN değiştir</small></span><span class="wmc">${admMore?"▲":"▼"}</span></button>
    ${admMore?`<div class="wmbtns">${draft?`<button onclick="dropDraft()">↺ Yayınlanmamış değişiklikleri geri al</button>`:""}<button onclick="exportWords()">⬇️ Listenin yedeğini indir</button><button onclick="$('#wf').click()">⬆️ Kelime listesi dosyası yükle</button><input type="file" id="wf" accept=".json" class="hidden" onchange="importWords(this)"><button onclick="changePin()">🔑 PIN değiştir</button></div>`:""}</div>
  </aside><main>
   <div class="wbox list2"><div class="lhead"><div><b>${U.e} ${U.n}</b><small>${all.length} kelime${q?` · ${L.length} sonuç`:""}</small></div><input class="lsearch" id="aq" placeholder="🔍 Ara" value="${esc(admQ)}" oninput="admQ=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{render();const i=$('#aq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
@@ -1113,6 +1143,7 @@ function skipVoice(){if(rec)try{rec.abort()}catch(e){}G.combo=0;nextQ()}
 function selfVoice(ok){const w=G.cur.w;$("#pa").innerHTML="";if(ok){G.ok++;G.xp+=5;SFX.ok();$("#fb").innerHTML=fb(true,w,"<br><small>+5 XP</small>")}else{G.bad++;G.combo=0;if(!G.missed.includes(w.id))G.missed.push(w.id);$("#fb").innerHTML=fb(false,w,"<br><small>Birkaç kez daha dinleyip tekrar et</small>")}}
 
 /* ---------- boot ---------- */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSpeech()});
 loadP();if(P.active){load();rollDay()}render();syncWords();syncQs();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
