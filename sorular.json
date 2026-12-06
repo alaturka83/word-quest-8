@@ -1099,10 +1099,982 @@
    ]
   },
   {
-   "lgs": [],
-   "halves": [],
-   "dialogs": [],
-   "readings": []
+   "lgs": [
+    {
+     "id": "q1-1",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "Favourite music genres in 8A (30 students)",
+       "items": [
+        [
+         "Pop",
+         12
+        ],
+        [
+         "Rap",
+         8
+        ],
+        [
+         "Rock",
+         6
+        ],
+        [
+         "Classical",
+         3
+        ],
+        [
+         "Jazz",
+         1
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the chart?",
+     "opts": [
+      "Pop is the most popular genre in the class.",
+      "Rap is more popular than rock.",
+      "Classical music is the least popular genre.",
+      "Fewer than half of the students like pop."
+     ],
+     "a": 2,
+     "exp": "En az sevilen tür klasik müzik değil, cazdır (1 öğrenci). Pop 12 öğrenciyle en popüler; 12, 30'un yarısından azdır."
+    },
+    {
+     "id": "q1-2",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Defne's Free Time",
+       "head": [
+        "Activity",
+        "How often?"
+       ],
+       "rows": [
+        [
+         "playing the piano",
+         "every day"
+        ],
+        [
+         "swimming",
+         "twice a week"
+        ],
+        [
+         "going to the cinema",
+         "once a month"
+        ],
+        [
+         "playing computer games",
+         "never"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is TRUE about Defne?",
+     "opts": [
+      "She rarely plays the piano.",
+      "She goes swimming two times a week.",
+      "She often plays computer games.",
+      "She goes to the cinema every weekend."
+     ],
+     "a": 1,
+     "exp": "\"Twice a week\" haftada iki kez demektir. Piyanoyu her gün çalıyor, bilgisayar oyunu hiç oynamıyor, sinemaya ayda bir gidiyor."
+    },
+    {
+     "id": "q1-3",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What kind of films do you like?",
+       "items": [
+        [
+         "Ece",
+         "I can't stand horror films."
+        ],
+        [
+         "Mert",
+         "I'm really keen on science fiction."
+        ],
+        [
+         "Lara",
+         "I never miss a documentary about animals."
+        ],
+        [
+         "Arda",
+         "Romance films are so boring for me."
+        ]
+       ]
+      }
+     ],
+     "q": "Who would enjoy a film about wild animals in Africa?",
+     "opts": [
+      "Ece",
+      "Mert",
+      "Lara",
+      "Arda"
+     ],
+     "a": 2,
+     "exp": "Lara hayvanlarla ilgili belgeselleri asla kaçırmadığını söylüyor; Afrika'daki vahşi hayvanlar hakkındaki bir film tam ona göre."
+    },
+    {
+     "id": "q1-4",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What kind of films do you like?",
+       "items": [
+        [
+         "Ece",
+         "I can't stand horror films."
+        ],
+        [
+         "Mert",
+         "I'm really keen on science fiction."
+        ],
+        [
+         "Lara",
+         "I never miss a documentary about animals."
+        ],
+        [
+         "Arda",
+         "Romance films are so boring for me."
+        ]
+       ]
+      }
+     ],
+     "q": "Who talks about the films they DISLIKE?",
+     "opts": [
+      "Ece and Arda",
+      "Mert and Lara",
+      "Ece and Mert",
+      "Lara and Arda"
+     ],
+     "a": 0,
+     "exp": "Ece korku filmlerine katlanamıyor (can't stand), Arda romantik filmleri sıkıcı buluyor. Mert ve Lara ise sevdikleri türleri anlatıyor."
+    },
+    {
+     "id": "q1-5",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "About Me",
+       "text": "Hi, I'm Kaan. I'm fourteen. On weekdays, I get up at 7 a.m. and go to school by bus. After school, I usually have basketball training. I rarely watch TV because I find it boring. At weekends, I hang out with my friends or go cycling. My favourite music is rock, and I want to form a band one day."
+      }
+     ],
+     "q": "Which of the following does NOT have an answer in the text?",
+     "opts": [
+      "How does Kaan go to school?",
+      "What does he do after school?",
+      "Which instrument does he play?",
+      "What kind of music does he like?"
+     ],
+     "a": 2,
+     "exp": "Metinde okula otobüsle gittiği, okuldan sonra basketbol antrenmanı yaptığı ve rock müzik sevdiği yazıyor. Hangi enstrümanı çaldığı yazmıyor."
+    },
+    {
+     "id": "q1-6",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "About Me",
+       "text": "Hi, I'm Kaan. I'm fourteen. On weekdays, I get up at 7 a.m. and go to school by bus. After school, I usually have basketball training. I rarely watch TV because I find it boring. At weekends, I hang out with my friends or go cycling. My favourite music is rock, and I want to form a band one day."
+      }
+     ],
+     "q": "We understand from the text that Kaan - - - -.",
+     "opts": [
+      "often watches TV",
+      "wants to start a music band",
+      "goes cycling on weekdays",
+      "never has training"
+     ],
+     "a": 1,
+     "exp": "\"I want to form a band one day\" cümlesi bir müzik grubu kurmak istediğini gösterir. TV'yi nadiren izliyor, bisikleti hafta sonları sürüyor."
+    },
+    {
+     "id": "q1-7",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Reporter",
+         "How often do you go to the gym?"
+        ],
+        [
+         "Teen",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the dialogue?",
+     "opts": [
+      "I go there twice a week.",
+      "I go there by bus.",
+      "I go there with my brother.",
+      "It's next to the park."
+     ],
+     "a": 0,
+     "exp": "\"How often…?\" sıklık sorar. Cevapta \"twice a week\" gibi bir sıklık ifadesi olmalı."
+    },
+    {
+     "id": "q1-8",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🎨",
+       "color": "#0e7490",
+       "title": "SCHOOL CLUBS",
+       "lines": [
+        "🎨 Art Club: Mondays, 3 – 4 p.m.",
+        "🎸 Music Club: Wednesdays, 3 – 5 p.m.",
+        "♟️ Chess Club: Fridays, 2 – 3 p.m.",
+        "⚽ Football Club: Tuesdays & Thursdays, 4 – 6 p.m."
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Zeynep is free only on Wednesday afternoons."
+      }
+     ],
+     "q": "Which club can Zeynep join?",
+     "opts": [
+      "Art Club",
+      "Music Club",
+      "Chess Club",
+      "Football Club"
+     ],
+     "a": 1,
+     "exp": "Çarşamba günü toplanan tek kulüp Müzik Kulübü (Wednesdays, 3–5 p.m.)."
+    },
+    {
+     "id": "q1-9",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🎨",
+       "color": "#0e7490",
+       "title": "SCHOOL CLUBS",
+       "lines": [
+        "🎨 Art Club: Mondays, 3 – 4 p.m.",
+        "🎸 Music Club: Wednesdays, 3 – 5 p.m.",
+        "♟️ Chess Club: Fridays, 2 – 3 p.m.",
+        "⚽ Football Club: Tuesdays & Thursdays, 4 – 6 p.m."
+       ]
+      }
+     ],
+     "q": "Which club meets twice a week?",
+     "opts": [
+      "Art Club",
+      "Music Club",
+      "Chess Club",
+      "Football Club"
+     ],
+     "a": 3,
+     "exp": "Futbol Kulübü salı ve perşembe olmak üzere haftada iki kez toplanıyor."
+    },
+    {
+     "id": "q1-10",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Ada",
+       "msgs": [
+        [
+         0,
+         "Hey! Do you want to go shopping on Saturday? 🛍️",
+         "11:20"
+        ],
+        [
+         1,
+         "Sorry, I can't stand crowded malls 😅",
+         "11:21"
+        ],
+        [
+         0,
+         "OK. What about going to the cinema?",
+         "11:22"
+        ],
+        [
+         1,
+         "That's a great idea! I love films 🎬",
+         "11:22"
+        ]
+       ]
+      }
+     ],
+     "q": "What can we say about Ada's friend?",
+     "opts": [
+      "He or she enjoys shopping in malls.",
+      "He or she dislikes crowded places but loves films.",
+      "He or she doesn't like the cinema.",
+      "He or she never goes out at weekends."
+     ],
+     "a": 1,
+     "exp": "Arkadaşı kalabalık alışveriş merkezlerine katlanamadığını ama filmleri sevdiğini söylüyor ve sinema teklifini kabul ediyor."
+    },
+    {
+     "id": "q1-11",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Our Likes and Dislikes",
+       "head": [
+        "Name",
+        "Loves",
+        "Can't stand"
+       ],
+       "rows": [
+        [
+         "Selin",
+         "hip hop, dancing",
+         "jazz"
+        ],
+        [
+         "Bora",
+         "classical music, reading",
+         "loud music"
+        ],
+        [
+         "Nehir",
+         "rock, drums",
+         "quiet places"
+        ],
+        [
+         "Deniz",
+         "folk music, history",
+         "fashion"
+        ]
+       ]
+      }
+     ],
+     "q": "Who would buy a ticket for a quiet piano concert?",
+     "opts": [
+      "Selin",
+      "Bora",
+      "Nehir",
+      "Deniz"
+     ],
+     "a": 1,
+     "exp": "Bora klasik müziği seviyor ve yüksek sesli müziğe katlanamıyor. Sessiz bir piyano konseri ona uygun; Nehir ise sessiz yerlere katlanamıyor."
+    },
+    {
+     "id": "q1-12",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Our Likes and Dislikes",
+       "head": [
+        "Name",
+        "Loves",
+        "Can't stand"
+       ],
+       "rows": [
+        [
+         "Selin",
+         "hip hop, dancing",
+         "jazz"
+        ],
+        [
+         "Bora",
+         "classical music, reading",
+         "loud music"
+        ],
+        [
+         "Nehir",
+         "rock, drums",
+         "quiet places"
+        ],
+        [
+         "Deniz",
+         "folk music, history",
+         "fashion"
+        ]
+       ]
+      }
+     ],
+     "q": "Who would NOT enjoy a fashion show?",
+     "opts": [
+      "Selin",
+      "Bora",
+      "Nehir",
+      "Deniz"
+     ],
+     "a": 3,
+     "exp": "Tabloda Deniz'in modaya (fashion) katlanamadığı yazıyor."
+    },
+    {
+     "id": "q1-13",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "✉️ Dear Ayla,",
+       "text": "I spend six hours a day on my phone. I rarely go out, and I always feel tired and bored. What should I do?\n– Tired Teen"
+      }
+     ],
+     "q": "Which of the following is the best advice for Tired Teen?",
+     "opts": [
+      "You should spend more time outdoors and do sport.",
+      "You should buy a new phone.",
+      "You should play more online games.",
+      "You should stay at home at weekends."
+     ],
+     "a": 0,
+     "exp": "Genç, telefona çok zaman ayırdığı ve dışarı çıkmadığı için yorgun hissediyor. En uygun tavsiye dışarıda daha çok vakit geçirip spor yapmasıdır."
+    },
+    {
+     "id": "q1-14",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "How often do teenagers read books? (100 teens)",
+       "items": [
+        [
+         "Every day",
+         15
+        ],
+        [
+         "Once a week",
+         35
+        ],
+        [
+         "Once a month",
+         30
+        ],
+        [
+         "Never",
+         20
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the chart?",
+     "opts": [
+      "Most teenagers read books every day.",
+      "Twenty teenagers never read books.",
+      "More teenagers read once a month than once a week.",
+      "Half of the teenagers read once a week."
+     ],
+     "a": 1,
+     "exp": "Grafikte hiç okumayanlar (Never) 20 kişi. Her gün okuyanlar yalnızca 15 kişi; haftada bir okuyanlar (35) ayda bir okuyanlardan (30) fazla ve 100 kişinin yarısı değil."
+    },
+    {
+     "id": "q1-15",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Selin",
+         "Do you often eat fast food, Ozan?"
+        ],
+        [
+         "Ozan",
+         "No, - - - -. Maybe once a month."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the dialogue?",
+     "opts": [
+      "I always eat it",
+      "I rarely eat it",
+      "I eat it every day",
+      "I usually eat it"
+     ],
+     "a": 1,
+     "exp": "Ozan \"No\" diyor ve ayda bir yediğini söylüyor; bu \"rarely\" (nadiren) anlamına gelir."
+    },
+    {
+     "id": "q1-16",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "Music and Me",
+       "items": [
+        [
+         "Ela",
+         "I listen to Mozart while I'm studying."
+        ],
+        [
+         "Can",
+         "Beethoven's music relaxes me."
+        ],
+        [
+         "Deniz",
+         "I love dancing to fast rap songs."
+        ],
+        [
+         "Mert",
+         "Turkish folk songs remind me of my village."
+        ]
+       ]
+      }
+     ],
+     "q": "Who likes the same kind of music?",
+     "opts": [
+      "Ela and Can",
+      "Can and Deniz",
+      "Deniz and Mert",
+      "Ela and Mert"
+     ],
+     "a": 0,
+     "exp": "Mozart ve Beethoven klasik müzik bestecileridir; Ela ve Can ikisi de klasik müzik dinliyor."
+    },
+    {
+     "id": "q1-17",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "📺",
+       "color": "#be185d",
+       "title": "TV GUIDE – SATURDAY",
+       "lines": [
+        "18:00 Wild Africa (Documentary)",
+        "19:00 Who Knows? (Quiz show)",
+        "20:00 Love in Paris (Romance)",
+        "21:30 Space Station 9 (Science fiction)"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Ali can't stand love stories, but he enjoys competitions where people answer questions."
+      }
+     ],
+     "q": "Which programme should Ali watch?",
+     "opts": [
+      "Wild Africa",
+      "Who Knows?",
+      "Love in Paris",
+      "Space Station 9"
+     ],
+     "a": 1,
+     "exp": "Ali soruların cevaplandığı yarışmaları seviyor; bu bir yarışma programıdır (quiz show): \"Who Knows?\"."
+    },
+    {
+     "id": "q1-18",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "📺",
+       "color": "#be185d",
+       "title": "TV GUIDE – SATURDAY",
+       "lines": [
+        "18:00 Wild Africa (Documentary)",
+        "19:00 Who Knows? (Quiz show)",
+        "20:00 Love in Paris (Romance)",
+        "21:30 Space Station 9 (Science fiction)"
+       ]
+      }
+     ],
+     "q": "Which programme starts at half past nine in the evening?",
+     "opts": [
+      "Wild Africa",
+      "Who Knows?",
+      "Love in Paris",
+      "Space Station 9"
+     ],
+     "a": 3,
+     "exp": "Half past nine = 9:30, yani 21:30. Bu saatte \"Space Station 9\" başlıyor."
+    },
+    {
+     "id": "q1-19",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "An interview with a young drummer",
+       "lines": [
+        [
+         "Reporter",
+         "When did you start playing the drums?"
+        ],
+        [
+         "Drummer",
+         "At the age of ten."
+        ],
+        [
+         "Reporter",
+         "How often do you practise?"
+        ],
+        [
+         "Drummer",
+         "Every day, for two hours."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is TRUE?",
+     "opts": [
+      "He practises two hours a week.",
+      "He started playing the drums when he was ten.",
+      "He is the vocalist of a band.",
+      "He rarely practises."
+     ],
+     "a": 1,
+     "exp": "\"At the age of ten\" on yaşında başladığını gösterir. Her gün iki saat çalışıyor; davul çaldığı için vokalist değil."
+    },
+    {
+     "id": "q1-20",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Nil's Blog – Weekend Fun",
+       "text": "I'm Nil, and I'm a teenager from Izmir. On Saturdays, I attend an art club in the morning. In the afternoon, I meet my friends at the beach. We swim, play volleyball and listen to pop music. On Sundays, I stay at home, read fantasy books and write my blog."
+      }
+     ],
+     "q": "On Sundays, Nil - - - -.",
+     "opts": [
+      "goes to the beach",
+      "attends an art club",
+      "reads fantasy books",
+      "plays volleyball"
+     ],
+     "a": 2,
+     "exp": "Pazar günleri evde kalıp fantastik kitaplar okuyor ve blog yazıyor. Diğerleri cumartesi etkinlikleri."
+    },
+    {
+     "id": "q1-21",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Daily Screen Time",
+       "head": [
+        "Name",
+        "Time in front of screens"
+       ],
+       "rows": [
+        [
+         "Arda",
+         "1 hour"
+        ],
+        [
+         "Ceren",
+         "5 hours"
+        ],
+        [
+         "Mina",
+         "3 hours"
+        ],
+        [
+         "Tolga",
+         "30 minutes"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Doctors say teenagers should spend less than two hours a day in front of screens."
+      }
+     ],
+     "q": "Who should change their habits?",
+     "opts": [
+      "Arda and Tolga",
+      "Ceren and Mina",
+      "Arda and Ceren",
+      "Tolga and Mina"
+     ],
+     "a": 1,
+     "exp": "Günde iki saatten fazla ekran karşısında kalanlar Ceren (5 saat) ve Mina (3 saat)."
+    },
+    {
+     "id": "q1-22",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Bora",
+         "Do you like heavy metal, Elif?"
+        ],
+        [
+         "Elif",
+         "No way! - - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the dialogue?",
+     "opts": [
+      "I can't stand loud music.",
+      "I'm really keen on it.",
+      "It's my favourite.",
+      "I listen to it every day."
+     ],
+     "a": 0,
+     "exp": "Elif \"No way!\" (Asla!) diyerek sevmediğini belirtiyor. Uygun devam \"I can't stand loud music.\"; diğerleri sevdiğini gösterir."
+    },
+    {
+     "id": "q1-23",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Film Review ⭐",
+       "text": "Last night I watched 'The Lost Ring'. The story was so silly that everyone laughed at the wrong moments, and the actors' costumes looked funny. I think it was a waste of money."
+      }
+     ],
+     "q": "The writer thinks the film was - - - -.",
+     "opts": [
+      "educational",
+      "ridiculous",
+      "impressive",
+      "relaxing"
+     ],
+     "a": 1,
+     "exp": "Hikâyenin saçma olması, yanlış yerlerde gülünmesi ve kostümlerin komik görünmesi filmin gülünç (ridiculous) olduğunu gösterir."
+    },
+    {
+     "id": "q1-24",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "My favourite activity",
+       "items": [
+        [
+         "Kerem",
+         "I love playing chess at home."
+        ],
+        [
+         "Lina",
+         "Hiking in the mountains is the best!"
+        ],
+        [
+         "Sarp",
+         "I go fishing every weekend."
+        ],
+        [
+         "Duru",
+         "I enjoy painting in my room."
+        ]
+       ]
+      }
+     ],
+     "q": "Who prefers indoor activities?",
+     "opts": [
+      "Kerem and Duru",
+      "Lina and Sarp",
+      "Kerem and Lina",
+      "Sarp and Duru"
+     ],
+     "a": 0,
+     "exp": "Evde satranç oynamak ve odada resim yapmak kapalı alanda (indoor) yapılan etkinliklerdir. Doğa yürüyüşü ve balık tutmak açık havada yapılır."
+    },
+    {
+     "id": "q1-25",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "8B students' free time activities (30 students)",
+       "items": [
+        [
+         "Chatting online",
+         14
+        ],
+        [
+         "Playing sports",
+         9
+        ],
+        [
+         "Reading books",
+         5
+        ],
+        [
+         "Drawing",
+         2
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct?",
+     "opts": [
+      "Almost half of the students chat online in their free time.",
+      "Reading is more popular than drawing.",
+      "Playing sports is the most popular activity.",
+      "Only two students draw in their free time."
+     ],
+     "a": 2,
+     "exp": "En popüler etkinlik spor değil, internette sohbet etmektir (14 öğrenci)."
+    }
+   ],
+   "halves": [
+    [
+     "I can't stand horror films",
+     "because they give me bad dreams."
+    ],
+    [
+     "Mert is keen on music,",
+     "so he wants to join a band."
+    ],
+    [
+     "My sister rarely watches TV",
+     "because she finds it boring."
+    ],
+    [
+     "We go swimming twice a week,",
+     "on Tuesdays and Fridays."
+    ],
+    [
+     "Zeynep loves outdoor activities,",
+     "especially hiking and camping."
+    ],
+    [
+     "My grandpa reads a newspaper",
+     "every morning with his tea."
+    ],
+    [
+     "I wanted to buy those sneakers,",
+     "but they were too expensive."
+    ],
+    [
+     "Can's favourite music is jazz,",
+     "and he plays the saxophone."
+    ],
+    [
+     "This quiz show is very educational",
+     "because you learn new facts."
+    ],
+    [
+     "Ela always follows the fashion",
+     "and wears trendy clothes."
+    ],
+    [
+     "I never drink coffee",
+     "because it makes me nervous."
+    ],
+    [
+     "Teenagers should do exercise regularly",
+     "to stay fit and healthy."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d1-1",
+     "title": "Free Time Survey 📋",
+     "extra": [
+      "unbearable"
+     ],
+     "lines": [
+      [
+       "Reporter",
+       "Hi! Can I ask you some questions about your [free time]?"
+      ],
+      [
+       "Ece",
+       "Sure!"
+      ],
+      [
+       "Reporter",
+       "What do you [usually] do at weekends?"
+      ],
+      [
+       "Ece",
+       "I [hang out with friends] at the park. We play volleyball."
+      ],
+      [
+       "Reporter",
+       "Do you like watching TV?"
+      ],
+      [
+       "Ece",
+       "Not really. I [rarely] watch it because I find it [boring]."
+      ],
+      [
+       "Reporter",
+       "What kind of music are you [keen on]?"
+      ],
+      [
+       "Ece",
+       "Pop! I [listen to music] every day."
+      ]
+     ]
+    },
+    {
+     "id": "d1-2",
+     "title": "Shopping Day 🛍️",
+     "extra": [
+      "ridiculous"
+     ],
+     "lines": [
+      [
+       "Mina",
+       "Let's [go shopping] on Saturday. I need new [sneakers]."
+      ],
+      [
+       "Lale",
+       "OK! What about these? They look [comfortable]."
+      ],
+      [
+       "Mina",
+       "Yes, but they're too expensive. Buying them is [a waste of money]."
+      ],
+      [
+       "Lale",
+       "Look, this pair is [cheap], only 300 liras."
+      ],
+      [
+       "Mina",
+       "Great! And they're [trendy] too. I'll [buy] them!"
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r1-1",
+     "title": "Teen Talk: My Hobbies",
+     "text": "Hello! I'm Toprak, and I'm fifteen years old. I'm really keen on music. I play the drums in a rock band with my friends, and we practise three times a week in my garage. My parents sometimes think we are too loud! I also love science fiction films, but I can't stand romance films. I rarely play computer games because I prefer spending time outdoors. At weekends, I usually go cycling with my brother.",
+     "tr": "Merhaba! Ben Toprak, on beş yaşındayım. Müziğe gerçekten çok düşkünüm. Arkadaşlarımla bir rock grubunda davul çalıyorum ve garajımızda haftada üç kez prova yapıyoruz. Ailem bazen çok gürültülü olduğumuzu düşünüyor! Bilim kurgu filmlerini de çok severim ama romantik filmlere katlanamam. Bilgisayar oyunlarını nadiren oynarım çünkü dışarıda vakit geçirmeyi tercih ederim. Hafta sonları genellikle kardeşimle bisiklete binerim.",
+     "items": [
+      [
+       "Toprak is the vocalist of a band.",
+       false
+      ],
+      [
+       "The band practises three times a week.",
+       true
+      ],
+      [
+       "Toprak enjoys romance films.",
+       false
+      ],
+      [
+       "He often plays computer games.",
+       false
+      ],
+      [
+       "He usually goes cycling with his brother at weekends.",
+       true
+      ]
+     ]
+    },
+    {
+     "id": "r1-2",
+     "title": "Our Class Survey",
+     "text": "Our class did a survey about free time. There are 28 students in our class. Twelve students said they chat with their friends online every day. Eight students do sport regularly, and five of them go to a sports club. Only three students read a book every week. Surprisingly, nobody in our class watches soap operas!",
+     "tr": "Sınıfımız boş zaman hakkında bir anket yaptı. Sınıfımızda 28 öğrenci var. On iki öğrenci her gün arkadaşlarıyla internette sohbet ettiğini söyledi. Sekiz öğrenci düzenli olarak spor yapıyor ve bunlardan beşi bir spor kulübüne gidiyor. Sadece üç öğrenci her hafta kitap okuyor. Şaşırtıcı bir şekilde, sınıfımızda kimse pembe dizi izlemiyor!",
+     "items": [
+      [
+       "There are 28 students in the class.",
+       true
+      ],
+      [
+       "Most of the students read a book every week.",
+       false
+      ],
+      [
+       "Five students go to a sports club.",
+       true
+      ],
+      [
+       "Some students watch soap operas.",
+       false
+      ],
+      [
+       "Twelve students chat online every day.",
+       true
+      ]
+     ]
+    }
+   ]
   },
   {
    "lgs": [],

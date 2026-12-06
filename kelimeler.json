@@ -1677,722 +1677,1730 @@
    {
     "id": "1-0",
     "en": "a waste of money",
-    "tr": "para israfı"
+    "tr": "para israfı",
+    "ex": "Buying ten pairs of the same shoes is [a waste of money].",
+    "exTr": "Aynı ayakkabıdan on çift almak para israfıdır.",
+    "dis": [
+     "a good idea",
+     "a great bargain",
+     "a healthy habit"
+    ]
    },
    {
     "id": "1-1",
     "en": "adult",
-    "tr": "yetişkin"
+    "tr": "yetişkin",
+    "ex": "You can watch this film only if you are an [adult] over 18.",
+    "exTr": "Bu filmi ancak 18 yaşından büyük bir yetişkinsen izleyebilirsin.",
+    "dis": [
+     "baby",
+     "toddler",
+     "child"
+    ]
    },
    {
     "id": "1-2",
     "en": "advise",
-    "tr": "tavsiye etmek"
+    "tr": "tavsiye etmek",
+    "ex": "My teacher [advised] me to read more books.",
+    "exTr": "Öğretmenim bana daha fazla kitap okumamı tavsiye etti.",
+    "dis": [
+     "hated",
+     "disliked",
+     "refused"
+    ]
    },
    {
     "id": "1-3",
     "en": "after",
-    "tr": "sonra"
+    "tr": "sonra",
+    "ex": "I brush my teeth [after] breakfast every day.",
+    "exTr": "Her gün kahvaltıdan sonra dişlerimi fırçalarım.",
+    "dis": [
+     "of",
+     "on",
+     "at"
+    ]
    },
    {
     "id": "1-4",
     "en": "always",
-    "tr": "her zaman"
+    "tr": "her zaman",
+    "ex": "Ali is never late; he [always] arrives on time.",
+    "exTr": "Ali asla geç kalmaz; her zaman zamanında gelir.",
+    "dis": [
+     "never",
+     "rarely",
+     "seldom"
+    ]
    },
    {
     "id": "1-5",
     "en": "amazing",
-    "tr": "inanılmaz, harika"
+    "tr": "inanılmaz, harika",
+    "ex": "The fireworks were [amazing]! Everyone took photos.",
+    "exTr": "Havai fişekler harikaydı! Herkes fotoğraf çekti.",
+    "dis": [
+     "boring",
+     "unbearable",
+     "ridiculous"
+    ]
    },
    {
     "id": "1-6",
     "en": "at night",
-    "tr": "gece"
+    "tr": "gece",
+    "ex": "Owls sleep during the day and hunt [at night].",
+    "exTr": "Baykuşlar gündüz uyur ve gece avlanır.",
+    "dis": [
+     "in the morning",
+     "at noon",
+     "in the afternoon"
+    ]
    },
    {
     "id": "1-7",
     "en": "attend an Art Club",
-    "tr": "resim kulübüne katılmak"
+    "tr": "resim kulübüne katılmak",
+    "ex": "I love painting, so I want to [attend an Art Club].",
+    "exTr": "Resim yapmayı seviyorum, bu yüzden bir resim kulübüne katılmak istiyorum.",
+    "dis": [
+     "go fishing",
+     "play basketball",
+     "do the shopping"
+    ]
    },
    {
     "id": "1-8",
     "en": "be fond of / keen on sth",
-    "tr": "bir şeye düşkün olmak"
+    "tr": "bir şeye düşkün olmak",
+    "ex": "My sister [is fond of] horses and rides one every weekend.",
+    "exTr": "Kız kardeşim atlara düşkündür ve her hafta sonu ata biner.",
+    "dis": [
+     "is afraid of",
+     "is bored with",
+     "is tired of"
+    ]
    },
    {
     "id": "1-9",
     "en": "be interested in sth",
-    "tr": "bir şeye ilgi duymak"
+    "tr": "bir şeye ilgi duymak",
+    "ex": "Can [is interested in] space, so he reads about planets.",
+    "exTr": "Can uzaya ilgi duyuyor, bu yüzden gezegenler hakkında okuyor.",
+    "dis": [
+     "is bored with",
+     "is afraid of",
+     "is tired of"
+    ]
    },
    {
     "id": "1-10",
     "en": "before",
-    "tr": "önce"
+    "tr": "önce",
+    "ex": "Wash your hands [before] you eat your lunch.",
+    "exTr": "Öğle yemeğini yemeden önce ellerini yıka.",
+    "dis": [
+     "after",
+     "until",
+     "during"
+    ]
    },
    {
     "id": "1-11",
     "en": "biographical",
-    "tr": "biyografik roman"
+    "tr": "biyografik roman",
+    "ex": "I read a [biographical] book about Atatürk's life.",
+    "exTr": "Atatürk'ün hayatı hakkında biyografik bir kitap okudum.",
+    "dis": [
+     "fantasy",
+     "romance",
+     "science fiction"
+    ]
    },
    {
     "id": "1-12",
     "en": "boring",
-    "tr": "sıkıcı"
+    "tr": "sıkıcı",
+    "ex": "The film was so [boring] that I fell asleep.",
+    "exTr": "Film o kadar sıkıcıydı ki uyuyakaldım.",
+    "dis": [
+     "exciting",
+     "amazing",
+     "thrilling"
+    ]
    },
    {
     "id": "1-13",
     "en": "buy",
-    "tr": "satın almak"
+    "tr": "satın almak",
+    "ex": "I want to [buy] new headphones with my pocket money.",
+    "exTr": "Harçlığımla yeni kulaklık satın almak istiyorum.",
+    "dis": [
+     "sell",
+     "lose",
+     "break"
+    ]
    },
    {
     "id": "1-14",
     "en": "can’t stand",
-    "tr": "tahammül edememek, katlanamamak"
+    "tr": "tahammül edememek, katlanamamak",
+    "ex": "I [can't stand] loud music; it gives me a headache.",
+    "exTr": "Yüksek sesli müziğe katlanamam; başımı ağrıtıyor.",
+    "dis": [
+     "really love",
+     "am keen on",
+     "am fond of"
+    ]
    },
    {
     "id": "1-15",
     "en": "casual",
-    "tr": "gündelik (kıyafet)"
+    "tr": "gündelik (kıyafet)",
+    "ex": "At weekends, I wear [casual] clothes like jeans and T-shirts.",
+    "exTr": "Hafta sonları kot pantolon ve tişört gibi günlük kıyafetler giyerim.",
+    "dis": [
+     "formal",
+     "expensive",
+     "uncomfortable"
+    ]
    },
    {
     "id": "1-16",
     "en": "chat with friends online",
-    "tr": "arkadaşlarla internette sohbet etmek"
+    "tr": "arkadaşlarla internette sohbet etmek",
+    "ex": "After dinner, I [chat with friends online] on my tablet.",
+    "exTr": "Akşam yemeğinden sonra tabletimden arkadaşlarla internette sohbet ederim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "go camping"
+    ]
    },
    {
     "id": "1-17",
     "en": "cheap",
-    "tr": "ucuz"
+    "tr": "ucuz",
+    "ex": "This T-shirt is only 50 liras; it's very [cheap].",
+    "exTr": "Bu tişört sadece 50 lira; çok ucuz.",
+    "dis": [
+     "expensive",
+     "loud",
+     "boring"
+    ]
    },
    {
     "id": "1-18",
     "en": "choose",
-    "tr": "seçmek"
+    "tr": "seçmek",
+    "ex": "It's hard to [choose] a film because there are so many.",
+    "exTr": "O kadar çok film var ki birini seçmek zor.",
+    "dis": [
+     "hate",
+     "forget",
+     "break"
+    ]
    },
    {
     "id": "1-19",
     "en": "classical",
-    "tr": "klasik müzik"
+    "tr": "klasik müzik",
+    "ex": "My grandpa listens to [classical] music by Mozart and Bach.",
+    "exTr": "Dedem Mozart ve Bach'ın klasik müziğini dinler.",
+    "dis": [
+     "rap",
+     "heavy metal",
+     "hip hop"
+    ]
    },
    {
     "id": "1-20",
     "en": "comfortable",
-    "tr": "rahat"
+    "tr": "rahat",
+    "ex": "These sneakers are very [comfortable], so my feet don't hurt.",
+    "exTr": "Bu spor ayakkabılar çok rahat, bu yüzden ayaklarım ağrımıyor.",
+    "dis": [
+     "uncomfortable",
+     "expensive",
+     "loud"
+    ]
    },
    {
     "id": "1-21",
     "en": "cycling",
-    "tr": "bisiklete binme"
+    "tr": "bisiklete binme",
+    "ex": "I go [cycling] in the park on my new bike.",
+    "exTr": "Yeni bisikletimle parkta bisiklete binerim.",
+    "dis": [
+     "swimming",
+     "fishing",
+     "diving"
+    ]
    },
    {
     "id": "1-22",
     "en": "daily life",
-    "tr": "günlük hayat"
+    "tr": "günlük hayat",
+    "ex": "Smartphones are an important part of our [daily life].",
+    "exTr": "Akıllı telefonlar günlük hayatımızın önemli bir parçası.",
+    "dis": [
+     "horizon",
+     "field",
+     "voice"
+    ]
    },
    {
     "id": "1-23",
     "en": "dance",
-    "tr": "dans etmek"
+    "tr": "dans etmek",
+    "ex": "When I hear my favourite song, I start to [dance].",
+    "exTr": "En sevdiğim şarkıyı duyunca dans etmeye başlarım.",
+    "dis": [
+     "sleep",
+     "cry",
+     "study"
+    ]
    },
    {
     "id": "1-24",
     "en": "detective",
-    "tr": "polisiye"
+    "tr": "polisiye",
+    "ex": "I love [detective] stories because I like solving mysteries.",
+    "exTr": "Polisiye hikâyeleri severim çünkü gizemleri çözmeyi severim.",
+    "dis": [
+     "romance",
+     "historical",
+     "biographical"
+    ]
    },
    {
     "id": "1-25",
     "en": "dislike",
-    "tr": "sevmemek, hoşlanmamak"
+    "tr": "sevmemek, hoşlanmamak",
+    "ex": "I [dislike] spicy food, so I never eat it.",
+    "exTr": "Acı yemekten hoşlanmam, bu yüzden hiç yemem.",
+    "dis": [
+     "love",
+     "enjoy",
+     "prefer"
+    ]
    },
    {
     "id": "1-26",
     "en": "do / play a sport",
-    "tr": "spor yapmak"
+    "tr": "spor yapmak",
+    "ex": "I [do sport] every day to stay fit and healthy.",
+    "exTr": "Formda ve sağlıklı kalmak için her gün spor yaparım.",
+    "dis": [
+     "watch TV",
+     "eat junk food",
+     "sleep late"
+    ]
    },
    {
     "id": "1-27",
     "en": "do exercise",
-    "tr": "egzersiz yapmak"
+    "tr": "egzersiz yapmak",
+    "ex": "My dad [does exercise] at the gym every morning.",
+    "exTr": "Babam her sabah spor salonunda egzersiz yapar.",
+    "dis": [
+     "reads a newspaper",
+     "watches TV",
+     "plays chess"
+    ]
    },
    {
     "id": "1-28",
     "en": "do the shopping",
-    "tr": "alışveriş yapmak"
+    "tr": "alışveriş yapmak",
+    "ex": "My mom [does the shopping] at the supermarket on Saturdays.",
+    "exTr": "Annem cumartesileri süpermarkette alışveriş yapar.",
+    "dis": [
+     "does exercise",
+     "goes fishing",
+     "walks the dog"
+    ]
    },
    {
     "id": "1-29",
     "en": "documentary",
-    "tr": "belgesel"
+    "tr": "belgesel",
+    "ex": "We watched a [documentary] about wild animals in Africa.",
+    "exTr": "Afrika'daki vahşi hayvanlar hakkında bir belgesel izledik.",
+    "dis": [
+     "soap opera",
+     "quiz show",
+     "romance"
+    ]
    },
    {
     "id": "1-30",
     "en": "draw",
-    "tr": "resim çizmek"
+    "tr": "resim çizmek",
+    "ex": "She likes to [draw] pictures of animals in her notebook.",
+    "exTr": "Defterine hayvan resimleri çizmeyi sever.",
+    "dis": [
+     "sing",
+     "swim",
+     "dance"
+    ]
    },
    {
     "id": "1-31",
     "en": "drummer",
-    "tr": "baterist"
+    "tr": "baterist",
+    "ex": "The [drummer] plays the drums very loudly in our band.",
+    "exTr": "Grubumuzdaki baterist davulları çok yüksek sesle çalar.",
+    "dis": [
+     "vocalist",
+     "guitarist",
+     "violinist"
+    ]
    },
    {
     "id": "1-32",
     "en": "easily",
-    "tr": "kolayca"
+    "tr": "kolayca",
+    "ex": "He is very good at maths, so he solves problems [easily].",
+    "exTr": "Matematikte çok iyidir, bu yüzden problemleri kolayca çözer.",
+    "dis": [
+     "hardly",
+     "slowly",
+     "rarely"
+    ]
    },
    {
     "id": "1-33",
     "en": "easy",
-    "tr": "kolay"
+    "tr": "kolay",
+    "ex": "This puzzle is [easy]; even my little brother can solve it.",
+    "exTr": "Bu bulmaca kolay; küçük kardeşim bile çözebilir.",
+    "dis": [
+     "difficult",
+     "impossible",
+     "boring"
+    ]
    },
    {
     "id": "1-34",
     "en": "educational",
-    "tr": "eğitici"
+    "tr": "eğitici",
+    "ex": "This app is [educational] because it teaches new words.",
+    "exTr": "Bu uygulama eğiticidir çünkü yeni kelimeler öğretir.",
+    "dis": [
+     "boring",
+     "ridiculous",
+     "unbearable"
+    ]
    },
    {
     "id": "1-35",
     "en": "educative",
-    "tr": "eğitici"
+    "tr": "eğitici",
+    "ex": "Science museums are [educative] places for students.",
+    "exTr": "Bilim müzeleri öğrenciler için eğitici yerlerdir.",
+    "dis": [
+     "boring",
+     "noisy",
+     "unbearable"
+    ]
    },
    {
     "id": "1-36",
     "en": "enjoyable / fun",
-    "tr": "eğlenceli"
+    "tr": "eğlenceli",
+    "ex": "The trip was [fun], and we laughed all day.",
+    "exTr": "Gezi eğlenceliydi ve bütün gün güldük.",
+    "dis": [
+     "boring",
+     "terrible",
+     "unbearable"
+    ]
    },
    {
     "id": "1-37",
     "en": "enlarge",
-    "tr": "genişletmek"
+    "tr": "genişletmek",
+    "ex": "Reading books helps us [enlarge] our vocabulary.",
+    "exTr": "Kitap okumak kelime dağarcığımızı genişletmemize yardım eder.",
+    "dis": [
+     "forget",
+     "lose",
+     "break"
+    ]
    },
    {
     "id": "1-38",
     "en": "especially",
-    "tr": "özellikle"
+    "tr": "özellikle",
+    "ex": "I like all fruits, [especially] strawberries.",
+    "exTr": "Bütün meyveleri severim, özellikle de çileği.",
+    "dis": [
+     "never",
+     "rarely",
+     "hardly"
+    ]
    },
    {
     "id": "1-39",
     "en": "event",
-    "tr": "etkinlik, organizasyon"
+    "tr": "etkinlik, organizasyon",
+    "ex": "The music festival is the biggest [event] in our town.",
+    "exTr": "Müzik festivali kasabamızdaki en büyük etkinliktir.",
+    "dis": [
+     "horizon",
+     "newspaper",
+     "sneakers"
+    ]
    },
    {
     "id": "1-40",
     "en": "every day / week / month / year",
-    "tr": "her gün / hafta / ay / yıl"
+    "tr": "her gün / hafta / ay / yıl",
+    "ex": "I brush my teeth twice [every day].",
+    "exTr": "Her gün iki kez dişlerimi fırçalarım.",
+    "dis": [
+     "every year",
+     "every month",
+     "every week"
+    ]
    },
    {
     "id": "1-41",
     "en": "fantastic",
-    "tr": "harika, muhteşem"
+    "tr": "harika, muhteşem",
+    "ex": "The view from the mountain was [fantastic].",
+    "exTr": "Dağdan manzara muhteşemdi.",
+    "dis": [
+     "boring",
+     "terrible",
+     "unbearable"
+    ]
    },
    {
     "id": "1-42",
     "en": "fantasy",
-    "tr": "fantazi, hayal ürünü"
+    "tr": "fantazi, hayal ürünü",
+    "ex": "I love [fantasy] books with dragons and magic.",
+    "exTr": "Ejderhalı ve büyülü fantastik kitapları severim.",
+    "dis": [
+     "biographical",
+     "historical",
+     "detective"
+    ]
    },
    {
     "id": "1-43",
     "en": "fashion",
-    "tr": "moda"
+    "tr": "moda",
+    "ex": "She reads [fashion] magazines to learn about new clothes.",
+    "exTr": "Yeni kıyafetleri öğrenmek için moda dergileri okur.",
+    "dis": [
+     "science",
+     "sports",
+     "history"
+    ]
    },
    {
     "id": "1-44",
     "en": "fast",
-    "tr": "hızlı"
+    "tr": "hızlı",
+    "ex": "Cheetahs are very [fast] animals.",
+    "exTr": "Çitalar çok hızlı hayvanlardır.",
+    "dis": [
+     "slow",
+     "lazy",
+     "boring"
+    ]
    },
    {
     "id": "1-45",
     "en": "field",
-    "tr": "alan, saha"
+    "tr": "alan, saha",
+    "ex": "The players are running on the football [field].",
+    "exTr": "Oyuncular futbol sahasında koşuyor.",
+    "dis": [
+     "horizon",
+     "newspaper",
+     "story"
+    ]
    },
    {
     "id": "1-46",
     "en": "folk",
-    "tr": "halk müziği"
+    "tr": "halk müziği",
+    "ex": "My grandma loves [folk] music, especially old Turkish songs.",
+    "exTr": "Büyükannem halk müziğini, özellikle de eski Türk şarkılarını sever.",
+    "dis": [
+     "rap",
+     "hip hop",
+     "heavy metal"
+    ]
    },
    {
     "id": "1-47",
     "en": "folk",
-    "tr": "insanlar, halk"
+    "tr": "insanlar, halk",
+    "ex": "The city festival was full of [folk] from different towns.",
+    "exTr": "Şehir festivali farklı kasabalardan gelen insanlarla doluydu.",
+    "dis": [
+     "cars",
+     "sneakers",
+     "newspapers"
+    ]
    },
    {
     "id": "1-48",
     "en": "follow the fashion",
-    "tr": "modayı takip etmek"
+    "tr": "modayı takip etmek",
+    "ex": "She [follows the fashion] and always wears trendy clothes.",
+    "exTr": "Modayı takip eder ve her zaman modaya uygun giyinir.",
+    "dis": [
+     "goes fishing",
+     "walks the dog",
+     "plays chess"
+    ]
    },
    {
     "id": "1-49",
     "en": "form",
-    "tr": "kurmak"
+    "tr": "kurmak",
+    "ex": "My friends and I want to [form] a rock band.",
+    "exTr": "Arkadaşlarım ve ben bir rock grubu kurmak istiyoruz.",
+    "dis": [
+     "break",
+     "hate",
+     "lose"
+    ]
    },
    {
     "id": "1-50",
     "en": "free time",
-    "tr": "boş zaman"
+    "tr": "boş zaman",
+    "ex": "In my [free time], I read comics and play games.",
+    "exTr": "Boş zamanımda çizgi roman okur ve oyun oynarım.",
+    "dis": [
+     "exam",
+     "homework",
+     "lesson"
+    ]
    },
    {
     "id": "1-51",
     "en": "get tired",
-    "tr": "yorulmak"
+    "tr": "yorulmak",
+    "ex": "I always [get tired] after a long football match.",
+    "exTr": "Uzun bir futbol maçından sonra hep yorulurum.",
+    "dis": [
+     "get younger",
+     "get shorter",
+     "get cheaper"
+    ]
    },
    {
     "id": "1-52",
     "en": "go camping",
-    "tr": "kampa gitmek"
+    "tr": "kampa gitmek",
+    "ex": "We take a tent when we [go camping] in the forest.",
+    "exTr": "Ormanda kampa gittiğimizde yanımıza çadır alırız.",
+    "dis": [
+     "go shopping",
+     "go to the cinema",
+     "go online"
+    ]
    },
    {
     "id": "1-53",
     "en": "go fishing",
-    "tr": "balığa gitmek"
+    "tr": "balığa gitmek",
+    "ex": "My uncle takes his rod and [goes fishing] at the lake.",
+    "exTr": "Amcam oltasını alıp gölde balığa gider.",
+    "dis": [
+     "goes shopping",
+     "goes online",
+     "goes to a concert"
+    ]
    },
    {
     "id": "1-54",
     "en": "go hiking",
-    "tr": "kır yürüyüşüne gitmek"
+    "tr": "kır yürüyüşüne gitmek",
+    "ex": "We put on our boots and [go hiking] in the mountains.",
+    "exTr": "Botlarımızı giyip dağlarda doğa yürüyüşüne çıkarız.",
+    "dis": [
+     "go online",
+     "go shopping",
+     "go to the cinema"
+    ]
    },
    {
     "id": "1-55",
     "en": "go online",
-    "tr": "internete girmek"
+    "tr": "internete girmek",
+    "ex": "I [go online] to check my e-mails.",
+    "exTr": "E-postalarımı kontrol etmek için internete girerim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "go camping"
+    ]
    },
    {
     "id": "1-56",
     "en": "go out",
-    "tr": "dışarı çıkmak"
+    "tr": "dışarı çıkmak",
+    "ex": "It's a sunny day, so let's [go out] and play.",
+    "exTr": "Güneşli bir gün, hadi dışarı çıkıp oynayalım.",
+    "dis": [
+     "stay in bed",
+     "watch TV",
+     "sleep"
+    ]
    },
    {
     "id": "1-57",
     "en": "go shopping",
-    "tr": "alışverişe gitmek"
+    "tr": "alışverişe gitmek",
+    "ex": "I need new jeans, so I'm going to [go shopping].",
+    "exTr": "Yeni bir kot pantolona ihtiyacım var, bu yüzden alışverişe gideceğim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "go camping"
+    ]
    },
    {
     "id": "1-58",
     "en": "go to a concert",
-    "tr": "konsere gitmek"
+    "tr": "konsere gitmek",
+    "ex": "My favourite singer is in town, so I will [go to a concert].",
+    "exTr": "En sevdiğim şarkıcı şehirde, bu yüzden bir konsere gideceğim.",
+    "dis": [
+     "go fishing",
+     "go camping",
+     "do the shopping"
+    ]
    },
    {
     "id": "1-59",
     "en": "go to the cinema",
-    "tr": "sinemaya gitmek"
+    "tr": "sinemaya gitmek",
+    "ex": "Let's buy popcorn and [go to the cinema] tonight.",
+    "exTr": "Hadi patlamış mısır alıp bu akşam sinemaya gidelim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "do exercise"
+    ]
    },
    {
     "id": "1-60",
     "en": "guitarist",
-    "tr": "gitarist"
+    "tr": "gitarist",
+    "ex": "The [guitarist] played an amazing solo on his guitar.",
+    "exTr": "Gitarist gitarında harika bir solo çaldı.",
+    "dis": [
+     "drummer",
+     "vocalist",
+     "violinist"
+    ]
    },
    {
     "id": "1-61",
     "en": "gym",
-    "tr": "spor salonu"
+    "tr": "spor salonu",
+    "ex": "My brother lifts weights at the [gym] after school.",
+    "exTr": "Ağabeyim okuldan sonra spor salonunda ağırlık kaldırır.",
+    "dis": [
+     "library",
+     "newspaper",
+     "cinema"
+    ]
    },
    {
     "id": "1-62",
     "en": "hang around",
-    "tr": "aylak aylak dolaşmak"
+    "tr": "aylak aylak dolaşmak",
+    "ex": "On holidays, we just [hang around] the town and do nothing special.",
+    "exTr": "Tatillerde sadece kasabada aylak aylak dolaşır, özel bir şey yapmayız.",
+    "dis": [
+     "work hard",
+     "study hard",
+     "train hard"
+    ]
    },
    {
     "id": "1-63",
     "en": "hang out with friends",
-    "tr": "arkadaşlarla takılmak"
+    "tr": "arkadaşlarla takılmak",
+    "ex": "At weekends, I [hang out with friends] at the mall.",
+    "exTr": "Hafta sonları alışveriş merkezinde arkadaşlarımla takılırım.",
+    "dis": [
+     "do my homework",
+     "go fishing",
+     "read a newspaper"
+    ]
    },
    {
     "id": "1-64",
     "en": "hate",
-    "tr": "nefret etmek"
+    "tr": "nefret etmek",
+    "ex": "I [hate] waking up early; it's my least favourite thing.",
+    "exTr": "Erken kalkmaktan nefret ederim; en sevmediğim şey bu.",
+    "dis": [
+     "love",
+     "enjoy",
+     "prefer"
+    ]
    },
    {
     "id": "1-65",
     "en": "have a rest / rest",
-    "tr": "dinlenmek"
+    "tr": "dinlenmek",
+    "ex": "I'm very tired, so I need to [have a rest].",
+    "exTr": "Çok yorgunum, bu yüzden dinlenmem gerekiyor.",
+    "dis": [
+     "work out",
+     "run fast",
+     "go hiking"
+    ]
    },
    {
     "id": "1-66",
     "en": "have training / train / work out",
-    "tr": "antrenman yapmak"
+    "tr": "antrenman yapmak",
+    "ex": "The team [has training] three times a week before the match.",
+    "exTr": "Takım maçtan önce haftada üç kez antrenman yapar.",
+    "dis": [
+     "has a rest",
+     "watches TV",
+     "goes shopping"
+    ]
    },
    {
     "id": "1-67",
     "en": "healthy",
-    "tr": "sağlıklı"
+    "tr": "sağlıklı",
+    "ex": "Eating fruit and vegetables keeps you [healthy].",
+    "exTr": "Meyve ve sebze yemek seni sağlıklı tutar.",
+    "dis": [
+     "tired",
+     "ill",
+     "lazy"
+    ]
    },
    {
     "id": "1-68",
     "en": "heavy metal",
-    "tr": "heavy metal müzik"
+    "tr": "heavy metal müzik",
+    "ex": "[Heavy metal] music is very loud, with heavy drums and guitars.",
+    "exTr": "Heavy metal müzik ağır davul ve gitarlarla çok yüksek seslidir.",
+    "dis": [
+     "Classical",
+     "Folk",
+     "Jazz"
+    ]
    },
    {
     "id": "1-69",
     "en": "hip hop",
-    "tr": "hip hop müzik"
+    "tr": "hip hop müzik",
+    "ex": "He wears big T-shirts and sings [hip hop] songs.",
+    "exTr": "Bol tişörtler giyer ve hip hop şarkıları söyler.",
+    "dis": [
+     "classical",
+     "folk",
+     "opera"
+    ]
    },
    {
     "id": "1-70",
     "en": "historical",
-    "tr": "tarihi, tarih çalışmalarına ait"
+    "tr": "tarihi, tarih çalışmalarına ait",
+    "ex": "We visited a [historical] castle that is 800 years old.",
+    "exTr": "800 yıllık tarihi bir kaleyi ziyaret ettik.",
+    "dis": [
+     "modern",
+     "new",
+     "trendy"
+    ]
    },
    {
     "id": "1-71",
     "en": "horizon",
-    "tr": "ufuk"
+    "tr": "ufuk",
+    "ex": "We watched the sun go down below the [horizon].",
+    "exTr": "Güneşin ufkun altında batışını izledik.",
+    "dis": [
+     "newspaper",
+     "sneakers",
+     "gym"
+    ]
    },
    {
     "id": "1-72",
     "en": "impressive",
-    "tr": "etkileyici"
+    "tr": "etkileyici",
+    "ex": "His guitar performance was very [impressive].",
+    "exTr": "Onun gitar performansı çok etkileyiciydi.",
+    "dis": [
+     "boring",
+     "ridiculous",
+     "unbearable"
+    ]
    },
    {
     "id": "1-73",
     "en": "in the afternoon",
-    "tr": "öğleden sonra"
+    "tr": "öğleden sonra",
+    "ex": "I have lunch at 1 o'clock [in the afternoon].",
+    "exTr": "Öğle yemeğimi öğleden sonra saat birde yerim.",
+    "dis": [
+     "at night",
+     "in the morning",
+     "at midnight"
+    ]
    },
    {
     "id": "1-74",
     "en": "in the evening",
-    "tr": "akşam"
+    "tr": "akşam",
+    "ex": "We have dinner together [in the evening].",
+    "exTr": "Akşam birlikte akşam yemeği yeriz.",
+    "dis": [
+     "in the morning",
+     "at noon",
+     "at dawn"
+    ]
    },
    {
     "id": "1-75",
     "en": "in the morning",
-    "tr": "sabah"
+    "tr": "sabah",
+    "ex": "I wake up at seven [in the morning].",
+    "exTr": "Sabah yedide uyanırım.",
+    "dis": [
+     "at night",
+     "in the evening",
+     "at midnight"
+    ]
    },
    {
     "id": "1-76",
     "en": "indoor",
-    "tr": "kapalı alanlarda yapılan"
+    "tr": "kapalı alanlarda yapılan",
+    "ex": "Table tennis is an [indoor] sport, so we play it inside.",
+    "exTr": "Masa tenisi kapalı alanda yapılan bir spordur, bu yüzden onu içeride oynarız.",
+    "dis": [
+     "outdoor",
+     "dangerous",
+     "national"
+    ]
    },
    {
     "id": "1-77",
     "en": "interest",
-    "tr": "ilgisini çekmek"
+    "tr": "ilgisini çekmek",
+    "ex": "Science fiction films [interest] me a lot.",
+    "exTr": "Bilim kurgu filmleri çok ilgimi çeker.",
+    "dis": [
+     "bore",
+     "tire",
+     "annoy"
+    ]
    },
    {
     "id": "1-78",
     "en": "interesting",
-    "tr": "ilgi çekici"
+    "tr": "ilgi çekici",
+    "ex": "The museum was so [interesting] that we stayed for hours.",
+    "exTr": "Müze o kadar ilgi çekiciydi ki saatlerce kaldık.",
+    "dis": [
+     "boring",
+     "unbearable",
+     "terrible"
+    ]
    },
    {
     "id": "1-79",
     "en": "jazz",
-    "tr": "caz"
+    "tr": "caz",
+    "ex": "My dad loves [jazz] and listens to saxophone music.",
+    "exTr": "Babam cazı sever ve saksafon müziği dinler.",
+    "dis": [
+     "heavy metal",
+     "rap",
+     "hip hop"
+    ]
    },
    {
     "id": "1-80",
     "en": "latest",
-    "tr": "en son, en yeni"
+    "tr": "en son, en yeni",
+    "ex": "I always buy the [latest] phone when it comes out.",
+    "exTr": "En yeni telefon çıkınca her zaman onu alırım.",
+    "dis": [
+     "oldest",
+     "cheapest",
+     "slowest"
+    ]
    },
    {
     "id": "1-81",
     "en": "like / enjoy",
-    "tr": "hoşlanmak, sevmek"
+    "tr": "hoşlanmak, sevmek",
+    "ex": "I [enjoy] reading books in my free time.",
+    "exTr": "Boş zamanımda kitap okumaktan hoşlanırım.",
+    "dis": [
+     "hate",
+     "dislike",
+     "can't stand"
+    ]
    },
    {
     "id": "1-82",
     "en": "listen to music",
-    "tr": "müzik dinlemek"
+    "tr": "müzik dinlemek",
+    "ex": "I [listen to music] with my headphones on the bus.",
+    "exTr": "Otobüste kulaklığımla müzik dinlerim.",
+    "dis": [
+     "play chess",
+     "go fishing",
+     "read a newspaper"
+    ]
    },
    {
     "id": "1-83",
     "en": "loud",
-    "tr": "gürültülü, yüksek sesli"
+    "tr": "gürültülü, yüksek sesli",
+    "ex": "Please turn down the TV; it's too [loud].",
+    "exTr": "Lütfen televizyonun sesini kıs; çok yüksek.",
+    "dis": [
+     "quiet",
+     "cheap",
+     "easy"
+    ]
    },
    {
     "id": "1-84",
     "en": "love",
-    "tr": "sevmek"
+    "tr": "sevmek",
+    "ex": "I [love] cats; they are my favourite animals.",
+    "exTr": "Kedileri severim; en sevdiğim hayvanlardır.",
+    "dis": [
+     "hate",
+     "dislike",
+     "can't stand"
+    ]
    },
    {
     "id": "1-85",
     "en": "music band",
-    "tr": "müzik grubu"
+    "tr": "müzik grubu",
+    "ex": "Our [music band] has a singer, a guitarist and a drummer.",
+    "exTr": "Müzik grubumuzda bir şarkıcı, bir gitarist ve bir baterist var.",
+    "dis": [
+     "sport club",
+     "newspaper",
+     "quiz show"
+    ]
    },
    {
     "id": "1-86",
     "en": "national",
-    "tr": "milli"
+    "tr": "milli",
+    "ex": "Football is our [national] sport, and everyone loves it.",
+    "exTr": "Futbol bizim milli sporumuz ve herkes onu çok seviyor.",
+    "dis": [
+     "indoor",
+     "boring",
+     "cheap"
+    ]
    },
    {
     "id": "1-87",
     "en": "nature",
-    "tr": "doğa"
+    "tr": "doğa",
+    "ex": "I love walking in forests and being in [nature].",
+    "exTr": "Ormanlarda yürümeyi ve doğada olmayı severim.",
+    "dis": [
+     "traffic",
+     "the gym",
+     "the mall"
+    ]
    },
    {
     "id": "1-88",
     "en": "never",
-    "tr": "hiçbir zaman, asla"
+    "tr": "hiçbir zaman, asla",
+    "ex": "I [never] eat meat because I am a vegetarian.",
+    "exTr": "Vejetaryen olduğum için asla et yemem.",
+    "dis": [
+     "always",
+     "usually",
+     "often"
+    ]
    },
    {
     "id": "1-89",
     "en": "newspaper",
-    "tr": "gazete"
+    "tr": "gazete",
+    "ex": "My grandpa reads the [newspaper] every morning.",
+    "exTr": "Dedem her sabah gazete okur.",
+    "dis": [
+     "horizon",
+     "sneakers",
+     "voice"
+    ]
    },
    {
     "id": "1-90",
     "en": "often",
-    "tr": "sık sık"
+    "tr": "sık sık",
+    "ex": "I [often] go swimming because I love water.",
+    "exTr": "Suyu sevdiğim için sık sık yüzmeye giderim.",
+    "dis": [
+     "never",
+     "rarely",
+     "seldom"
+    ]
    },
    {
     "id": "1-91",
     "en": "on / at weekends",
-    "tr": "hafta sonları"
+    "tr": "hafta sonları",
+    "ex": "I don't go to school [at weekends].",
+    "exTr": "Hafta sonları okula gitmem.",
+    "dis": [
+     "on weekdays",
+     "on Mondays",
+     "every day"
+    ]
    },
    {
     "id": "1-92",
     "en": "on Mondays",
-    "tr": "Pazartesi günleri"
+    "tr": "Pazartesi günleri",
+    "ex": "I have a piano lesson [on Mondays].",
+    "exTr": "Pazartesi günleri piyano dersim var.",
+    "dis": [
+     "at night",
+     "in June",
+     "at weekends"
+    ]
    },
    {
     "id": "1-93",
     "en": "on weekdays",
-    "tr": "hafta içinde"
+    "tr": "hafta içinde",
+    "ex": "I get up early [on weekdays] because I go to school.",
+    "exTr": "Hafta içinde okula gittiğim için erken kalkarım.",
+    "dis": [
+     "at weekends",
+     "on holidays",
+     "on Sundays"
+    ]
    },
    {
     "id": "1-94",
     "en": "once a day",
-    "tr": "günde bir kez"
+    "tr": "günde bir kez",
+    "ex": "You should take this medicine [once a day].",
+    "exTr": "Bu ilacı günde bir kez almalısın.",
+    "dis": [
+     "once a year",
+     "once a decade",
+     "once a century"
+    ]
    },
    {
     "id": "1-95",
     "en": "outdoor",
-    "tr": "dışarıda yapılan"
+    "tr": "dışarıda yapılan",
+    "ex": "Hiking is an [outdoor] activity.",
+    "exTr": "Doğa yürüyüşü açık havada yapılan bir etkinliktir.",
+    "dis": [
+     "indoor",
+     "dangerous",
+     "expensive"
+    ]
    },
    {
     "id": "1-96",
     "en": "patriot",
-    "tr": "vatansever / yurtsever kimse"
+    "tr": "vatansever / yurtsever kimse",
+    "ex": "A [patriot] loves his or her country very much.",
+    "exTr": "Vatansever biri ülkesini çok sever.",
+    "dis": [
+     "snob",
+     "drummer",
+     "adult"
+    ]
    },
    {
     "id": "1-97",
     "en": "play basketball",
-    "tr": "basketbol oynamak"
+    "tr": "basketbol oynamak",
+    "ex": "He is very tall, so he loves to [play basketball].",
+    "exTr": "Çok uzun boyludur, bu yüzden basketbol oynamayı sever.",
+    "dis": [
+     "play chess",
+     "read a book",
+     "watch TV"
+    ]
    },
    {
     "id": "1-98",
     "en": "play chess",
-    "tr": "satranç oynamak"
+    "tr": "satranç oynamak",
+    "ex": "My grandpa and I [play chess] in the evenings.",
+    "exTr": "Dedem ve ben akşamları satranç oynarız.",
+    "dis": [
+     "go hiking",
+     "swim",
+     "go fishing"
+    ]
    },
    {
     "id": "1-99",
     "en": "play computer games",
-    "tr": "bilgisayar oyunu oynamak"
+    "tr": "bilgisayar oyunu oynamak",
+    "ex": "My brother [plays computer games] in his room all evening.",
+    "exTr": "Kardeşim bütün akşam odasında bilgisayar oyunları oynar.",
+    "dis": [
+     "goes fishing",
+     "goes hiking",
+     "swims"
+    ]
    },
    {
     "id": "1-100",
     "en": "pop",
-    "tr": "pop müzik"
+    "tr": "pop müzik",
+    "ex": "I listen to [pop] music because the songs are catchy.",
+    "exTr": "Pop müzik dinlerim çünkü şarkılar akılda kalıcıdır.",
+    "dis": [
+     "national",
+     "documentary",
+     "historical"
+    ]
    },
    {
     "id": "1-101",
     "en": "popular",
-    "tr": "çok beğenilen, popüler"
+    "tr": "çok beğenilen, popüler",
+    "ex": "This song is very [popular]; everyone is singing it.",
+    "exTr": "Bu şarkı çok popüler; herkes onu söylüyor.",
+    "dis": [
+     "boring",
+     "unbearable",
+     "ridiculous"
+    ]
    },
    {
     "id": "1-102",
     "en": "prefer",
-    "tr": "tercih etmek"
+    "tr": "tercih etmek",
+    "ex": "I [prefer] tea to coffee.",
+    "exTr": "Çayı kahveye tercih ederim.",
+    "dis": [
+     "hate",
+     "dislike",
+     "forget"
+    ]
    },
    {
     "id": "1-103",
     "en": "quiz show",
-    "tr": "yarışma programı"
+    "tr": "yarışma programı",
+    "ex": "In this [quiz show], people answer questions and win money.",
+    "exTr": "Bu yarışma programında insanlar soruları cevaplayıp para kazanır.",
+    "dis": [
+     "documentary",
+     "soap opera",
+     "newspaper"
+    ]
    },
    {
     "id": "1-104",
     "en": "rap",
-    "tr": "rap"
+    "tr": "rap",
+    "ex": "He writes [rap] songs and sings them very fast.",
+    "exTr": "Rap şarkılar yazar ve onları çok hızlı söyler.",
+    "dis": [
+     "classical",
+     "folk",
+     "jazz"
+    ]
    },
    {
     "id": "1-105",
     "en": "rarely / seldom",
-    "tr": "nadiren"
+    "tr": "nadiren",
+    "ex": "I [rarely] eat fast food; maybe once a year.",
+    "exTr": "Nadiren fast food yerim; belki yılda bir kez.",
+    "dis": [
+     "always",
+     "usually",
+     "often"
+    ]
    },
    {
     "id": "1-106",
     "en": "reach",
-    "tr": "ulaşmak"
+    "tr": "ulaşmak",
+    "ex": "We walked for two hours to [reach] the top of the hill.",
+    "exTr": "Tepenin zirvesine ulaşmak için iki saat yürüdük.",
+    "dis": [
+     "leave",
+     "forget",
+     "lose"
+    ]
    },
    {
     "id": "1-107",
     "en": "read a book",
-    "tr": "kitap okumak"
+    "tr": "kitap okumak",
+    "ex": "I [read a book] before I go to sleep.",
+    "exTr": "Uyumadan önce kitap okurum.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "play basketball"
+    ]
    },
    {
     "id": "1-108",
     "en": "read a newspaper",
-    "tr": "gazete okumak"
+    "tr": "gazete okumak",
+    "ex": "My dad [reads a newspaper] to learn the news every morning.",
+    "exTr": "Babam her sabah haberleri öğrenmek için gazete okur.",
+    "dis": [
+     "plays chess",
+     "goes fishing",
+     "goes hiking"
+    ]
    },
    {
     "id": "1-109",
     "en": "recommend",
-    "tr": "önermek"
+    "tr": "önermek",
+    "ex": "I [recommend] this film; it's great!",
+    "exTr": "Bu filmi tavsiye ederim; harika!",
+    "dis": [
+     "hate",
+     "dislike",
+     "refuse"
+    ]
    },
    {
     "id": "1-110",
     "en": "regularly",
-    "tr": "düzenli olarak"
+    "tr": "düzenli olarak",
+    "ex": "I [regularly] go to the gym, three times a week.",
+    "exTr": "Düzenli olarak, haftada üç kez spor salonuna giderim.",
+    "dis": [
+     "never",
+     "rarely",
+     "seldom"
+    ]
    },
    {
     "id": "1-111",
     "en": "relaxing",
-    "tr": "rahatlatıcı"
+    "tr": "rahatlatıcı",
+    "ex": "Listening to soft music before sleep is very [relaxing].",
+    "exTr": "Uyumadan önce yumuşak müzik dinlemek çok rahatlatıcıdır.",
+    "dis": [
+     "stressful",
+     "unbearable",
+     "loud"
+    ]
    },
    {
     "id": "1-112",
     "en": "ridiculous",
-    "tr": "komik, gülünç"
+    "tr": "komik, gülünç",
+    "ex": "He wore a funny hat and looked [ridiculous].",
+    "exTr": "Komik bir şapka taktı ve gülünç göründü.",
+    "dis": [
+     "serious",
+     "smart",
+     "solemn"
+    ]
    },
    {
     "id": "1-113",
     "en": "rock",
-    "tr": "rock müzik"
+    "tr": "rock müzik",
+    "ex": "He plays the electric guitar in a [rock] band.",
+    "exTr": "Bir rock grubunda elektro gitar çalar.",
+    "dis": [
+     "classical",
+     "folk",
+     "national"
+    ]
    },
    {
     "id": "1-114",
     "en": "romance",
-    "tr": "aşk romanı"
+    "tr": "aşk romanı",
+    "ex": "She cries when she reads [romance] novels about love.",
+    "exTr": "Aşk hakkındaki romantik romanları okurken ağlar.",
+    "dis": [
+     "detective",
+     "science fiction",
+     "historical"
+    ]
    },
    {
     "id": "1-115",
     "en": "science fiction",
-    "tr": "bilim kurgu"
+    "tr": "bilim kurgu",
+    "ex": "I love [science fiction] films about robots and space.",
+    "exTr": "Robotlar ve uzay hakkındaki bilim kurgu filmlerini severim.",
+    "dis": [
+     "romance",
+     "historical",
+     "biographical"
+    ]
    },
    {
     "id": "1-116",
     "en": "scuba diving",
-    "tr": "tüplü dalış"
+    "tr": "tüplü dalış",
+    "ex": "You need special breathing equipment for [scuba diving].",
+    "exTr": "Tüplü dalış için özel solunum ekipmanına ihtiyacın var.",
+    "dis": [
+     "cycling",
+     "chess",
+     "hiking"
+    ]
    },
    {
     "id": "1-117",
     "en": "sing a song",
-    "tr": "şarkı söylemek"
+    "tr": "şarkı söylemek",
+    "ex": "She has a beautiful voice, so let's ask her to [sing a song].",
+    "exTr": "Güzel bir sesi var, hadi ondan şarkı söylemesini isteyelim.",
+    "dis": [
+     "play chess",
+     "read a newspaper",
+     "go fishing"
+    ]
    },
    {
     "id": "1-118",
     "en": "smart",
-    "tr": "şık"
+    "tr": "şık",
+    "ex": "He wears a suit and looks very [smart] at the wedding.",
+    "exTr": "Düğünde takım elbise giyer ve çok şık görünür.",
+    "dis": [
+     "casual",
+     "ridiculous",
+     "dirty"
+    ]
    },
    {
     "id": "1-119",
     "en": "sneakers",
-    "tr": "spor ayakkabı"
+    "tr": "spor ayakkabı",
+    "ex": "I wear my [sneakers] when I go running.",
+    "exTr": "Koşuya giderken spor ayakkabılarımı giyerim.",
+    "dis": [
+     "sunglasses",
+     "gloves",
+     "scarves"
+    ]
    },
    {
     "id": "1-120",
     "en": "snob",
-    "tr": "kendini beğenmiş"
+    "tr": "kendini beğenmiş",
+    "ex": "He is a [snob]; he thinks he is better than everyone.",
+    "exTr": "Kendini beğenmiş biridir; herkesten daha iyi olduğunu düşünür.",
+    "dis": [
+     "patriot",
+     "drummer",
+     "teenager"
+    ]
    },
    {
     "id": "1-121",
     "en": "soap opera",
-    "tr": "pembe dizi"
+    "tr": "pembe dizi",
+    "ex": "My grandma watches a [soap opera] on TV every afternoon.",
+    "exTr": "Büyükannem her öğleden sonra televizyonda pembe dizi izler.",
+    "dis": [
+     "newspaper",
+     "horizon",
+     "sneakers"
+    ]
    },
    {
     "id": "1-122",
     "en": "sometimes",
-    "tr": "bazen"
+    "tr": "bazen",
+    "ex": "I'm not a big fan of pizza, but I [sometimes] eat it with friends.",
+    "exTr": "Pizzanın büyük bir hayranı değilim ama bazen arkadaşlarımla yerim.",
+    "dis": [
+     "always",
+     "every day",
+     "never"
+    ]
    },
    {
     "id": "1-123",
     "en": "sport club",
-    "tr": "spor kulübü"
+    "tr": "spor kulübü",
+    "ex": "I joined a [sport club] to learn tennis.",
+    "exTr": "Tenis öğrenmek için bir spor kulübüne katıldım.",
+    "dis": [
+     "newspaper",
+     "soap opera",
+     "library"
+    ]
    },
    {
     "id": "1-124",
     "en": "story",
-    "tr": "hikaye"
+    "tr": "hikaye",
+    "ex": "My grandma tells me a [story] before I sleep.",
+    "exTr": "Büyükannem uyumadan önce bana bir hikâye anlatır.",
+    "dis": [
+     "newspaper",
+     "horizon",
+     "gym"
+    ]
    },
    {
     "id": "1-125",
     "en": "surf the Internet",
-    "tr": "internette gezinmek"
+    "tr": "internette gezinmek",
+    "ex": "I [surf the Internet] to find information for my homework.",
+    "exTr": "Ödevim için bilgi bulmak amacıyla internette gezinirim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "walk the dog"
+    ]
    },
    {
     "id": "1-126",
     "en": "swim",
-    "tr": "yüzmek"
+    "tr": "yüzmek",
+    "ex": "I go to the pool to [swim] every Saturday.",
+    "exTr": "Her cumartesi yüzmek için havuza giderim.",
+    "dis": [
+     "dance",
+     "draw",
+     "sing"
+    ]
    },
    {
     "id": "1-127",
     "en": "teenager",
-    "tr": "13-19 yaş arası kimse"
+    "tr": "13-19 yaş arası kimse",
+    "ex": "My sister is fifteen, so she is a [teenager].",
+    "exTr": "Kız kardeşim on beş yaşında, yani bir genç.",
+    "dis": [
+     "baby",
+     "toddler",
+     "adult"
+    ]
    },
    {
     "id": "1-128",
     "en": "terrific",
-    "tr": "müthiş, çok güzel"
+    "tr": "müthiş, çok güzel",
+    "ex": "The concert was [terrific]! I loved every minute of it.",
+    "exTr": "Konser müthişti! Her dakikasına bayıldım.",
+    "dis": [
+     "unbearable",
+     "boring",
+     "terrible"
+    ]
    },
    {
     "id": "1-129",
     "en": "text",
-    "tr": "cep telefonundan mesaj yazmak"
+    "tr": "cep telefonundan mesaj yazmak",
+    "ex": "I always [text] my mom when I arrive at school.",
+    "exTr": "Okula vardığımda anneme her zaman mesaj atarım.",
+    "dis": [
+     "swim",
+     "draw",
+     "dance"
+    ]
    },
    {
     "id": "1-130",
     "en": "three times a month",
-    "tr": "ayda üç kez"
+    "tr": "ayda üç kez",
+    "ex": "We go to the cinema [three times a month], about once every ten days.",
+    "exTr": "Ayda üç kez, yaklaşık on günde bir sinemaya gideriz.",
+    "dis": [
+     "once a year",
+     "twice a year",
+     "every hour"
+    ]
    },
    {
     "id": "1-131",
     "en": "train",
-    "tr": "antrenman yapmak"
+    "tr": "antrenman yapmak",
+    "ex": "Football players [train] hard before an important match.",
+    "exTr": "Futbolcular önemli bir maçtan önce çok çalışarak antrenman yapar.",
+    "dis": [
+     "sleep",
+     "rest",
+     "relax"
+    ]
    },
    {
     "id": "1-132",
     "en": "trendy / fashionable",
-    "tr": "modaya uygun"
+    "tr": "modaya uygun",
+    "ex": "She always wears [trendy] clothes from new shops.",
+    "exTr": "Her zaman yeni mağazalardan modaya uygun kıyafetler giyer.",
+    "dis": [
+     "old-fashioned",
+     "dirty",
+     "boring"
+    ]
    },
    {
     "id": "1-133",
     "en": "twice a week",
-    "tr": "haftada iki kez"
+    "tr": "haftada iki kez",
+    "ex": "I have English lessons [twice a week], on Mondays and Thursdays.",
+    "exTr": "Haftada iki kez, pazartesi ve perşembe günleri İngilizce dersim var.",
+    "dis": [
+     "once a year",
+     "every hour",
+     "three times a day"
+    ]
    },
    {
     "id": "1-134",
     "en": "unbearable",
-    "tr": "katlanılmaz, çekilmez"
+    "tr": "katlanılmaz, çekilmez",
+    "ex": "The noise from the street was [unbearable], so I closed the window.",
+    "exTr": "Sokaktan gelen gürültü dayanılmazdı, bu yüzden pencereyi kapattım.",
+    "dis": [
+     "relaxing",
+     "wonderful",
+     "quiet"
+    ]
    },
    {
     "id": "1-135",
     "en": "until",
-    "tr": "-e kadar"
+    "tr": "-e kadar",
+    "ex": "I studied [until] midnight for the exam.",
+    "exTr": "Sınav için gece yarısına kadar çalıştım.",
+    "dis": [
+     "before",
+     "since",
+     "ago"
+    ]
    },
    {
     "id": "1-136",
     "en": "usually",
-    "tr": "genellikle"
+    "tr": "genellikle",
+    "ex": "I [usually] walk to school, but sometimes I take the bus.",
+    "exTr": "Okula genellikle yürürüm ama bazen otobüse binerim.",
+    "dis": [
+     "never",
+     "rarely",
+     "seldom"
+    ]
    },
    {
     "id": "1-137",
     "en": "violin",
-    "tr": "keman"
+    "tr": "keman",
+    "ex": "She plays the [violin] in the school orchestra.",
+    "exTr": "Okul orkestrasında keman çalar.",
+    "dis": [
+     "newspaper",
+     "sneakers",
+     "horizon"
+    ]
    },
    {
     "id": "1-138",
     "en": "vocalist",
-    "tr": "vokalist"
+    "tr": "vokalist",
+    "ex": "The [vocalist] of the band sings beautifully.",
+    "exTr": "Grubun vokalisti çok güzel şarkı söyler.",
+    "dis": [
+     "drummer",
+     "guitarist",
+     "violinist"
+    ]
    },
    {
     "id": "1-139",
     "en": "voice",
-    "tr": "ses"
+    "tr": "ses",
+    "ex": "She has a beautiful [voice] and sings in a choir.",
+    "exTr": "Çok güzel bir sesi var ve bir koroda şarkı söylüyor.",
+    "dis": [
+     "horizon",
+     "field",
+     "newspaper"
+    ]
    },
    {
     "id": "1-140",
     "en": "walk the dog",
-    "tr": "köpeği yürüyüşe götürmek"
+    "tr": "köpeği yürüyüşe götürmek",
+    "ex": "Every evening, I [walk the dog] in the park.",
+    "exTr": "Her akşam köpeği parkta yürüyüşe çıkarırım.",
+    "dis": [
+     "read a newspaper",
+     "play chess",
+     "watch TV"
+    ]
    },
    {
     "id": "1-141",
     "en": "watch TV",
-    "tr": "televizyon seyretmek"
+    "tr": "televizyon seyretmek",
+    "ex": "I [watch TV] on the sofa after dinner.",
+    "exTr": "Akşam yemeğinden sonra kanepede televizyon izlerim.",
+    "dis": [
+     "go fishing",
+     "go hiking",
+     "swim"
+    ]
    },
    {
     "id": "1-142",
     "en": "wonderful",
-    "tr": "harika, muhteşem"
+    "tr": "harika, muhteşem",
+    "ex": "We had a [wonderful] holiday by the sea.",
+    "exTr": "Deniz kenarında harika bir tatil geçirdik.",
+    "dis": [
+     "terrible",
+     "boring",
+     "unbearable"
+    ]
    },
    {
     "id": "1-143",
     "en": "write a blog",
-    "tr": "bloga yazı eklemek"
+    "tr": "bloga yazı eklemek",
+    "ex": "I [write a blog] about my travels and share photos.",
+    "exTr": "Gezilerim hakkında blog yazar ve fotoğraf paylaşırım.",
+    "dis": [
+     "play chess",
+     "go fishing",
+     "walk the dog"
+    ]
    }
   ],
   [
