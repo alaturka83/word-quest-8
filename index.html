@@ -263,6 +263,71 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
  #app.r-game .opt{padding:18px 20px}
  #app.r-game .tfb{padding:40px 10px;font-size:26px}
 }
+
+.ucnt{display:none}
+.linkbtn{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800}
+.sect .sp{flex:1}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ucheck{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14);text-align:left;transition:.15s}
+.ucheck .uem{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none}
+.ucheck .ut{flex:1;min-width:0;display:flex;flex-direction:column}
+.ucheck .ut small{font-size:10px;font-weight:800;opacity:.75;letter-spacing:.04em}
+.ucheck .ut b{font-size:13px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucheck .ck{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.ucheck.on{background:#fff;color:var(--ink);border-color:#a78bfa}
+.ucheck.on .ut small{color:var(--mut);opacity:1}
+.ucheck.on .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.ucheck:active{transform:scale(.97)}
+.selinfo{margin-top:10px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center}
+@media(min-width:1000px){
+ #app.r-home,#app.r-unit,#app.r-mix{max-width:1640px!important}
+ .r-home .split,.r-unit .split{min-height:calc(100vh - 120px);grid-template-columns:400px 1fr}
+ .r-home .split>aside{display:flex;flex-direction:column;height:calc(100vh - 120px)}
+ .r-home .split>aside .quick{flex:1;grid-auto-rows:1fr}
+ .r-home .split>aside .qbtn{font-size:18px;padding:18px}
+ .r-home .split>aside .qbtn span{font-size:34px}
+ .r-home .split>aside .qbtn small{font-size:13px}
+ .r-home .split>main{display:flex;flex-direction:column;height:calc(100vh - 120px)}
+ .r-home .units{flex:1;grid-auto-rows:1fr;gap:16px}
+ .r-home .unit{min-height:0;padding:18px;border-radius:24px}
+ .r-home .unit .em{font-size:46px}
+ .r-home .unit .no{font-size:13px;margin-top:10px}
+ .r-home .unit .nm{font-size:22px}
+ .r-home .unit .utr{font-size:15px!important}
+ .r-home .unit .ucnt{display:block;font-size:13px;font-weight:700;opacity:.9;margin:auto 0 10px;background:rgba(0,0,0,.18);padding:5px 10px;border-radius:99px;align-self:flex-start}
+ .r-home .unit .bar{margin-top:0;height:10px}
+ .r-home .unit .pc{font-size:15px;padding:4px 10px;right:14px;top:14px}
+ .r-home .split>main .note{margin-top:10px}
+ .r-unit .split>main{display:flex;flex-direction:column;height:calc(100vh - 120px)}
+ .r-unit .modes{flex:1;grid-auto-rows:1fr;gap:16px}
+ .r-unit .mode{min-height:0;padding:22px;justify-content:center}
+ .r-unit .mode .ic{width:64px;height:64px;font-size:36px;border-radius:18px}
+ .r-unit .mode b{font-size:21px}
+ .r-unit .mode small{font-size:14px}
+ .r-unit .uhead h2{font-size:30px}
+ .mixsplit{grid-template-columns:460px 1fr!important}
+ .r-mix .modes{grid-template-columns:repeat(3,1fr)!important;gap:14px}
+ .r-mix .mode{min-height:150px}
+ .ucheck{padding:10px 12px}.ucheck .uem{width:42px;height:42px;font-size:22px}.ucheck .ut b{font-size:15px}
+}
+
+.dist{display:none}
+@media(min-width:1000px){
+ .r-unit .split>aside{display:flex;flex-direction:column;height:calc(100vh - 120px)}
+ .dist{display:block;flex:1;margin-top:16px;background:rgba(255,255,255,.08);border-radius:22px;padding:18px}
+ .drow{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:10px;margin:12px 0;font-weight:800;font-size:15px}
+ .drow b{text-align:right}.drow .bar{height:12px;background:rgba(255,255,255,.15)}
+ .r-unit .modes,.r-mix .modes{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:1fr}
+ .r-unit .modes>.mode:first-child,.r-mix .modes>.mode:first-child{grid-row:span 2}
+ .r-mix .split{min-height:calc(100vh - 120px)}
+ .r-mix .split>main{display:flex;flex-direction:column;height:calc(100vh - 120px)}
+ .r-mix .modes{flex:1;gap:14px}
+ .r-mix .mode{min-height:0;padding:20px;justify-content:center}
+ .r-mix .mode .ic{width:56px;height:56px;font-size:30px;border-radius:16px}
+ .r-mix .mode b{font-size:19px}.r-mix .mode small{font-size:13px}
+ .r-unit .modes>.mode:first-child .ic,.r-mix .modes>.mode:first-child .ic{width:96px;height:96px;font-size:56px;border-radius:26px}
+ .r-unit .modes>.mode:first-child b,.r-mix .modes>.mode:first-child b{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -412,15 +477,17 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
   <button class="qbtn" style="${grad(["#10b981","#047857"])}" onclick="go('badges')"><span>🏅</span><div>Rozetlerim<small>${Object.keys(S.badges).length}/${BADGES.length} kazanıldı</small></div></button>
  </div>
  </aside><main><div class="sect">📚 Üniteler</div>
- <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div><div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
+ <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div><div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div class="utr" style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="ucnt">${RAW[i].length} kelime · ${learnedCount(i)} öğrenildi</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
  <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p></main></div>`}
 
 function modeTiles(units,from){return `<div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${m.d}</small></div></button>`).join("")}</div>`}
 function renderUnit(u){u=+u;const U=UNITS[u],L=W.filter(w=>w.u===u),p=unitPct(u);
  app.innerHTML=topBar()+`<div class="split"><aside><div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:800;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div></div>
  <div class="stats3"><div><b>${L.length}</b><small>kelime</small></div><div><b>${learnedCount(u)}</b><small>öğrenildi</small></div><div><b>${dueCount([u])}</b><small>tekrar zamanı</small></div><div><b>${p}%</b><small>ilerleme</small></div></div></div>
- <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button></aside><main><div class="sect">🎮 Çalışma Modları</div>${modeTiles([u],["unit",u])}</main></div>`}
+ <button class="next bigbtn" style="background:rgba(255,255,255,.15)" onclick="go('list',${u})">📖 Kelime Listesini Gör</button>${distBox(u)}</aside><main><div class="sect">🎮 Çalışma Modları</div>${modeTiles([u],["unit",u])}</main></div>`}
 
+function distBox(u){const L=W.filter(w=>w.u===u);const g=[["🆕 Yeni",x=>x===0,"#94a3b8"],["🌱 Öğreniliyor",x=>x>=1&&x<=2,"#f59e0b"],["📗 Öğrenildi",x=>x>=3&&x<=4,"#22c55e"],["👑 Usta",x=>x>=5,"#8b5cf6"]];
+ return `<div class="dist"><div class="sect" style="margin:0 0 10px">📊 Kelime Durumu</div>${g.map(([t,f,c])=>{const n=L.filter(w=>f(box(w.id))).length;return `<div class="drow"><span>${t}</span><div class="bar"><i style="width:${Math.round(n/L.length*100)}%;background:${c}"></i></div><b>${n}</b></div>`}).join("")}<p class="note" style="text-align:left;margin-top:10px">Kartlarda "Bildim" dedikçe ve testlerde doğru bildikçe kelimeler üst basamağa çıkar.</p></div>`}
 function lvlBar(id){const b=box(id);return `<div class="lvl5">${[1,2,3,4,5].map(i=>`<i class="${b>=i?"on":""}"></i>`).join("")}</div>`}
 function wordRow(w){return `<div class="li"><button class="sb" onclick="speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")})">🔊</button><div class="w"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${lvlBar(w.id)}</div>`}
 function renderList(u){u=+u;const L=W.filter(w=>w.u===u);app.innerHTML=topBar(`Ünite ${u+1} Kelimeleri`)+`<input class="search" id="q" placeholder="🔍 Kelime ara (İngilizce ya da Türkçe)" oninput="filterList(${u})"><div class="list" id="lst">${L.map(wordRow).join("")}</div>`}
@@ -434,8 +501,11 @@ function renderWrong(){const ids=Object.keys(S.wrong).filter(id=>BYID[id]);
 function renderBadges(){app.innerHTML=topBar("Rozetlerim")+`<div class="badges">${BADGES.map(b=>`<div class="bdg ${S.badges[b.id]?"":"off"}"><div class="e">${b.e}</div><b>${b.t}</b><small>${b.d}</small></div>`).join("")}</div>`}
 
 let mixSel=[0,1,2,3,4,5,6,7,8,9];
-function renderMix(){app.innerHTML=topBar("Karışık Tekrar")+`<div class="sect" style="margin-top:4px">1️⃣ Üniteleri seç</div><div class="pick">${UNITS.map((U,i)=>`<button class="pk ${mixSel.includes(i)?"on":""}" onclick="togMix(${i})">${U.e} ${i+1}. ${U.n}</button>`).join("")}<button class="pk" onclick="mixSel=mixSel.length===10?[]:[0,1,2,3,4,5,6,7,8,9];render()">${mixSel.length===10?"Hiçbiri":"Tümü"}</button></div>
- <div class="sect">2️⃣ Modu seç</div>${mixSel.length?modeTiles(mixSel,["mix"]):`<div class="empty">En az bir ünite seç 👆</div>`}`}
+function renderMix(){const cnt=W.filter(w=>mixSel.includes(w.u)).length;app.innerHTML=topBar("Karışık Tekrar")+`<div class="split mixsplit"><aside>
+ <div class="sect" style="margin-top:4px">1️⃣ Üniteleri seç<span class="sp"></span><button class="linkbtn" onclick="mixSel=mixSel.length===10?[]:[0,1,2,3,4,5,6,7,8,9];render()">${mixSel.length===10?"Hiçbirini seçme":"Tümünü seç"}</button></div>
+ <div class="ugrid">${UNITS.map((U,i)=>{const on=mixSel.includes(i);return `<button class="ucheck ${on?"on":""}" onclick="togMix(${i})"><span class="uem" style="${grad(U.c)}">${U.e}</span><span class="ut"><small>ÜNİTE ${i+1}</small><b>${U.n}</b></span><span class="ck">${on?"✓":""}</span></button>`}).join("")}</div>
+ <div class="selinfo">${mixSel.length?`✅ <b>${mixSel.length}</b> ünite · <b>${cnt}</b> kelime seçildi`:"Henüz ünite seçilmedi"}</div></aside>
+ <main><div class="sect" style="margin-top:4px">2️⃣ Modu seç</div>${mixSel.length?modeTiles(mixSel,["mix"]):`<div class="empty">En az bir ünite seç 👆</div>`}</main></div>`}
 function togMix(i){mixSel=mixSel.includes(i)?mixSel.filter(x=>x!==i):[...mixSel,i].sort((a,b)=>a-b);render()}
 
 function renderSettings(){app.innerHTML=topBar("Ayarlar")+`
