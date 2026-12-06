@@ -1,219 +1,1156 @@
 {
- "version": 1,
+ "version": 2,
  "updated": "2026-12-06",
  "units": [
-  [
-   {
-    "id": "q0-1",
-    "ctx": "Mert: Would you like to come to my birthday party on Saturday?\nKerem: ______ I have to visit my grandparents.",
-    "q": "Which of the following best completes the dialogue?",
-    "opts": [
-     "Sure, I'd love to.",
-     "Sorry, I can't.",
-     "Yes, of course.",
-     "That sounds great!"
+  {
+   "lgs": [
+    {
+     "id": "q0-1",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🌙",
+       "color": "#6d28d9",
+       "title": "SLUMBER PARTY",
+       "lines": [
+        "Join us for a pyjama party at Zoe's house!",
+        "Games, snacks and a movie marathon",
+        "📅 Saturday, 14th June",
+        "🕗 8 p.m. – 10 a.m.",
+        "📍 25 Rose Street",
+        "🎒 Bring: your sleeping bag",
+        "✉️ Reply to: zoe.k@mailbox.com"
+       ]
+      }
+     ],
+     "q": "Which of the following does NOT have an answer on the invitation card?",
+     "opts": [
+      "What should the guests bring?",
+      "Where is the party?",
+      "How much is the ticket?",
+      "What can the guests do at the party?"
+     ],
+     "a": 2,
+     "exp": "Kartta ne getirileceği (sleeping bag), adres (25 Rose Street) ve etkinlikler (games, snacks, movie marathon) yazıyor. Bilet ücreti ise yazmıyor."
+    },
+    {
+     "id": "q0-2",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🌙",
+       "color": "#6d28d9",
+       "title": "SLUMBER PARTY",
+       "lines": [
+        "Join us for a pyjama party at Zoe's house!",
+        "Games, snacks and a movie marathon",
+        "📅 Saturday, 14th June",
+        "🕗 8 p.m. – 10 a.m.",
+        "📍 25 Rose Street",
+        "🎒 Bring: your sleeping bag",
+        "✉️ Reply to: zoe.k@mailbox.com"
+       ]
+      }
+     ],
+     "q": "Guests who want to join the party should - - - -.",
+     "opts": [
+      "call Zoe",
+      "send an e-mail to Zoe",
+      "bring some snacks",
+      "buy a ticket"
+     ],
+     "a": 1,
+     "exp": "Kartta \"Reply to: zoe.k@mailbox.com\" yazıyor; yani katılmak isteyenler Zoe'ya e-posta göndermeli. Telefon numarası verilmemiş."
+    },
+    {
+     "id": "q0-3",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Leo",
+       "msgs": [
+        [
+         0,
+         "Hey Mia! We're going to the science fair on Friday. Wanna come?",
+         "16:02"
+        ],
+        [
+         1,
+         "Sounds fun! What time?",
+         "16:03"
+        ],
+        [
+         0,
+         "At 3 p.m.",
+         "16:03"
+        ],
+        [
+         1,
+         "Oh no, I have a piano lesson until 4. 😕",
+         "16:05"
+        ],
+        [
+         0,
+         "No problem. Maybe next time!",
+         "16:05"
+        ]
+       ]
+      }
+     ],
+     "q": "According to the messages, Mia - - - -.",
+     "opts": [
+      "accepts the invitation happily",
+      "refuses the invitation and gives a reason",
+      "asks Leo about the place of the fair",
+      "organizes a science fair"
+     ],
+     "a": 1,
+     "exp": "Mia saat 4'e kadar piyano dersi olduğunu söylüyor. Yani daveti reddediyor ve bir neden (mazeret) bildiriyor."
+    },
+    {
+     "id": "q0-4",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Ece's Weekend Plans",
+       "head": [
+        "Day",
+        "Time",
+        "Plan"
+       ],
+       "rows": [
+        [
+         "Saturday",
+         "10 a.m. – 12 p.m.",
+         "Swimming course"
+        ],
+        [
+         "Saturday",
+         "1 p.m. – 3 p.m.",
+         "Visiting grandma"
+        ],
+        [
+         "Sunday",
+         "11 a.m. – 1 p.m.",
+         "Helping mom"
+        ],
+        [
+         "Sunday",
+         "4 p.m. – 7 p.m.",
+         "Studying for the exam"
+        ]
+       ]
+      },
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Deniz",
+         "Let's go to the cinema on Sunday."
+        ],
+        [
+         "Ece",
+         "What time?"
+        ],
+        [
+         "Deniz",
+         "At 5 p.m."
+        ],
+        [
+         "Ece",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Sorry, I have a swimming course then.",
+      "I'd love to, but I have to study for my exam.",
+      "Sure, I'm free all day.",
+      "Great, but I'm visiting my grandma at that time."
+     ],
+     "a": 1,
+     "exp": "Pazar günü saat 5'te Ece'nin planı \"Studying for the exam\" (4–7 arası). Yüzme kursu ve büyükanne ziyareti cumartesi günü."
+    },
+    {
+     "id": "q0-5",
+     "ctx": [
+      {
+       "t": "bars",
+       "title": "What do you do with your friends at weekends? (50 students)",
+       "items": [
+        [
+         "Going to the cinema",
+         18
+        ],
+        [
+         "Playing online games",
+         14
+        ],
+        [
+         "Doing sports",
+         10
+        ],
+        [
+         "Going shopping",
+         8
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the chart?",
+     "opts": [
+      "Going to the cinema is the most popular activity.",
+      "Fewer students go shopping than do sports.",
+      "Playing online games is more popular than doing sports.",
+      "Half of the students go shopping with their friends."
+     ],
+     "a": 3,
+     "exp": "Alışverişe giden öğrenci sayısı 8'dir; 50 öğrencinin yarısı 25 eder. Diğer üç ifade grafikle uyumlu."
+    },
+    {
+     "id": "q0-6",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What do Kaan's friends say about him?",
+       "items": [
+        [
+         "Selin",
+         "He never breaks his promises."
+        ],
+        [
+         "Arda",
+         "He always makes us laugh."
+        ],
+        [
+         "Mert",
+         "He shares his snacks with everyone."
+        ],
+        [
+         "Nil",
+         "He is never late for school."
+        ]
+       ]
+      }
+     ],
+     "q": "Who thinks Kaan is generous?",
+     "opts": [
+      "Selin",
+      "Arda",
+      "Mert",
+      "Nil"
+     ],
+     "a": 2,
+     "exp": "Generous (cömert) kişi sahip olduklarını paylaşır. Mert, Kaan'ın atıştırmalıklarını herkesle paylaştığını söylüyor."
+    },
+    {
+     "id": "q0-7",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What do Kaan's friends say about him?",
+       "items": [
+        [
+         "Selin",
+         "He never breaks his promises."
+        ],
+        [
+         "Arda",
+         "He always makes us laugh."
+        ],
+        [
+         "Mert",
+         "He shares his snacks with everyone."
+        ],
+        [
+         "Nil",
+         "He is never late for school."
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following does NOT describe Kaan?",
+     "opts": [
+      "reliable",
+      "funny",
+      "punctual",
+      "selfish"
+     ],
+     "a": 3,
+     "exp": "Sözünü tutması güvenilir (reliable), güldürmesi komik (funny), geç kalmaması dakik (punctual) olduğunu gösterir. Paylaşımcı biri bencil (selfish) olamaz."
+    },
+    {
+     "id": "q0-8",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "Can invites his friends to a barbecue party on Saturday.",
+       "lines": [
+        [
+         "Efe",
+         "Count me in! Shall I bring some drinks?"
+        ],
+        [
+         "Ada",
+         "I'd love to, but I'm visiting my cousins in Ankara."
+        ],
+        [
+         "Bora",
+         "Thanks, but I can't."
+        ],
+        [
+         "Duru",
+         "That sounds awesome. See you there!"
+        ]
+       ]
+      }
+     ],
+     "q": "Who refuses the invitation by giving an excuse?",
+     "opts": [
+      "Efe",
+      "Ada",
+      "Bora",
+      "Duru"
+     ],
+     "a": 1,
+     "exp": "Ada kuzenlerini ziyaret edeceğini söyleyerek bir mazeret bildiriyor. Bora da reddediyor ama neden belirtmiyor; Efe ve Duru daveti kabul ediyor."
+    },
+    {
+     "id": "q0-9",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "Can invites his friends to a barbecue party on Saturday.",
+       "lines": [
+        [
+         "Efe",
+         "Count me in! Shall I bring some drinks?"
+        ],
+        [
+         "Ada",
+         "I'd love to, but I'm visiting my cousins in Ankara."
+        ],
+        [
+         "Bora",
+         "Thanks, but I can't."
+        ],
+        [
+         "Duru",
+         "That sounds awesome. See you there!"
+        ]
+       ]
+      }
+     ],
+     "q": "How many friends accept Can's invitation?",
+     "opts": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+     ],
+     "a": 1,
+     "exp": "\"Count me in!\" diyen Efe ve \"See you there!\" diyen Duru daveti kabul ediyor; toplam iki kişi.",
+     "keep": true
+    },
+    {
+     "id": "q0-10",
+     "ctx": [
+      {
+       "t": "notes",
+       "title": "OUR FRIENDSHIP WALL – Write only kind words!",
+       "items": [
+        [
+         "to Ali",
+         "You always back me up when I need help.",
+         "Can"
+        ],
+        [
+         "to Zeynep",
+         "You never listen to me, and you are rude.",
+         "Elif"
+        ],
+        [
+         "to Arda",
+         "You are so funny! You make our class happy.",
+         "Bora"
+        ],
+        [
+         "to Sena",
+         "You sometimes tell my secrets to other people.",
+         "Lara"
+        ]
+       ]
+      }
+     ],
+     "q": "Whose notes should NOT be on the Friendship Wall?",
+     "opts": [
+      "Can's and Bora's",
+      "Elif's and Lara's",
+      "Can's and Lara's",
+      "Elif's and Bora's"
+     ],
+     "a": 1,
+     "exp": "Panoya yalnızca olumlu notlar yazılmalı. Elif'in (kaba olduğunu söylüyor) ve Lara'nın (sırlarını başkalarına anlattığını söylüyor) notları olumsuz."
+    },
+    {
+     "id": "q0-11",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Derin's Blog",
+       "text": "My name is Derin. Ayşe and I have been friends since kindergarten. We have a lot in common: we both love drawing and cycling. When I was ill last winter, she visited me every day and brought my homework. She is the most reliable person I know, and I can tell her all my secrets."
+      }
+     ],
+     "q": "Which of the following does NOT have an answer in the text?",
+     "opts": [
+      "How long have they been friends?",
+      "What are their common hobbies?",
+      "How did Ayşe help Derin?",
+      "Where does Ayşe live?"
+     ],
+     "a": 3,
+     "exp": "Metinde ne zamandır arkadaş oldukları (anaokulundan beri), ortak hobileri (resim, bisiklet) ve Ayşe'nin nasıl yardım ettiği var. Ayşe'nin nerede yaşadığı yazmıyor."
+    },
+    {
+     "id": "q0-12",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Derin's Blog",
+       "text": "My name is Derin. Ayşe and I have been friends since kindergarten. We have a lot in common: we both love drawing and cycling. When I was ill last winter, she visited me every day and brought my homework. She is the most reliable person I know, and I can tell her all my secrets."
+      }
+     ],
+     "q": "We can understand from the text that Ayşe is - - - -.",
+     "opts": [
+      "selfish and rude",
+      "helpful and reliable",
+      "laid-back and lazy",
+      "funny and fashionable"
+     ],
+     "a": 1,
+     "exp": "Derin hastayken her gün ziyaret edip ödevlerini getirmesi yardımsever (helpful) olduğunu, sırlarının ona anlatılabilmesi de güvenilir (reliable) olduğunu gösteriyor."
+    },
+    {
+     "id": "q0-13",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🎸",
+       "color": "#0e7490",
+       "title": "CHARITY CONCERT",
+       "lines": [
+        "Our school rock band is on stage!",
+        "All money goes to the animal shelter 🐾",
+        "🎟️ Ticket: 50 TL (snacks included)",
+        "📅 Friday, 20th May",
+        "🕖 7 p.m.",
+        "📍 School Sports Hall",
+        "☎️ Info: Mr. Yılmaz – 0532 111 22 33"
+       ]
+      }
+     ],
+     "q": "Which of the following is CORRECT according to the poster?",
+     "opts": [
+      "The concert is in the morning.",
+      "Snacks are included in the ticket price.",
+      "You can learn the details by sending an e-mail.",
+      "The concert takes place at the city hall."
+     ],
+     "a": 1,
+     "exp": "Afişte \"snacks included\" yazıyor; yani atıştırmalıklar bilet fiyatına dahil. Konser akşam 7'de, okul spor salonunda; bilgi telefonla alınıyor."
+    },
+    {
+     "id": "q0-14",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Melis",
+         "Are you free on Saturday, Yusuf?"
+        ],
+        [
+         "Yusuf",
+         "Yes, why?"
+        ],
+        [
+         "Melis",
+         "- - - -"
+        ],
+        [
+         "Yusuf",
+         "Sure! I love being in nature. What time shall we meet?"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Would you like to go hiking with us?",
+      "Do you want to play online games?",
+      "Shall we go to the cinema?",
+      "How about watching a movie at home?"
+     ],
+     "a": 0,
+     "exp": "Yusuf doğada olmayı sevdiğini söyleyerek kabul ediyor. Doğayla ilgili tek öneri \"go hiking\" (doğa yürüyüşü)."
+    },
+    {
+     "id": "q0-15",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "My Friends",
+       "head": [
+        "Name",
+        "Personal qualities"
+       ],
+       "rows": [
+        [
+         "Sarp",
+         "honest · generous · outgoing"
+        ],
+        [
+         "Ilgın",
+         "patient · punctual · caring"
+        ],
+        [
+         "Toprak",
+         "funny · laid-back · cool"
+        ],
+        [
+         "Bade",
+         "serious · self-disciplined · reliable"
+        ]
+       ]
+      },
+      {
+       "t": "text",
+       "text": "My best friend is never late for school, and she never gets angry when I explain something slowly. She always looks after her little brother."
+      }
+     ],
+     "q": "According to the information above, who is the best friend?",
+     "opts": [
+      "Sarp",
+      "Ilgın",
+      "Toprak",
+      "Bade"
+     ],
+     "a": 1,
+     "exp": "Hiç geç kalmamak dakik (punctual), kızmadan dinlemek sabırlı (patient), kardeşine bakmak sevecen (caring) olmaktır. Bu üç özellik Ilgın'a ait."
+    },
+    {
+     "id": "q0-16",
+     "ctx": [
+      {
+       "t": "chat",
+       "name": "Efe",
+       "msgs": [
+        [
+         0,
+         "Hi Nora! I'm having a gaming party tonight 🎮",
+         "18:10"
+        ],
+        [
+         1,
+         "Really? Who's coming?",
+         "18:11"
+        ],
+        [
+         0,
+         "Tuna and Ada. Do you want to join us?",
+         "18:11"
+        ],
+        [
+         1,
+         "Count me in!",
+         "18:12"
+        ],
+        [
+         0,
+         "Great! See you at 7.",
+         "18:12"
+        ]
+       ]
+      }
+     ],
+     "q": "Which message shows that Nora accepts the invitation?",
+     "opts": [
+      "Really?",
+      "Who's coming?",
+      "Count me in!",
+      "See you at 7."
+     ],
+     "a": 2,
+     "exp": "\"Count me in!\" (Ben de varım!) bir daveti kabul etme ifadesidir. \"See you at 7.\" mesajını Nora değil Efe yazıyor."
+    },
+    {
+     "id": "q0-17",
+     "ctx": [
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Asel",
+         "I'm so sorry I missed your birthday party. I had a terrible flu."
+        ],
+        [
+         "Tan",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "Which of the following completes the conversation?",
+     "opts": [
+      "Don't worry. Get well soon!",
+      "Congratulations!",
+      "I'd love to come.",
+      "Let's have a barbecue party."
+     ],
+     "a": 0,
+     "exp": "Asel özür diliyor ve hasta olduğunu söylüyor. Uygun cevap özrü kabul edip geçmiş olsun demektir: \"Don't worry. Get well soon!\""
+    },
+    {
+     "id": "q0-18",
+     "ctx": [
+      {
+       "t": "dialog",
+       "title": "Mr. Aksoy wants to buy tickets for a football match.",
+       "lines": [
+        [
+         "Mr. Aksoy",
+         "There's a football match on Sunday at 3 p.m. Who wants to come with me?"
+        ],
+        [
+         "Mrs. Aksoy",
+         "That sounds great!"
+        ],
+        [
+         "Zeynep",
+         "I have to study, but I can't miss it!"
+        ],
+        [
+         "Ömer",
+         "Sorry, Dad. I'm meeting my friends at 2."
+        ],
+        [
+         "Deniz",
+         "Why not?"
+        ]
+       ]
+      }
+     ],
+     "q": "How many tickets is Mr. Aksoy going to buy, including his own?",
+     "opts": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+     ],
+     "a": 2,
+     "exp": "Bay Aksoy, eşi, Zeynep (\"I can't miss it\" = kaçıramam) ve Deniz (\"Why not?\") gidiyor; Ömer reddediyor. Toplam 4 bilet.",
+     "keep": true
+    },
+    {
+     "id": "q0-19",
+     "ctx": [
+      {
+       "t": "bubbles",
+       "title": "What do you like doing?",
+       "items": [
+        [
+         "Lale",
+         "I love being in nature and sleeping in a tent."
+        ],
+        [
+         "Kerem",
+         "My favourite thing is playing chess with my grandpa."
+        ],
+        [
+         "Naz",
+         "I enjoy spending nights under the stars in a forest."
+        ],
+        [
+         "Umut",
+         "I like playing games on my computer with friends."
+        ]
+       ]
+      }
+     ],
+     "q": "Who likes the same type of activity?",
+     "opts": [
+      "Lale and Kerem",
+      "Lale and Naz",
+      "Kerem and Umut",
+      "Naz and Umut"
+     ],
+     "a": 1,
+     "exp": "Lale çadırda uyumayı, Naz ormanda yıldızların altında geceyi geçirmeyi seviyor; ikisi de kamp yapmayı (go camping) seviyor."
+    },
+    {
+     "id": "q0-20",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "🎓",
+       "color": "#b45309",
+       "title": "GRADUATION PARTY",
+       "lines": [
+        "Class of 2027 – let's celebrate together!",
+        "🎟️ 200 TL per person",
+        "📅 Saturday, 19th June",
+        "📍 Sunshine Garden, 12 Lake Road"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Laura looks at the card and sends a message to her friend to learn more about the party."
+      }
+     ],
+     "q": "Which of the following can be Laura's message?",
+     "opts": [
+      "How much is the ticket?",
+      "What time does the party start?",
+      "Where is the party going to be?",
+      "Which day is the party?"
+     ],
+     "a": 1,
+     "exp": "Kartta ücret, gün ve yer var ama saat yok. Laura bu yüzden partinin saatini sorar."
+    },
+    {
+     "id": "q0-21",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "Aras's Tuesday",
+       "head": [
+        "Time",
+        "Plan"
+       ],
+       "rows": [
+        [
+         "3 p.m. – 5 p.m.",
+         "Basketball training"
+        ],
+        [
+         "5 p.m. – 6 p.m.",
+         "Free time"
+        ],
+        [
+         "6 p.m. – 8 p.m.",
+         "English course"
+        ]
+       ]
+      },
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Elif",
+         "Shall we go to the concert at 7 p.m. on Tuesday?"
+        ],
+        [
+         "Aras",
+         "- - - -"
+        ]
+       ]
+      }
+     ],
+     "q": "How can Aras answer Elif?",
+     "opts": [
+      "I'd love to, but I have basketball training then.",
+      "Sorry, I have my English course at that time.",
+      "Sure, I'm free after 6.",
+      "Thanks, but I'm free at that time."
+     ],
+     "a": 1,
+     "exp": "Konser saat 7'de; Aras'ın 6–8 arası İngilizce kursu var. Basketbol antrenmanı 3–5 arası olduğu için o saatte bir engel değil."
+    },
+    {
+     "id": "q0-22",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "Quote of the Day",
+       "text": "\"A true friend is not the person you have known for the longest time. A true friend is the person who never leaves your side.\""
+      }
+     ],
+     "q": "According to the quote, true friends - - - -.",
+     "opts": [
+      "are always our oldest friends",
+      "stay with us in good and bad times",
+      "never argue with us",
+      "have the same hobbies as us"
+     ],
+     "a": 1,
+     "exp": "Söze göre gerçek arkadaş en eski tanıdığımız değil, yanımızdan hiç ayrılmayan kişidir; yani iyi ve kötü günde yanımızda olur."
+    },
+    {
+     "id": "q0-23",
+     "ctx": [
+      {
+       "t": "table",
+       "title": "My Classmates",
+       "head": [
+        "Name",
+        "Qualities"
+       ],
+       "rows": [
+        [
+         "Zoe",
+         "generous · helpful"
+        ],
+        [
+         "Liam",
+         "honest · punctual"
+        ]
+       ]
+      },
+      {
+       "t": "dialog",
+       "lines": [
+        [
+         "Kim",
+         "(I) Zoe always shares her lunch with me. (II) She also helps me with maths."
+        ],
+        [
+         "Kim",
+         "(III) Liam is never late for class. (IV) However, he sometimes tells lies to our teacher."
+        ]
+       ]
+      }
+     ],
+     "q": "Which sentence does NOT match the information in the table?",
+     "opts": [
+      "I",
+      "II",
+      "III",
+      "IV"
+     ],
+     "a": 3,
+     "exp": "Tabloda Liam dürüst (honest) olarak verilmiş. (IV) numaralı cümle ise öğretmene yalan söylediğini anlatıyor; bu tabloyla çelişiyor.",
+     "keep": true
+    },
+    {
+     "id": "q0-24",
+     "ctx": [
+      {
+       "t": "text",
+       "title": "✉️ From: Kaya  To: Mert",
+       "text": "Dear Mert,\nThanks for inviting me to your camping trip. It sounds thrilling! I would love to join you, but my cousins are visiting us that weekend and I have to look after them. I hope you have a lot of fun! Let's go cycling next week.\nBest,\nKaya"
+      }
+     ],
+     "q": "Which of the following is NOT correct according to the e-mail?",
+     "opts": [
+      "Kaya refuses the invitation.",
+      "Kaya gives a reason.",
+      "Kaya offers another activity.",
+      "Kaya is going camping with his cousins."
+     ],
+     "a": 3,
+     "exp": "Kaya kampa gitmiyor; hafta sonu evde kuzenleriyle ilgilenecek. Daveti reddediyor, neden bildiriyor ve bisiklet sürmeyi öneriyor."
+    },
+    {
+     "id": "q0-25",
+     "ctx": [
+      {
+       "t": "card",
+       "emoji": "♟️",
+       "color": "#334155",
+       "title": "CHESS TOURNAMENT",
+       "lines": [
+        "For ages 12 – 15",
+        "📅 Sunday · 🕙 10 a.m.",
+        "💸 Free",
+        "✉️ Register: chessclub@mail.com"
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Name",
+        "Age",
+        "Sunday morning"
+       ],
+       "rows": [
+        [
+         "Ada",
+         "14",
+         "Swimming course"
+        ],
+        [
+         "Bulut",
+         "13",
+         "Free"
+        ],
+        [
+         "Cem",
+         "16",
+         "Free"
+        ],
+        [
+         "Defne",
+         "11",
+         "Free"
+        ]
+       ]
+      }
+     ],
+     "q": "Who can join the chess tournament?",
+     "opts": [
+      "Ada",
+      "Bulut",
+      "Cem",
+      "Defne"
+     ],
+     "a": 1,
+     "exp": "Turnuva 12–15 yaş içindir ve pazar sabahıdır. Ada'nın yüzme kursu var, Cem 16, Defne 11 yaşında. Yalnızca 13 yaşındaki ve boş olan Bulut katılabilir."
+    }
+   ],
+   "halves": [
+    [
+     "I can't come to your party tonight",
+     "because I have a maths exam tomorrow morning."
     ],
-    "a": 1,
-    "exp": "Kerem büyükanne ve büyükbabasını ziyaret etmek zorunda olduğunu söylüyor, yani daveti reddediyor. Reddederken \"Sorry, I can't.\" kullanılır; diğer şıklar daveti kabul etme ifadeleridir."
-   },
-   {
-    "id": "q0-2",
-    "ctx": "Elif: I'm having a pyjama party on Friday. Can you join us?\nZeynep: ______ What time does it start?",
-    "q": "Which of the following best completes the dialogue?",
-    "opts": [
-     "Sorry, I'm busy.",
-     "I'd love to!",
-     "Maybe another time.",
-     "I'm afraid I can't."
+    [
+     "Selin and I both love drawing,",
+     "so we go to art classes together."
     ],
-    "a": 1,
-    "exp": "Zeynep partinin saatini soruyor, yani gelmeye niyetli. Daveti kabul ederken \"I'd love to!\" denir. Diğer üç şık daveti reddetme ifadesidir."
-   },
-   {
-    "id": "q0-3",
-    "q": "Which of the following is NOT a quality of a true friend?",
-    "opts": [
-     "being loyal",
-     "telling the truth",
-     "breaking promises",
-     "being supportive"
+    [
+     "Can wants to join the football match,",
+     "but he has a terrible headache."
     ],
-    "a": 2,
-    "exp": "\"Breaking promises\" sözünü tutmamak demektir ve iyi bir arkadaşın özelliği değildir. Sadık olmak, doğruyu söylemek ve destekleyici olmak gerçek bir arkadaşın nitelikleridir."
-   },
-   {
-    "id": "q0-4",
-    "ctx": "Hi Can,\nThanks for the invitation to the concert. I'd really like to come, but I have a guitar lesson at that time. Maybe next time!\nEfe",
-    "q": "What is Efe doing in this message?",
-    "opts": [
-     "accepting an invitation",
-     "refusing an invitation and giving a reason",
-     "inviting Can to a concert",
-     "asking for advice"
+    [
+     "We can always count on Emre",
+     "because he never breaks his promises."
     ],
-    "a": 1,
-    "exp": "Efe gelmek istediğini ama o saatte gitar dersi olduğunu söylüyor. Yani daveti reddediyor ve bir neden bildiriyor (give a reason)."
-   },
-   {
-    "id": "q0-5",
-    "q": "Ayşe keeps her friends' secrets and never tells lies. She is ______.",
-    "opts": [
-     "honest and reliable",
-     "selfish and rude",
-     "laid-back and funny",
-     "outgoing and fashionable"
+    [
+     "My little sister never shares her toys,",
+     "so her friends think she is selfish."
     ],
-    "a": 0,
-    "exp": "Sır tutan ve asla yalan söylemeyen biri dürüst (honest) ve güvenilirdir (reliable). Diğer şıklardaki sıfatlar bu davranışları anlatmaz."
-   },
-   {
-    "id": "q0-6",
-    "ctx": "What is the most important quality of a friend?\n(Answers of 100 students)\n• Honest: 40\n• Loyal: 30\n• Funny: 20\n• Generous: 10",
-    "q": "According to the chart, which of the following is TRUE?",
-    "opts": [
-     "Most students think a friend should be funny.",
-     "Loyalty is more important than honesty for the students.",
-     "Generosity is the least important quality for them.",
-     "Honesty and loyalty have the same number of answers."
+    [
+     "Thanks for the invitation to the barbecue,",
+     "but I don't eat meat."
     ],
-    "a": 2,
-    "exp": "Cömertlik (generous) yalnızca 10 öğrenci tarafından seçilmiş; en az seçilen özellik bu. En çok seçilen dürüstlüktür (40), sadakat (30) ondan sonra gelir."
-   },
-   {
-    "id": "q0-7",
-    "q": "Your friend is upset because you broke your promise. What do you say to him?",
-    "opts": [
-     "I'm really sorry. It won't happen again.",
-     "Congratulations!",
-     "Can you come over?",
-     "Have fun!"
+    [
+     "Deniz always makes funny jokes,",
+     "so everybody laughs when he is around."
     ],
-    "a": 0,
-    "exp": "Sözünüzü tutmadığınız için arkadaşınız üzgün; bu durumda özür dilenir (apologize). \"I'm really sorry. It won't happen again.\" bir özür cümlesidir."
-   },
-   {
-    "id": "q0-8",
-    "ctx": "Burak: I can't come to the cinema tonight.\nDeniz: Why not?\nBurak: ______",
-    "q": "Which of the following best completes the dialogue?",
-    "opts": [
-     "Because I have to study for my exam.",
-     "I'd love to come.",
-     "Yes, let's go together.",
-     "It sounds amazing."
+    [
+     "Kaan is outgoing and Mert is shy,",
+     "but they get on well with each other."
     ],
-    "a": 0,
-    "exp": "Deniz \"Why not?\" diye neden soruyor. Burak'ın bir neden bildirmesi gerekir: \"Because I have to study for my exam.\""
-   },
-   {
-    "id": "q0-9",
-    "q": "My best friend and I like the same music, books and sports. We ______.",
-    "opts": [
-     "have a lot in common",
-     "break promises",
-     "argue all the time",
-     "make excuses"
+    [
+     "My cousins are coming from Izmir on Saturday,",
+     "so I have to stay home and meet them."
     ],
-    "a": 0,
-    "exp": "Aynı şeyleri seven iki kişinin ortak noktaları çoktur: \"have a lot in common\"."
-   },
-   {
-    "id": "q0-10",
-    "ctx": "WELCOME PARTY 🎉\nfor our new classmate Sena!\nDate: Friday, 15th March\nTime: 3 p.m.\nPlace: School garden\nBring: snacks and drinks",
-    "q": "Which question CAN'T be answered by using the invitation card?",
-    "opts": [
-     "Where is the party?",
-     "Who is the party for?",
-     "What time does the party start?",
-     "How many people are coming?"
+    [
+     "Lara is a true friend",
+     "because she supports me in times of trouble."
     ],
-    "a": 3,
-    "exp": "Davetiyede yer (school garden), kimin için olduğu (Sena) ve saat (3 p.m.) yazıyor. Kaç kişinin geleceği ise yazmıyor."
-   },
-   {
-    "id": "q0-11",
-    "ctx": "Kaan: Do you want to go hiking this weekend?\nOzan: ______ I'm not good at long walks. How about a chess game at my house?",
-    "q": "Which of the following best completes the dialogue?",
-    "opts": [
-     "That's a great idea!",
-     "Thanks, but I prefer something different.",
-     "Sure, I'm free.",
-     "I'd love to."
+    [
+     "Please keep this a secret",
+     "and don't tell anybody about it."
     ],
-    "a": 1,
-    "exp": "Ozan uzun yürüyüşlerde iyi olmadığını söyleyip başka bir şey (satranç) öneriyor. Bu yüzden kibarca reddedip tercihini belirtir: \"Thanks, but I prefer something different.\""
-   },
-   {
-    "id": "q0-12",
-    "ctx": "Defne is my close friend. She is always on time and never forgets our meetings. She studies every day without anyone telling her.",
-    "q": "Which words describe Defne best?",
-    "opts": [
-     "punctual and self-disciplined",
-     "selfish and lazy",
-     "generous and funny",
-     "laid-back and crazy"
-    ],
-    "a": 0,
-    "exp": "Her zaman zamanında gelen biri dakiktir (punctual). Kimse söylemeden her gün çalışan biri de disiplinlidir (self-disciplined)."
-   },
-   {
-    "id": "q0-13",
-    "q": "Which sentence gives ADVICE?",
-    "opts": [
-     "You should tell the truth to your friend.",
-     "I'm sorry, I can't come.",
-     "Would you like to join us?",
-     "I'd love to."
-    ],
-    "a": 0,
-    "exp": "Tavsiye verirken \"should\" kullanılır: \"You should tell the truth…\" Diğerleri reddetme, davet etme ve kabul etme cümleleridir."
-   },
-   {
-    "id": "q0-14",
-    "ctx": "Sinan: I'm so sorry I missed your match yesterday. My mom was ill, and I had to look after her.",
-    "q": "Why did Sinan miss the match?",
-    "opts": [
-     "He was ill.",
-     "He had to look after his mother.",
-     "He forgot it.",
-     "He had an exam."
-    ],
-    "a": 1,
-    "exp": "Sinan annesinin hasta olduğunu ve ona bakmak (look after) zorunda kaldığını söylüyor."
-   },
-   {
-    "id": "q0-15",
-    "q": "\"A friend in need is a friend indeed.\" What does this saying mean?",
-    "opts": [
-     "A true friend helps you in times of trouble.",
-     "Friends always need money.",
-     "You should have a lot of friends.",
-     "Friends never argue."
-    ],
-    "a": 0,
-    "exp": "Bu söz \"Dost kara günde belli olur\" anlamına gelir: gerçek arkadaş zor zamanlarda (in times of trouble) yanınızda olandır."
-   },
-   {
-    "id": "q0-16",
-    "ctx": "Arda: ______\nMelis: It's next Sunday at 2 p.m.",
-    "q": "Which question did Arda ask?",
-    "opts": [
-     "Where is the party?",
-     "When is the party?",
-     "Who is coming to the party?",
-     "What should I bring?"
-    ],
-    "a": 1,
-    "exp": "Melis bir gün ve saat söylüyor (next Sunday at 2 p.m.). Bu yüzden soru \"When…?\" ile sorulmuş olmalı."
-   }
-  ],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  []
+    [
+     "I'm really full now,",
+     "so I don't want any more cake."
+    ]
+   ],
+   "dialogs": [
+    {
+     "id": "d0-1",
+     "title": "Movie Night 🍿",
+     "extra": [
+      "refuse"
+     ],
+     "lines": [
+      [
+       "Deniz",
+       "Hey guys, do you have any [plans] for Friday night?"
+      ],
+      [
+       "Arda",
+       "Not really. What's up?"
+      ],
+      [
+       "Deniz",
+       "I'm [organizing] a movie night at my house. Would you like to [join] us?"
+      ],
+      [
+       "Arda",
+       "That sounds [awesome]! Shall I [bring] some popcorn?"
+      ],
+      [
+       "Deniz",
+       "Yes, please! What about you, Melis?"
+      ],
+      [
+       "Melis",
+       "Sorry, I'm really [busy] on Friday. I have a dance course."
+      ],
+      [
+       "Deniz",
+       "That's OK. Maybe next time!"
+      ],
+      [
+       "Arda",
+       "Don't worry, Deniz. You can [count on] me for the snacks!"
+      ]
+     ]
+    },
+    {
+     "id": "d0-2",
+     "title": "I Need Some Advice 💬",
+     "extra": [
+      "punctual"
+     ],
+     "lines": [
+      [
+       "Nil",
+       "I need some [advice]. Ece and I [argued] yesterday."
+      ],
+      [
+       "Sena",
+       "Oh no! What happened?"
+      ],
+      [
+       "Nil",
+       "I told her [secret] to another friend."
+      ],
+      [
+       "Sena",
+       "That was a mistake. You should [apologize] to her."
+      ],
+      [
+       "Nil",
+       "You're right. I want to be [honest] with her."
+      ],
+      [
+       "Sena",
+       "Good idea. A true friend can [trust] you again if you say sorry."
+      ],
+      [
+       "Nil",
+       "I hope we [get on well] again soon."
+      ]
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "id": "r0-1",
+     "title": "My Best Friend, Ozan",
+     "text": "My name is Efe, and I live in Bursa. Ozan is my best friend. We met at a sports club when we were seven. We both love basketball, so we play together every weekend. Ozan is very honest; he always tells me the truth, even when it is difficult. Last year I broke my arm, and he visited me every day. He brought my homework and made jokes to cheer me up. We sometimes argue about football teams, but we never stay angry for long.",
+     "tr": "Benim adım Efe ve Bursa'da yaşıyorum. Ozan en iyi arkadaşım. Yedi yaşındayken bir spor kulübünde tanıştık. İkimiz de basketbolu çok severiz, bu yüzden her hafta sonu birlikte oynarız. Ozan çok dürüsttür; zor olsa bile bana her zaman doğruyu söyler. Geçen yıl kolumu kırdım ve beni her gün ziyaret etti. Ödevlerimi getirdi ve beni neşelendirmek için şakalar yaptı. Bazen futbol takımları yüzünden tartışırız ama asla uzun süre kızgın kalmayız.",
+     "items": [
+      [
+       "Efe and Ozan met at school.",
+       false
+      ],
+      [
+       "They have a common hobby.",
+       true
+      ],
+      [
+       "Ozan visited Efe when he was injured.",
+       true
+      ],
+      [
+       "Ozan sometimes tells lies to Efe.",
+       false
+      ],
+      [
+       "Efe and Ozan never argue.",
+       false
+      ]
+     ]
+    },
+    {
+     "id": "r0-2",
+     "title": "A Welcome Party",
+     "text": "Alya is having a welcome party for her new neighbour, Lea, on Sunday afternoon. She invited six friends, and four of them accepted the invitation. Kerem can't come because he has a tennis tournament, and Defne is visiting her grandparents in Antalya. Alya's mother is going to make a chocolate cake, and the friends are going to bring snacks and drinks.",
+     "tr": "Alya pazar öğleden sonra yeni komşusu Lea için bir hoş geldin partisi veriyor. Altı arkadaşını davet etti ve dördü daveti kabul etti. Kerem tenis turnuvası olduğu için gelemiyor, Defne ise Antalya'da büyükannesiyle büyükbabasını ziyaret ediyor. Alya'nın annesi çikolatalı pasta yapacak, arkadaşlar da atıştırmalık ve içecek getirecek.",
+     "items": [
+      [
+       "The party is for Alya's birthday.",
+       false
+      ],
+      [
+       "Four friends are going to attend the party.",
+       true
+      ],
+      [
+       "Kerem refuses the invitation without giving a reason.",
+       false
+      ],
+      [
+       "Defne will be in another city on Sunday.",
+       true
+      ],
+      [
+       "Alya's mother is going to prepare a dessert.",
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  },
+  {
+   "lgs": [],
+   "halves": [],
+   "dialogs": [],
+   "readings": []
+  }
  ]
 }
