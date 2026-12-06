@@ -439,28 +439,49 @@ html.pc-emoji body{font-family:"AppEmoji",system-ui,-apple-system,"Segoe UI Vari
 @media(max-width:640px){.r-home .okul{font-size:7px;padding:1px 4px;left:3px;top:3px}.r-home .setbanner{margin-top:6px;padding:6px 10px;font-size:12px}.useg button{font-size:11px;padding:4px 0}.useg button span{font-size:15px}}
 @media(min-width:1000px){.r-home .okul{left:auto;right:70px;top:15px;font-size:12px}}
 
-.wa>aside,.wa>main{min-width:0}
-.wstat{background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
-.wstat.warn{background:#fff7ed}
-.wstat>b{display:block;font-size:16px}.wstat small{color:var(--mut);font-weight:600}
-.wstat p{font-size:13px;margin:8px 0 4px;color:#44405f}.wstat ol{margin:0 0 6px;padding-left:20px;font-size:13px;color:#44405f}
-.wbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.wunits{margin-top:12px}.wunits button{background:rgba(255,255,255,.12);color:#fff}.wunits button small{font-size:10px;opacity:.8;font-weight:600}
-.wunits button.on{background:#fff;color:#5b21b6;border-color:#a78bfa}
-.wcard{background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
-.wh{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wh span{background:#ede9fe;color:#5b21b6;border-radius:99px;padding:2px 10px;font-size:12px}
-.addrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-.winp{width:100%;padding:11px 12px;border-radius:12px;border:2px solid #e5e1f5;font:inherit;font-size:15px;outline:none;user-select:text;-webkit-user-select:text;color:var(--ink);background:#fff;min-width:0}
-.winp:focus{border-color:#8b5cf6}
-.linkb{margin-top:10px;color:#6d28d9;font-weight:600;font-size:13px;background:none}
-.bulk textarea{width:100%;min-height:120px;border-radius:12px;border:2px solid #e5e1f5;padding:10px;font:inherit;font-size:14px;margin:8px 0;user-select:text;-webkit-user-select:text}
-.wlist .ib{width:36px;height:36px;border-radius:10px;background:#f3f1fb;font-size:16px;flex:none;color:#5b21b6}
-.wlist .ib.del{background:#fee2e2}
-.wlist .li.edit{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#faf7ff}
-.wlist .li.edit .sel{grid-column:1/-1}
-.newtag{font-style:normal;background:#dcfce7;color:#166534;font-size:10px;padding:1px 6px;border-radius:99px;vertical-align:middle}
-@media(max-width:640px){.addrow{grid-template-columns:1fr}.wstat p,.wstat ol{font-size:12px}}
-@media(min-width:1000px){#app.r-words{max-width:1280px!important}.wa{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}.wa>aside{position:sticky;top:20px}.r-words .wlist{display:grid;grid-template-columns:1fr 1fr}.r-words .wlist .li{border-right:1px solid #eee}.r-words .wlist .li.edit{grid-column:1/-1;grid-template-columns:1fr 1fr 160px auto auto}.r-words .wlist .li.edit .sel{grid-column:auto}}
+
+.utabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none}
+.utabs::-webkit-scrollbar{display:none}
+.utabs button{flex:none;min-width:58px;background:rgba(255,255,255,.12);border:2px solid transparent;border-radius:14px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.1}
+.utabs button span{font-size:20px}.utabs button b{font-size:13px}.utabs button small{font-size:10px;opacity:.75}
+.utabs button.on{background:#fff;color:#5b21b6;border-color:#a78bfa}
+.wgrid>aside,.wgrid>main{min-width:0}
+.wbar{display:flex;align-items:center;gap:10px;border-radius:16px;padding:11px 14px;margin-bottom:12px}
+.wbar.ok{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4)}
+.wbar.warn{background:#fff7ed;color:#7c2d12}
+.wbt{flex:1;min-width:0}.wbt b{display:block;font-size:14px}.wbt small{font-size:12px;opacity:.85}
+.pub{background:#ea580c;color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;flex:none}
+.whelp{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;margin:-4px 0 12px;font-size:13px}
+.whelp ol{margin:6px 0;padding-left:18px}.whelp li{margin:3px 0}
+.wbox{background:#fff;color:var(--ink);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.wtitle{font-weight:700;font-size:16px;margin-bottom:10px}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:8px}
+.fl .winp{margin-top:4px}
+.winp{width:100%;padding:12px 13px;border-radius:12px;border:2px solid #e5e1f5;font:inherit;font-size:16px;outline:none;user-select:text;-webkit-user-select:text;color:var(--ink);background:#fff;min-width:0}
+.winp:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.linkb{display:block;margin:10px auto 0;color:#6d28d9;font-weight:600;font-size:13px;background:none}
+.wmore .linkb{color:#ddd6fe}
+.bulk small{display:block;color:var(--mut);margin:10px 0 4px}
+.bulk textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid #e5e1f5;padding:10px;font:inherit;font-size:15px;margin-bottom:8px;user-select:text;-webkit-user-select:text;outline:none}
+.wmbtns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.wmbtns button{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;text-align:left;font-weight:600;font-size:14px}
+.list2{padding:0;overflow:hidden}
+.lhead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff}
+.lhead>div{flex:1;min-width:0}.lhead b{display:block;font-size:16px}.lhead small{color:var(--mut);font-size:12px}
+.lsearch{width:44%;max-width:240px;padding:9px 12px;border-radius:11px;border:2px solid #e5e1f5;font:inherit;font-size:14px;outline:none;user-select:text;-webkit-user-select:text}
+.wrows{display:grid}
+.wrow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #f1eef8;text-align:left;background:#fff;color:var(--ink)}
+.wrow:hover{background:#faf7ff}.wrow:active{background:#f3effd}
+.wt{flex:1;min-width:0}.wt b{display:block;font-size:15px;font-weight:600}.wt span{color:var(--mut);font-size:13px}
+.wrow i{font-style:normal;color:#c4b5fd;font-size:16px}
+.wempty{padding:24px;text-align:center;color:var(--mut)}
+.lnote{font-size:12px;color:var(--mut);text-align:center;margin:10px}
+.newtag{font-style:normal;background:#dcfce7;color:#166534;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600}
+.mbox.ed{text-align:left}.mbox.ed h3{text-align:left;margin-bottom:4px}
+.edbtns{display:flex;gap:8px;align-items:center;margin-top:16px}
+@media(min-width:1000px){#app.r-words{max-width:1280px!important}.utabs{justify-content:space-between}.utabs button{flex:1}
+ .wgrid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}.wgrid>aside{position:sticky;top:20px}
+ .r-words .wrows{grid-template-columns:1fr 1fr}.r-words .wrow:nth-child(odd){border-right:1px solid #f1eef8}}
 </style>
 </head>
 <body>
@@ -716,9 +737,9 @@ function testVoice(u){const v=vByUri(u);if(!v)return;speechSynthesis.cancel();co
 function setVoice(u){const v=vByUri(u);if(!v)return;S.set.voice=v.voiceURI;voice=v;save();testVoice(u);render()}
 function setPitch(p){S.set.pitch=p;save();render();speak("Welcome to Word Quest")}
 let adminOk=false,admU=0,admQ="",admEdit=null,admBulk=false;
-function getPin(){return P.pin||"1234"}
+function getPin(){return P.pin||"130513"}
 function openWordsAdmin(){if(adminOk){go("words");return}
- const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="mbox"><div style="font-size:44px">🔒</div><h3>Kelime Yönetimi</h3><p>Devam etmek için 4 haneli PIN'i gir.${P.pin?"":"<br><small>İlk PIN: <b>1234</b> (içeride değiştirebilirsin)</small>"}</p><input id="pin" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><div class="row" style="margin-top:12px"><button class="tool sp" style="background:#f3f4f6;color:#374151" onclick="this.closest('.modal').remove()">Vazgeç</button><button class="next sp" onclick="checkPin()">Aç</button></div></div>`;document.body.appendChild(m);setTimeout(()=>{const i=$("#pin");i.focus();i.onkeydown=e=>{if(e.key==="Enter")checkPin()}},50)}
+ const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="mbox"><div style="font-size:44px">🔒</div><h3>Kelime Yönetimi</h3><p>Devam etmek için PIN'i gir.</p><input id="pin" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><div class="row" style="margin-top:12px"><button class="tool sp" style="background:#f3f4f6;color:#374151" onclick="this.closest('.modal').remove()">Vazgeç</button><button class="next sp" onclick="checkPin()">Aç</button></div></div>`;document.body.appendChild(m);setTimeout(()=>{const i=$("#pin");i.focus();i.onkeydown=e=>{if(e.key==="Enter")checkPin()}},50)}
 function checkPin(){const v=$("#pin").value.trim();if(v===getPin()){adminOk=true;document.querySelector(".modal").remove();go("words")}else{$("#pin").value="";$("#pin").style.borderColor="#ef4444";buzz(80);toast("❌ PIN yanlış")}}
 function changePin(){const a=prompt("Yeni PIN (4-8 rakam)");if(a===null)return;if(!/^\d{4,8}$/.test(a)){toast("PIN 4-8 rakamdan oluşmalı");return}const b=prompt("Yeni PIN'i tekrar yaz");if(a!==b){toast("PIN'ler aynı değil");return}P.pin=a;savePP();toast("✅ PIN değiştirildi")}
 function saveDraft(){const units=curUnits();try{localStorage.setItem(DKEY,JSON.stringify({version:2,updated:new Date().toISOString().slice(0,10),units}))}catch(e){toast("Kaydedilemedi")}WSRC="taslak";WUPD=new Date().toISOString().slice(0,10)}
@@ -740,22 +761,38 @@ function admMove(id,to){const w=BYID[id];to=+to;if(to===w.u)return;if(dupInfo(w.
 function exportWords(){const j={version:2,updated:new Date().toISOString().slice(0,10),count:W.length,units:curUnits()};const b=new Blob([JSON.stringify(j,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kelimeler.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("⬇️ kelimeler.json indirildi")}
 function importWords(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!validUnits(j.units))throw 0;if(!confirm(`${j.units.flat().length} kelimelik liste yüklensin mi? Bu cihazdaki liste bununla değişir.`))return;setWords(j.units);saveDraft();render();toast("✅ Liste yüklendi")}catch(e){toast("❌ Geçerli bir kelimeler.json değil")}};r.readAsText(f)}
 function dropDraft(){if(!confirm("Bu cihazdaki yayınlanmamış değişiklikler silinsin ve GitHub'daki liste kullanılsın mı?"))return;localStorage.removeItem(DKEY);const c=readJSON(WKEY);setWords(c&&validUnits(c.units)?c.units:defaultUnits());WSRC=c?"sunucu":"gömülü";render();syncWords()}
-function renderWordsAdmin(){if(!adminOk){go("settings");return}const L=W.filter(w=>w.u===admU&&(!admQ||normEn(w.en).includes(normEn(admQ))||w.tr.toLocaleLowerCase("tr").includes(admQ.toLocaleLowerCase("tr"))));const draft=hasDraft();
- app.innerHTML=topBar("Kelime Yönetimi")+`<div class="wa">
- <aside>
-  <div class="wstat ${draft?"warn":""}"><b>${draft?"⚠️ Yayınlanmamış değişiklik var":"✅ Liste güncel"}</b><small>${W.length} kelime · kaynak: ${WSRC}${WUPD?" · "+WUPD:""}</small>
-   ${draft?`<p>Değişiklikler şimdilik yalnızca <b>bu cihazda</b> görünüyor. Herkese ulaşması için:</p><ol><li><b>kelimeler.json</b>'ı indir</li><li>word-quest-8 klasöründekinin üzerine kopyala</li><li>GitHub Desktop'ta Commit + Push yap</li></ol>`:`<p>Kelime ekleyip düzenleyebilirsin. Değişiklikten sonra kelimeler.json'ı indirip GitHub'a yükleyince herkeste güncellenir.</p>`}
-   <div class="wbtns"><button class="gobtn g" onclick="exportWords()">⬇️ kelimeler.json indir</button>${draft?`<button class="gobtn r" onclick="dropDraft()">↺ Değişiklikleri geri al</button>`:""}<button class="gobtn b" onclick="$('#wf').click()">⬆️ Liste yükle</button><input type="file" id="wf" accept=".json" class="hidden" onchange="importWords(this)"><button class="gobtn" onclick="changePin()">🔑 PIN değiştir</button></div></div>
-  <div class="useg wunits">${UNITS.map((U,i)=>`<button class="${i===admU?"on":""}" onclick="admU=${i};admEdit=null;admQ='';render()"><span>${U.e}</span>${i+1}<small>${W.filter(w=>w.u===i).length}</small></button>`).join("")}</div>
- </aside>
- <main>
-  <div class="wcard"><div class="wh">${UNITS[admU].e} ${admU+1}. Ünite: ${UNITS[admU].n} <span>${W.filter(w=>w.u===admU).length} kelime</span></div>
-   <div class="addrow"><input id="aen" class="winp" placeholder="İngilizce (ör. look forward to)" autocomplete="off"><input id="atr" class="winp" placeholder="Türkçe anlamı" autocomplete="off" onkeydown="if(event.key==='Enter')admAdd()"><button class="next" onclick="admAdd()">➕ Ekle</button></div>
-   <button class="linkb" onclick="admBulk=!admBulk;render()">${admBulk?"▲ Toplu eklemeyi kapat":"📋 Toplu ekle (liste yapıştır)"}</button>
-   ${admBulk?`<div class="bulk"><textarea id="bulk" placeholder="Her satıra bir kelime:&#10;look forward to: dört gözle beklemek&#10;hang out: takılmak"></textarea><button class="next" onclick="admBulkAdd()">Hepsini ekle</button></div>`:""}
+function draftDiff(){const c=readJSON(WKEY);const base=c&&validUnits(c.units)?c.units:defaultUnits();const bm={};base.forEach((L,u)=>L.forEach(w=>bm[w.id]={...w,u}));let add=0,ed=0,del=0;const seen={};
+ W.forEach(w=>{seen[w.id]=1;const o=bm[w.id];if(!o)add++;else if(o.en!==w.en||o.tr!==w.tr||o.u!==w.u)ed++});for(const k in bm)if(!seen[k])del++;return{add,ed,del,total:add+ed+del}}
+let admHelp=false,admMore=false;
+function admOpenEdit(id){const w=BYID[id];const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="mbox ed"><h3>Kelimeyi düzenle</h3>
+ <label class="fl">İngilizce<input id="een" class="winp" value="${esc(w.en)}"></label><label class="fl">Türkçe anlamı<input id="etr" class="winp" value="${esc(w.tr)}"></label>
+ <label class="fl">Ünite<select id="eun" class="winp">${UNITS.map((U,i)=>`<option value="${i}" ${i===w.u?"selected":""}>${U.e} ${i+1}. ${U.n}</option>`).join("")}</select></label>
+ <div class="edbtns"><button class="gobtn r" onclick="this.closest('.modal').remove();admDel('${id}')">🗑 Sil</button><span class="sp"></span><button class="gobtn" onclick="this.closest('.modal').remove()">İptal</button><button class="next" onclick="admSaveModal('${id}')">Kaydet</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};setTimeout(()=>$("#een").focus(),50)}
+function admSaveModal(id){const w=BYID[id];const en=$("#een").value.trim().replace(/\s+/g," "),tr=$("#etr").value.trim().replace(/\s+/g," "),u=+$("#eun").value;if(!en||!tr){toast("Alanlar boş olamaz");return}
+ if(dupInfo(en,id).some(x=>x.u===u)){toast("O ünitede aynı kelime var");return}w.en=en;w.tr=tr;w.u=u;document.querySelector(".modal").remove();saveDraft();SFX.ok();toast("✅ Kaydedildi");render()}
+function renderWordsAdmin(){if(!adminOk){go("settings");return}const q=admQ.trim();const all=W.filter(w=>w.u===admU);const L=all.filter(w=>!q||normEn(w.en).includes(normEn(q))||w.tr.toLocaleLowerCase("tr").includes(q.toLocaleLowerCase("tr")));
+ const draft=hasDraft(),df=draft?draftDiff():null;const U=UNITS[admU];
+ const status=draft?`<div class="wbar warn"><div class="wbt"><b>${df.total} değişiklik yayınlanmadı</b><small>${[df.add&&`${df.add} eklendi`,df.ed&&`${df.ed} düzenlendi`,df.del&&`${df.del} silindi`].filter(Boolean).join(" · ")||"liste değişti"}</small></div><button class="pub" onclick="exportWords();admHelp=true;render()">⬇️ Yayınla</button></div>
+  ${admHelp?`<div class="whelp"><b>Herkese ulaşması için:</b><ol><li>İnen <b>kelimeler.json</b> dosyasını word-quest-8 klasörüne kopyala (eskisinin üzerine).</li><li>GitHub Desktop → <b>Commit to main</b> → <b>Push origin</b>.</li></ol><button class="linkb" onclick="admHelp=false;render()">Tamam, anladım</button></div>`:""}`
+  :`<div class="wbar ok"><div class="wbt"><b>✅ Liste güncel</b><small>${W.length} kelime · herkes aynı listeyi görüyor</small></div></div>`;
+ app.innerHTML=topBar("Kelime Yönetimi")+`
+ <div class="utabs">${UNITS.map((X,i)=>`<button class="${i===admU?"on":""}" onclick="admU=${i};admQ='';render()"><span>${X.e}</span><b>${i+1}</b><small>${W.filter(w=>w.u===i).length}</small></button>`).join("")}</div>
+ <div class="wgrid"><aside>
+  ${status}
+  <div class="wbox"><div class="wtitle">➕ ${admU+1}. üniteye kelime ekle</div>
+   <label class="fl">İngilizce<input id="aen" class="winp" placeholder="ör. look forward to" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')$('#atr').focus()"></label>
+   <label class="fl">Türkçe anlamı<input id="atr" class="winp" placeholder="ör. dört gözle beklemek" autocomplete="off" onkeydown="if(event.key==='Enter')admAdd()"></label>
+   <button class="next bigbtn" style="margin-top:10px" onclick="admAdd()">Ekle</button>
+   <button class="linkb" onclick="admBulk=!admBulk;render()">${admBulk?"▲ Toplu eklemeyi kapat":"📋 Birden çok kelime mi var? Toplu ekle"}</button>
+   ${admBulk?`<div class="bulk"><small>Her satıra bir kelime yaz: <b>kelime: anlam</b></small><textarea id="bulk" placeholder="hang out: takılmak&#10;look forward to: dört gözle beklemek"></textarea><button class="next" style="width:100%" onclick="admBulkAdd()">Hepsini ekle</button></div>`:""}
   </div>
-  <input class="search" id="aq" placeholder="🔍 Bu ünitede ara" value="${esc(admQ)}" oninput="admQ=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{render();const i=$('#aq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
-  <div class="list wlist">${L.length?L.slice().reverse().map(w=>admEdit===w.id?`<div class="li edit"><input id="een" class="winp" value="${esc(w.en)}"><input id="etr" class="winp" value="${esc(w.tr)}" onkeydown="if(event.key==='Enter')admSaveEdit('${w.id}')"><select class="winp sel" onchange="admMove('${w.id}',this.value)">${UNITS.map((U,i)=>`<option value="${i}" ${i===w.u?"selected":""}>${i+1}. ünite</option>`).join("")}</select><button class="gobtn g" onclick="admSaveEdit('${w.id}')">Kaydet</button><button class="gobtn" onclick="admEdit=null;render()">İptal</button></div>`:`<div class="li"><button class="sb" onclick="speak(BYID['${w.id}'].en)">🔊</button><div class="w"><b>${esc(w.en)}${/-n/.test(w.id)?' <em class="newtag">yeni</em>':""}</b><span>${esc(w.tr)}</span></div><button class="ib" title="Düzenle" onclick="admEdit='${w.id}';render()">✎</button><button class="ib del" title="Sil" onclick="admDel('${w.id}')">🗑</button></div>`).join(""):`<div class="li"><div class="w"><b>Kelime bulunamadı</b></div></div>`}</div>
+  <div class="wmore"><button class="linkb" onclick="admMore=!admMore;render()">⚙️ Diğer işlemler ${admMore?"▲":"▼"}</button>
+   ${admMore?`<div class="wmbtns">${draft?`<button onclick="dropDraft()">↺ Yayınlanmamış değişiklikleri geri al</button>`:""}<button onclick="exportWords()">⬇️ Listenin yedeğini indir</button><button onclick="$('#wf').click()">⬆️ Kelime listesi dosyası yükle</button><input type="file" id="wf" accept=".json" class="hidden" onchange="importWords(this)"><button onclick="changePin()">🔑 PIN değiştir</button></div>`:""}</div>
+ </aside><main>
+  <div class="wbox list2"><div class="lhead"><div><b>${U.e} ${U.n}</b><small>${all.length} kelime${q?` · ${L.length} sonuç`:""}</small></div><input class="lsearch" id="aq" placeholder="🔍 Ara" value="${esc(admQ)}" oninput="admQ=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{render();const i=$('#aq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)"></div>
+   <div class="wrows">${L.length?L.slice().reverse().map(w=>`<button class="wrow" onclick="admOpenEdit('${w.id}')"><div class="wt"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${/-n/.test(w.id)?'<em class="newtag">yeni</em>':""}<i>✎</i></button>`).join(""):`<div class="wempty">Kelime bulunamadı</div>`}</div>
+   <p class="lnote">Düzenlemek ya da silmek için kelimeye dokun.</p></div>
  </main></div>`}
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
