@@ -1045,6 +1045,41 @@ textarea.winp{resize:vertical;font-family:inherit}
 .r-unit .mode b{font-size:11.5px}
 .r-unit .mg1 .mode{padding:6px 10px}
 }
+.mode .mi{display:flex;flex-direction:inherit;align-items:inherit;gap:inherit;width:100%;min-width:0}
+/* ünite sayfası: kesin tek ekran (yükseklik sabit, kutular küçülür) */
+@media(max-width:999px){
+#app.r-unit{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.r-unit .split{min-height:0}
+.r-unit .split>main{min-height:0}
+.r-unit .modes.mg7,.r-unit .modes.mg5{grid-auto-rows:minmax(0,1fr);min-height:0}
+.r-unit .modes.mg1{flex:1.3 1 0;min-height:44px;max-height:90px;grid-auto-rows:minmax(0,1fr)}
+.r-unit .mode{min-height:0!important;overflow:hidden;container-type:size;padding:4px!important;gap:0!important}
+.r-unit .mode .mi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;width:100%;height:100%}
+.r-unit .mode .ic{width:clamp(20px,34cqh,54px)!important;height:clamp(20px,34cqh,54px)!important;font-size:clamp(12px,20cqh,30px)!important;border-radius:28%!important}
+.r-unit .mode b{font-size:clamp(11px,min(14cqh,9cqw),18px)!important}
+.r-unit .mode small{display:none!important}
+@container (min-height:105px) and (min-width:150px){.r-unit .mode small{display:block!important;font-size:clamp(10px,10cqh,13px)}}
+.r-unit .mg1 .mode .mi{flex-direction:row;gap:12px}.r-unit .mg1 .mode .ic{width:clamp(26px,56cqh,48px)!important;height:clamp(26px,56cqh,48px)!important;font-size:clamp(15px,32cqh,26px)!important}.r-unit .mg1 .mode b{font-size:clamp(13px,24cqh,18px)!important}
+.r-unit .mg1 .mode .mt{text-align:left}
+}
+@media(max-width:999px) and (max-height:700px){.dmh{display:none!important}.r-unit .mgh{margin:5px 2px 3px!important;font-size:11px}.r-unit .uhead .row>div:first-child{font-size:26px!important}}
+@media(min-width:1000px) and (max-height:900px){
+#app.r-unit{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-top:14px;padding-bottom:14px}
+#app.r-unit .top{margin-bottom:8px}
+#app.r-unit .split{flex:1;min-height:0!important;height:auto}
+#app.r-unit .split>aside{height:100%!important;position:static}
+#app.r-unit .split>main{height:100%!important;display:flex!important;flex-direction:column;min-height:0}
+#app.r-unit .mgh{margin:6px 4px 6px!important}
+#app.r-unit .modes{flex:1 1 0!important;min-height:0;grid-auto-rows:minmax(0,1fr)!important}
+#app.r-unit .modes.mg1{flex:.55 1 0!important;grid-template-columns:repeat(4,1fr)!important}
+#app.r-unit .mode{min-height:0!important;padding:8px 14px!important;overflow:hidden;justify-content:center!important;container-type:size}
+#app.r-unit .mode .mi{flex-direction:row;align-items:center;gap:12px;height:100%}
+#app.r-unit .mode .ic{width:clamp(34px,46cqh,64px)!important;height:clamp(34px,46cqh,64px)!important;font-size:clamp(18px,26cqh,36px)!important;flex:none}
+#app.r-unit .mode b{font-size:clamp(14px,17cqh,20px)!important;margin:0;line-height:1.15}
+#app.r-unit .mode small{font-size:12.5px!important}
+#app.r-unit .mode small{display:none!important}
+#app.r-unit .dist{overflow:auto}
+}
 </style>
 </head>
 <body>
@@ -1241,7 +1276,7 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
 
 function modeOk(k,units){const m=MODES[k];if(m.need==="ex")return W.some(w=>units.includes(w.u)&&w.ex);if(m.need)return units.some(u=>QU(u)[m.need].length);return true}
 const MGROUPS=[["📘 Kelime Çalışmaları",["kart","test","esles","dy","dinle","yaz","soyle"]],["✍️ Cümle ve Okuma",["tamamla","kur","yarim","diyalog","okuma"]],["🎯 Sınav Hazırlık",["lgs"]]];
-function modeTiles(units,from){return MGROUPS.map(([gt,keys])=>`<div class="mgh">${gt}</div><div class="modes mg${keys.length}">${keys.map(k=>[k,MODES[k]]).map(([k,m])=>{const ok=modeOk(k,units);return `<button class="mode${ok?"":" soon"}" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${ok?m.d:"Bu ünite için yakında"}</small></div>${ok?"":'<span class="soonb">Yakında</span>'}</button>`}).join("")}</div>`).join("")}
+function modeTiles(units,from){return MGROUPS.map(([gt,keys])=>`<div class="mgh">${gt}</div><div class="modes mg${keys.length}">${keys.map(k=>[k,MODES[k]]).map(([k,m])=>{const ok=modeOk(k,units);return `<button class="mode${ok?"":" soon"}" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="mi"><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${ok?m.d:"Bu ünite için yakında"}</small></div></div>${ok?"":'<span class="soonb">Yakında</span>'}</button>`}).join("")}</div>`).join("")}
 function renderUnit(u){u=+u;const U=UNITS[u],L=W.filter(w=>w.u===u),p=unitPct(u);
  app.innerHTML=topBar()+`<div class="split"><aside><div class="uhead" style="${grad(U.c)}"><div class="row"><div style="font-size:44px">${U.e}</div><div><div style="font-weight:600;opacity:.85;font-size:13px">ÜNİTE ${u+1}</div><h2>${U.n}</h2><div style="opacity:.9;font-weight:600">${U.tr}</div></div><button class="uhl" onclick="go('list',${u})">📖<span>Kelime listesi</span></button></div>
  <div class="stats3"><div><b>${L.length}</b><small>kelime</small></div><div><b>${learnedCount(u)}</b><small>öğrenildi</small></div><div><b>${dueCount([u])}</b><small>tekrar zamanı</small></div><div><b>${p}%</b><small>ilerleme</small></div></div></div>
