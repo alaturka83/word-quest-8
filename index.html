@@ -1151,6 +1151,39 @@ textarea.winp{resize:vertical;font-family:inherit}
 .katool{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px}.katool span{grid-row:1/3}
 .karows{grid-template-columns:1fr 1fr 1fr}.karow:nth-child(odd){border-right:0}.karow{border-right:1px solid #f4f2f9}
 }
+
+/* --- Rozetlerim (genişletilmiş) --- */
+.bdw{display:flex;flex-direction:column;gap:14px}
+.bdhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#f59e0b,#ea580c);border-radius:22px;padding:14px 16px;box-shadow:var(--sh)}
+.bdtro{font-size:44px;line-height:1}.bdsum{flex:1;min-width:0}.bdsum b{display:block;font-size:20px}.bdsum small{display:block;font-size:12.5px;opacity:.95;font-weight:600;margin-top:2px}
+.bdbar{height:9px;background:rgba(0,0,0,.2);border-radius:9px;overflow:hidden;margin-top:8px}.bdbar i{display:block;height:100%;background:#fff;border-radius:9px}
+.bdpc{font-size:22px;font-weight:800;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 10px}
+.bdnear{background:rgba(255,255,255,.08);border-radius:20px;padding:12px}
+.bdnh{font-weight:700;font-size:14px;margin:0 2px 8px}
+.bdng{display:grid;grid-template-columns:1fr;gap:8px}
+.bdng button{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;text-align:left;font:inherit}
+.bdng button>span{font-size:28px}.bdng button>div{flex:1;min-width:0}.bdng b{font-size:14px}.bdng small{font-size:11.5px;color:var(--mut);font-weight:600}
+.bdpr{height:7px;background:#ede9fe;border-radius:9px;overflow:hidden;margin:4px 0 2px}.bdpr i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:9px}
+.bdfil{display:flex;gap:6px;flex-wrap:wrap}
+.bdfil button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-weight:700;font-size:13px}
+.bdfil button b{background:rgba(0,0,0,.2);border-radius:99px;padding:0 7px;font-size:11.5px}
+.bdfil button.on{background:#fff;color:#5b21b6}.bdfil button.on b{background:#7c3aed;color:#fff}
+.bdch{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;margin:0 4px 8px}.bdch small{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 9px;font-size:12px}
+.bdgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bd2{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:var(--ink);border-radius:18px;padding:12px 6px 10px;box-shadow:0 5px 0 rgba(0,0,0,.18);font:inherit;min-width:0;border:3px solid transparent;position:relative}
+.bd2.got{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff 60%)}
+.bde{font-size:34px;line-height:1.1}.bd2.off .bde{filter:grayscale(1);opacity:.4}
+.bd2 b{font-size:12.5px;margin-top:5px;line-height:1.15}.bd2 small{font-size:10.5px;color:var(--mut);line-height:1.25;margin-top:3px;flex:1}
+.bd2 .bdpr{width:100%;margin-top:7px}.bdpt{font-style:normal;font-size:10.5px;font-weight:700;color:#7c3aed}.bdok{font-style:normal;font-size:10.5px;font-weight:800;color:#b45309;margin-top:6px}
+.bd2.off .bdpt{margin-top:2px}
+.bdm .bdme{font-size:76px;line-height:1.1}.bdm h3{font-size:22px;margin:6px 0 4px}.bdm p{color:var(--mut);margin:0}
+.bdm:not(.got) .bdme{filter:grayscale(1);opacity:.45}.bdm.got{background:linear-gradient(180deg,#fffbeb,#fff 50%)}
+.bdmok{margin-top:12px;background:#fef3c7;color:#92400e;border-radius:12px;padding:9px;font-weight:700;font-size:14px}
+.bdmpr{margin-top:12px;font-size:14px;color:#4c1d95}.bdmpr .bdpr{height:10px;margin-bottom:6px}
+@media(max-width:640px){.bdng{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bdng button{flex-direction:column;text-align:center;gap:2px;padding:8px 6px}.bdng button>div{width:100%}.bdng button>span{font-size:24px}.bdng b{font-size:11.5px;display:block;line-height:1.15}.bdnear{padding:10px}.bdhead{padding:12px}.bdtro{font-size:36px}.bdsum b{font-size:17px}.bdpc{font-size:17px;padding:6px 8px}.bde{font-size:30px}.bd2 small{display:none}.bd2{padding:10px 4px 8px}}
+@media(min-width:641px){.bdgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bdng{grid-template-columns:repeat(3,1fr)}.bdng button{flex-direction:column;text-align:center}.bdng button>div{width:100%}}
+@media(min-width:1000px){#app.r-badges{max-width:1400px!important}.bdgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.bd2{padding:16px 8px 12px}.bde{font-size:42px}.bd2 b{font-size:14px}.bd2 small{font-size:11.5px}.bdhead{padding:18px 22px}.bdtro{font-size:56px}.bdsum b{font-size:24px}
+.bdng button{flex-direction:row;text-align:left}}
 </style>
 </head>
 <body>
@@ -1227,8 +1260,49 @@ const BADGES=[
  {id:"voice",e:"🗣️",t:"Bülbül",d:"20 kelimeyi doğru telaffuz et"},
  {id:"goal",e:"🎯",t:"Hedefçi",d:"Günlük hedefi tamamla"},
  {id:"lvl5",e:"🦸",t:"Seviye 5",d:"5. seviyeye ulaş"},
- {id:"fixer",e:"🩹",t:"Tamirci",d:"Yanlışlarından 20 kelimeyi düzelt"}
+ {id:"fixer",e:"🩹",t:"Tamirci",d:"Yanlışlarından 20 kelimeyi düzelt"},
+ {id:"s14",e:"☄️",t:"14 Günlük Seri",d:"14 gün üst üste çalış"},
+ {id:"s60",e:"🌋",t:"60 Günlük Seri",d:"60 gün üst üste çalış"},
+ {id:"s100",e:"🏯",t:"100 Günlük Seri",d:"100 gün üst üste çalış"},
+ {id:"w10",e:"🌱",t:"İlk 10 Kelime",d:"10 kelimeyi iyi öğren"},
+ {id:"w100",e:"📒",t:"100 Kelime",d:"100 kelimeyi iyi öğren"},
+ {id:"w1000",e:"📚",t:"1000 Kelime",d:"1000 kelimeyi iyi öğren"},
+ {id:"wall",e:"🧙",t:"Kelime Büyücüsü",d:"Listedeki tüm kelimeleri iyi öğren"},
+ {id:"master50",e:"👑",t:"Usta Ezberci",d:"50 kelimeyi usta seviyesine çıkar (5 çubuk)"},
+ {id:"unit3",e:"🥉",t:"Üç Ünite",d:"3 üniteyi %100 yap"},
+ {id:"unit5",e:"🥈",t:"Beş Ünite",d:"5 üniteyi %100 yap"},
+ {id:"unitall",e:"🥇",t:"Büyük Usta",d:"10 ünitenin hepsini %100 yap"},
+ {id:"half",e:"🧭",t:"Yarı Yol",d:"Her ünitede en az %50 ilerle"},
+ {id:"lvl10",e:"🦅",t:"Seviye 10",d:"10. seviyeye ulaş"},
+ {id:"lvl20",e:"🐉",t:"Seviye 20",d:"20. seviyeye ulaş"},
+ {id:"xp1000",e:"💰",t:"1000 XP",d:"Toplam 1000 XP topla"},
+ {id:"xp10000",e:"🏦",t:"10.000 XP",d:"Toplam 10.000 XP topla"},
+ {id:"combo25",e:"🌪️",t:"Kombo 25",d:"Art arda 25 doğru"},
+ {id:"voice100",e:"🎤",t:"Sahne Yıldızı",d:"100 kelimeyi doğru telaffuz et"},
+ {id:"fixer100",e:"🛠️",t:"Usta Tamirci",d:"Yanlışlarından 100 kelimeyi düzelt"},
+ {id:"goal7",e:"📅",t:"Hedef Avcısı",d:"Günlük hedefi 7 kez tamamla"},
+ {id:"goal30",e:"🗓️",t:"Disiplin Abidesi",d:"Günlük hedefi 30 kez tamamla"},
+ {id:"ses50",e:"🎮",t:"Çalışkan",d:"50 çalışma turu bitir"},
+ {id:"ses200",e:"🕹️",t:"Azim Makinesi",d:"200 çalışma turu bitir"},
+ {id:"explorer",e:"🗺️",t:"Kâşif",d:"Bütün çalışma türlerini en az bir kez dene"},
+ {id:"lgs50",e:"🎯",t:"LGS Avcısı",d:"50 farklı LGS sorusunu doğru çöz"},
+ {id:"perfect10",e:"💠",t:"Kusursuz",d:"10 turu hiç yanlışsız bitir"},
+ {id:"early",e:"🐓",t:"Erkenci Kuş",d:"Sabah 8'den önce bir tur bitir"},
+ {id:"night",e:"🦉",t:"Gece Kuşu",d:"Akşam 22'den sonra bir tur bitir"},
+ {id:"weekend",e:"🏖️",t:"Hafta Sonu Savaşçısı",d:"Cumartesi ya da pazar bir tur bitir"}
 ];
+const BCAT=[["start","🚀","Başlangıç",["first","goal","w10","early","night","weekend"]],["streak","🔥","Seri",["s3","s7","s14","s30","s60","s100"]],["words","📚","Kelime",["w50","w100","w200","w500","w1000","wall","master50"]],["units","🏆","Ünite",["unit","unit3","unit5","unitall","half"]],["play","🎮","Oyun Ustalığı",["perfect","perfect10","combo10","combo25","fast","voice","voice100","fixer","fixer100","explorer","lgs50"]],["level","⭐","Seviye ve Emek",["lvl5","lvl10","lvl20","xp1000","xp10000","goal7","goal30","ses50","ses200"]],["exam","📝","LGS Denemeleri",["ex1","ex10","exfast","exup","ex100","exday","exlisten","exall","exnet"]]];
+const ALLMODES=()=>MGROUPS.flatMap(g=>g[1]);
+function unitsDone(){let n=0;for(let u=0;u<10;u++)if(unitPct(u)>=100)n++;return n}
+function masterCount(){return W.filter(w=>box(w.id)>=5).length}
+const BPROG={s3:()=>[S.streak,3],s7:()=>[S.streak,7],s14:()=>[S.streak,14],s30:()=>[S.streak,30],s60:()=>[S.streak,60],s100:()=>[S.streak,100],
+ w10:()=>[learnedCount(),10],w50:()=>[learnedCount(),50],w100:()=>[learnedCount(),100],w200:()=>[learnedCount(),200],w500:()=>[learnedCount(),500],w1000:()=>[learnedCount(),1000],wall:()=>[learnedCount(),W.length],master50:()=>[masterCount(),50],
+ unit:()=>[unitsDone(),1],unit3:()=>[unitsDone(),3],unit5:()=>[unitsDone(),5],unitall:()=>[unitsDone(),10],half:()=>[[...Array(10).keys()].filter(u=>unitPct(u)>=50).length,10],
+ lvl5:()=>[lvlOf(S.xp),5],lvl10:()=>[lvlOf(S.xp),10],lvl20:()=>[lvlOf(S.xp),20],xp1000:()=>[S.xp,1000],xp10000:()=>[S.xp,10000],
+ combo10:()=>[S.st.combo||0,10],combo25:()=>[S.st.combo||0,25],voice:()=>[S.st.voice||0,20],voice100:()=>[S.st.voice||0,100],fixer:()=>[S.st.fixed||0,20],fixer100:()=>[S.st.fixed||0,100],
+ goal7:()=>[S.st.goals||0,7],goal30:()=>[S.st.goals||0,30],ses50:()=>[S.st.done||0,50],ses200:()=>[S.st.done||0,200],perfect10:()=>[S.st.perfect||0,10],
+ explorer:()=>[ALLMODES().filter(k=>(S.st.modes||{})[k]).length,ALLMODES().length],lgs50:()=>[Object.values(S.qs||{}).filter(v=>v===1).length,50],
+ ex100:()=>[(S.ex&&S.ex.tot)||0,100],exlisten:()=>[(S.ex&&S.ex.listen)||0,20]};
 
 /* ---------- state ---------- */
 const KEY="wq8_v1";
@@ -1304,11 +1378,12 @@ function toast(html,ms=2400){const t=document.createElement("div");t.className="
 /* ---------- progress ---------- */
 function addXp(n){if(n<=0)return;rollDay();const before=lvlOf(S.xp);const goalBefore=S.todayXp>=S.goal;S.xp+=n;S.todayXp+=n;const t=today();
  if(S.last!==t){S.streak=(S.last===t-1)?S.streak+1:1;S.last=t}
- if(!goalBefore&&S.todayXp>=S.goal){setTimeout(()=>{toast("🎯 Günlük hedef tamam! Harikasın!");confetti(80)},400);award("goal")}
+ if(!goalBefore&&S.todayXp>=S.goal){setTimeout(()=>{toast("🎯 Günlük hedef tamam! Harikasın!");confetti(80)},400);S.st.goals=(S.st.goals||0)+1;award("goal")}
  const after=lvlOf(S.xp);if(after>before){setTimeout(()=>{SFX.lvl();confetti(160);toast(`🆙 Seviye ${after}! <b>${TITLES[Math.min(after-1,TITLES.length-1)]}</b>`,3000)},700)}
  checkBadges();save()}
 function award(id){if(S.badges[id])return;S.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);save();setTimeout(()=>toast(`<span style="font-size:28px">${b.e}</span> Yeni rozet: ${b.t}`,3000),1200)}
-function checkBadges(){if(S.streak>=3)award("s3");if(S.streak>=7)award("s7");if(S.streak>=30)award("s30");const lc=learnedCount();if(lc>=50)award("w50");if(lc>=200)award("w200");if(lc>=500)award("w500");if(lvlOf(S.xp)>=5)award("lvl5");if(S.st.combo>=10)award("combo10");if(S.st.voice>=20)award("voice");if(S.st.fixed>=20)award("fixer");for(let u=0;u<10;u++)if(unitPct(u)>=100){award("unit");break}}
+function checkBadges(){if(S.streak>=3)award("s3");if(S.streak>=7)award("s7");if(S.streak>=30)award("s30");const lc=learnedCount();if(lc>=50)award("w50");if(lc>=200)award("w200");if(lc>=500)award("w500");if(lvlOf(S.xp)>=5)award("lvl5");if(S.st.combo>=10)award("combo10");if(S.st.voice>=20)award("voice");if(S.st.fixed>=20)award("fixer");for(let u=0;u<10;u++)if(unitPct(u)>=100){award("unit");break}
+ for(const id in BPROG){if(S.badges[id])continue;try{const [c,m]=BPROG[id]();if(m>0&&c>=m)award(id)}catch(e){}}}
 function markRight(id,fromWrongMode){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);if(s.b===0){s.b=1;s.d=t+1}else if(s.d<=t){s.b=Math.min(5,s.b+1);s.d=t+INT[s.b]}S.w[id]=s;
  if(S.wrong[id]){if(fromWrongMode){S.wrong[id]--;if(S.wrong[id]<=0){delete S.wrong[id];S.st.fixed++}}}save()}
 function markWrong(id){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);s.b=1;s.d=t;S.w[id]=s;S.wrong[id]=2;save()}
@@ -1383,7 +1458,22 @@ function renderWrong(){const ids=Object.keys(S.wrong).filter(id=>BYID[id]);
  <div class="quick" style="margin-bottom:16px"><button class="qbtn" style="${grad(["#f43f5e","#be123c"])}" onclick="startGame('test',null,['wrong'],true)"><span>⚡</span><div>Hızlı Test<small>Yanlışlarla</small></div></button><button class="qbtn" style="${grad(["#8b5cf6","#6d28d9"])}" onclick="startGame('kart',null,['wrong'],true)"><span>🃏</span><div>Kartlar<small>Yanlışlarla</small></div></button><button class="qbtn" style="${grad(["#0ea5e9","#0369a1"])}" onclick="startGame('dinle',null,['wrong'],true)"><span>🎧</span><div>Dinle Bul<small>Yanlışlarla</small></div></button><button class="qbtn" style="${grad(["#f97316","#c2410c"])}" onclick="startGame('yaz',null,['wrong'],true)"><span>🔤</span><div>Harf Diz<small>Yanlışlarla</small></div></button></div>
  <div class="list">${ids.map(id=>wordRow(BYID[id])).join("")}</div>`:`<div class="empty"><div class="e">🎉</div>Hiç yanlışın yok!<br><span style="opacity:.85;font-weight:600">Bir oyunda yanlış yaptığın kelimeler burada birikir.</span></div>`)}
 
-function renderBadges(){app.innerHTML=topBar("Rozetlerim")+`<div class="badges">${BADGES.map(b=>`<div class="bdg ${S.badges[b.id]?"":"off"}"><div class="e">${b.e}</div><b>${b.t}</b><small>${b.d}</small></div>`).join("")}</div>`}
+let bdgF="all";
+function bInfo(b){const got=S.badges[b.id];let pr=null;if(!got&&BPROG[b.id]){try{const [c,m]=BPROG[b.id]();pr=[Math.min(c,m),m]}catch(e){}}return{got,pr}}
+function bDate(t){return new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"})}
+function bCard(b){const {got,pr}=bInfo(b);const pc=pr?Math.round(pr[0]/pr[1]*100):0;
+ return `<button class="bd2 ${got?"got":"off"}" onclick="bShow('${b.id}')"><span class="bde">${b.e}</span><b>${b.t}</b><small>${b.d}</small>${got?`<em class="bdok">✓ ${bDate(got)}</em>`:pr?`<span class="bdpr"><i style="width:${pc}%"></i></span><em class="bdpt">${pr[0]} / ${pr[1]}</em>`:`<em class="bdpt">🔒 Kilitli</em>`}</button>`}
+function bShow(id){const b=BADGES.find(x=>x.id===id);const {got,pr}=bInfo(b);const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div class="mbox bdm ${got?"got":""}"><div class="bdme">${b.e}</div><h3>${b.t}</h3><p>${b.d}</p>${got?`<div class="bdmok">🎉 ${bDate(got)} tarihinde kazandın!</div>`:pr?`<div class="bdmpr"><div class="bdpr"><i style="width:${Math.round(pr[0]/pr[1]*100)}%"></i></div><b>${pr[0]} / ${pr[1]}</b> · ${pr[1]-pr[0]} kaldı</div>`:`<div class="bdmpr">🔒 Henüz kazanılmadı. Görevi tamamlayınca açılır.</div>`}<button class="next" style="width:100%;margin-top:14px" onclick="this.closest('.modal').remove()">Tamam</button></div>`;
+ m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
+function renderBadges(){checkBadges();const tot=BADGES.length,n=BADGES.filter(b=>S.badges[b.id]).length,pc=Math.round(n/tot*100);
+ const near=BADGES.filter(b=>!S.badges[b.id]&&BPROG[b.id]).map(b=>{const [c,m]=BPROG[b.id]();return{b,r:Math.min(c,m)/m}}).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,3);
+ const last=BADGES.filter(b=>S.badges[b.id]).sort((a,b)=>S.badges[b.id]-S.badges[a.id])[0];
+ const vis=b=>bdgF==="all"||(bdgF==="got"?!!S.badges[b.id]:!S.badges[b.id]);
+ app.innerHTML=topBar("Rozetlerim")+`<div class="bdw"><section class="bdhead"><div class="bdtro">🏅</div><div class="bdsum"><b>${n} / ${tot} rozet</b><small>${n?`Son kazandığın: ${last.e} ${last.t}`:"İlk rozetini kazanmak için bir çalışma bitir!"}</small><div class="bdbar"><i style="width:${pc}%"></i></div></div><div class="bdpc">%${pc}</div></section>
+ ${near.length?`<section class="bdnear"><div class="bdnh">🎯 Kazanmaya en yakın</div><div class="bdng">${near.map(x=>{const [c,m]=BPROG[x.b.id]();return `<button onclick="bShow('${x.b.id}')"><span>${x.b.e}</span><div><b>${x.b.t}</b><div class="bdpr"><i style="width:${Math.round(x.r*100)}%"></i></div><small>${Math.min(c,m)} / ${m}</small></div></button>`}).join("")}</div></section>`:""}
+ <div class="bdfil">${[["all","Tümü",tot],["got","✓ Kazandığım",n],["off","🔒 Kalan",tot-n]].map(([k,t,c])=>`<button class="${bdgF===k?"on":""}" onclick="bdgF='${k}';render()">${t}<b>${c}</b></button>`).join("")}</div>
+ ${BCAT.map(([k,e,t,ids])=>{const L=ids.map(id=>BADGES.find(b=>b.id===id)).filter(Boolean);const g=L.filter(b=>S.badges[b.id]).length;const V=L.filter(vis);if(!V.length)return "";return `<section class="bdcat"><div class="bdch"><span>${e} ${t}</span><small>${g} / ${L.length}</small></div><div class="bdgrid">${V.map(bCard).join("")}</div></section>`}).join("")}</div>`}
 
 let mixSel=[0,1,2,3,4,5,6,7,8,9];
 function renderMix(){const cnt=W.filter(w=>mixSel.includes(w.u)).length;app.innerHTML=topBar("Karışık Tekrar")+`<div class="split mixsplit"><aside>
@@ -1567,7 +1657,7 @@ function right(id){G.ok++;G.combo++;G.best=Math.max(G.best,G.combo);S.st.combo=M
 function wrong(id){G.bad++;G.combo=0;markWrong(id);if(!G.missed.includes(id))G.missed.push(id);SFX.bad();buzz([60,40,60])}
 function fb(ok,w,extra){return `<div class="feedback ${ok?"ok":"bad"}"><div style="font-size:30px">${ok?["🎉","🌟","💪","😎","🚀"][Math.random()*5|0]:"😬"}</div><div class="t">${ok?["Harika!","Süper!","Doğru!","Mükemmel!","Bravo!"][Math.random()*5|0]:"Doğrusu:"}<br><span style="font-weight:700">${esc(w.en)} = ${esc(w.tr)}</span>${extra||""}</div><button class="next" onclick="nextQ()">Devam ➜</button></div>`}
 function nextQ(){G.i++;if(G.i>=G.total)finish();else G.render()}
-function finish(){G.done=true;app.className="r-res";const acc=G.ok+G.bad?G.ok/(G.ok+G.bad):1;const stars=acc>=.9?3:acc>=.7?2:acc>=.4?1:0;const bonus=stars*5;G.xp+=bonus;addXp(G.xp);award("first");if(G.bad===0&&G.ok>=5)award("perfect");if(G.mode==="esles"&&G.bad<=2&&(Date.now()-G.t0)/1000<40*G.total)award("fast");
+function finish(){G.done=true;app.className="r-res";const acc=G.ok+G.bad?G.ok/(G.ok+G.bad):1;const stars=acc>=.9?3:acc>=.7?2:acc>=.4?1:0;const bonus=stars*5;G.xp+=bonus;addXp(G.xp);award("first");S.st.done=(S.st.done||0)+1;S.st.modes=S.st.modes||{};S.st.modes[G.mode]=1;if(G.bad===0&&G.ok>=5){award("perfect");S.st.perfect=(S.st.perfect||0)+1}{const d=new Date(),h=d.getHours();if(h<8)award("early");if(h>=22)award("night");if(d.getDay()===0||d.getDay()===6)award("weekend")}checkBadges();save();if(G.mode==="esles"&&G.bad<=2&&(Date.now()-G.t0)/1000<40*G.total)award("fast");
  if(stars>=2){SFX.win();confetti(stars===3?160:80)}
  const msg=["Pes etmek yok, tekrar dene! 💪","İyi başlangıç! 👍","Çok iyi! 🌟","Muhteşem! 🏆"][stars];
  app.innerHTML=`<div class="res"><div style="font-size:70px" class="pop">${["😅","🙂","😃","🤩"][stars]}</div><h2 style="font-size:28px;font-weight:700">${msg}</h2><div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?"":"off"}">⭐</span>`).join("")}</div>
