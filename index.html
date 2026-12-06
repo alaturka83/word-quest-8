@@ -427,6 +427,17 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 
 @font-face{font-family:"AppEmoji";src:url(emoji.woff2) format("woff2");font-display:block}
 html.pc-emoji body{font-family:"AppEmoji",system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+
+.okul{position:absolute;left:10px;top:10px;background:#fff;color:#c2410c;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.setbanner{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:10px;background:#fff7ed;color:#9a3412;border:2px dashed #fb923c;border-radius:16px;padding:10px 14px;font-weight:600;font-size:14px}
+.setbanner b{background:#fb923c;color:#fff;padding:4px 10px;border-radius:99px;font-size:12px}
+.useg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.useg button{background:#f1effa;border-radius:11px;padding:6px 0;font-weight:700;font-size:13px;color:#4c1d95;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid transparent}
+.useg button span{font-size:18px}
+.useg button.on{background:#fff7ed;border-color:#fb923c;color:#c2410c}
+.srow.uni .stx small{white-space:normal}
+@media(max-width:640px){.r-home .okul{font-size:7px;padding:1px 4px;left:3px;top:3px}.r-home .setbanner{margin-top:6px;padding:6px 10px;font-size:12px}.useg button{font-size:11px;padding:4px 0}.useg button span{font-size:15px}}
+@media(min-width:1000px){.r-home .okul{left:auto;right:70px;top:15px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -490,7 +501,7 @@ function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.
 function savePP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
 function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorage.getItem("wq8_p_"+id))||{})}catch(e){return defState()}}
 function curProf(){return P.list.find(x=>x.id===P.active)||{}}
-function load(){S=readProf(P.active);if(typeof pickVoice==="function")pickVoice()}
+function load(){S=readProf(P.active);mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];if(typeof pickVoice==="function")pickVoice()}
 function save(){if(!P.active||!S)return;try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}}
 function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home")}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
@@ -576,15 +587,15 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
  app.innerHTML=topBar()+`<div class="split"><aside><div class="hero"><h2>Merhaba ${esc(S.name)}! ${S.streak>=2?"🔥":"👋"}</h2><div class="sub">${S.todayXp>=S.goal?"Bugünkü hedefini tamamladın, süpersin!":due?`Bugün tekrar zamanı gelen ${due} kelimen var.`:"Hadi bugün yeni kelimeler öğrenelim!"}</div>
  <div class="lvl"><div class="lvlbadge">${n}</div><div class="sp"><div class="row" style="justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px"><span>${TITLES[Math.min(n-1,TITLES.length-1)]}</span><span>${S.xp-a} / ${b-a} XP</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>
  <div class="goal"><div class="goalbox"><small>Günlük hedef</small><b>${S.todayXp}/${S.goal}</b><div class="bar" style="height:8px;margin-top:6px"><i style="width:${gp}%"></i></div></div><div class="goalbox"><small>Öğrenilen kelime</small><b>${learnedCount()}</b><small>/ ${W.length}</small></div><div class="goalbox"><small>Seri</small><b>🔥 ${S.streak}</b><small>gün</small></div></div></div>
- <div class="sect">⚡ Hızlı Başla</div>
+ ${S.curUnit?"":`<button class="setbanner" onclick="go('settings')">🏫 Okulda hangi ünitedesin? <b>Seç ›</b></button>`}<div class="sect">⚡ Hızlı Başla</div>
  <div class="quick">
   <button class="qbtn" style="${grad(["#f59e0b","#ea580c"])}" onclick="go('mix')"><span>🎲</span><div>Karışık Tekrar<small>Üniteleri karıştır</small></div></button>
   <button class="qbtn" style="${grad(["#f43f5e","#be123c"])}" onclick="go('wrong')"><span>🩹</span><div>Yanlışlarım<small>${wc} kelime bekliyor</small></div></button>
-  <button class="qbtn" style="${grad(["#0ea5e9","#0369a1"])}" onclick="startGame('kart',all,['home'])"><span>🃏</span><div>Günün Kartları<small>${due} tekrar · yeni kelimeler</small></div></button>
+  <button class="qbtn" style="${grad(["#0ea5e9","#0369a1"])}" onclick="startGame('kart',[0,1,2,3,4,5,6,7,8,9],['home'])"><span>🃏</span><div>Günün Kartları<small>${due} tekrar · ${S.curUnit?`Ünite 1–${S.curUnit}`:"yeni kelimeler"}</small></div></button>
   <button class="qbtn" style="${grad(["#10b981","#047857"])}" onclick="go('badges')"><span>🏅</span><div>Rozetlerim<small>${Object.keys(S.badges).length}/${BADGES.length} kazanıldı</small></div></button>
  </div>
  </aside><main><div class="sect">📚 Üniteler</div>
- <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div><div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div class="utr" style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="ucnt">${RAW[i].length} kelime · ${learnedCount(i)} öğrenildi</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
+ <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div>${S.curUnit===i+1?`<div class="okul">📍 Okulda</div>`:""}<div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div class="utr" style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="ucnt">${RAW[i].length} kelime · ${learnedCount(i)} öğrenildi</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
  <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p></main></div>`}
 
 function modeTiles(units,from){return `<div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" onclick='startGame("${k}",${JSON.stringify(units)},${JSON.stringify(from)})'><div class="ic" style="background:${m.bg}">${m.e}</div><div class="mt"><b>${m.t}</b><small>${m.d}</small></div></button>`).join("")}</div>`}
@@ -619,6 +630,7 @@ let avOpen=false;
 function seg(opts,cur,fn){return `<div class="seg">${opts.map(([v,t])=>`<button class="${Math.abs(v-cur)<.001?"on":""}" onclick="${fn}(${v})">${t}</button>`).join("")}</div>`}
 function sRow(ic,bg,title,sub,ctrl,extra){return `<div class="srow${extra?" "+extra:""}"><div class="sic" style="background:${bg}">${ic}</div><div class="stx"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div><div class="sct">${ctrl}</div></div>`}
 function setRate(v){S.set.rate=v;save();render();speak("Hello, how are you today?")}
+function setCurUnit(v){S.curUnit=S.curUnit===v?0:v;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];save();SFX.tap();render()}
 function setGoal(v){S.goal=v;save();render()}
 function setAv(a){curProf().av=a;savePP();avOpen=false;SFX.tap();render()}
 function renameMe(){const v=prompt("Yeni adın",S.name);if(v&&v.trim()){S.name=v.trim().slice(0,16);curProf().name=S.name;savePP();save();render()}}
@@ -637,6 +649,7 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
  </div>
  <div class="sgroup"><div class="sgh">🎯 Çalışma Hedefi</div>
   ${sRow("📅","#dbeafe","Günlük hedef",`Bugün ${S.todayXp} / ${S.goal} XP`,seg([[50,"50"],[100,"100"],[150,"150"],[200,"200"]],S.goal,"setGoal"),"wide")}
+  ${sRow("🏫","#ffedd5","Okulda şu an hangi ünitedesin?",S.curUnit?`${UNITS[S.curUnit-1].e} ${S.curUnit}. Ünite: ${UNITS[S.curUnit-1].n} · Günün Kartları'nda yeni kelimeler 1–${S.curUnit}. ünitelerden gelir`:"Seçilmedi · yeni kelimeler bütün ünitelerden gelir",`<div class="useg">${UNITS.map((U,i)=>`<button class="${S.curUnit===i+1?"on":""}" onclick="setCurUnit(${i+1})" title="${U.n}"><span>${U.e}</span>${i+1}</button>`).join("")}</div>`,"wide uni")}
  </div>
  <div class="sgroup"><div class="sgh">💾 Yedekleme</div>
   ${sRow("⬇️","#dcfce7","Yedek al",`${esc(S.name)} için ilerlemeyi dosyaya indir`,`<button class="gobtn g" onclick="backup()">İndir</button>`)}
@@ -694,7 +707,7 @@ function finish(){G.done=true;app.className="r-res";const acc=G.ok+G.bad?G.ok/(G
 
 const MODEFN={};
 /* --- flashcards (Leitner) --- */
-function setupCards(pool){const t=today();let due=shuf(pool.filter(w=>box(w.id)>0&&ws(w.id).d<=t));if(G.wrongMode)due=shuf(pool);const fresh=G.wrongMode?[]:shuf(pool.filter(w=>box(w.id)===0));let deck=due.slice(0,15);deck=deck.concat(fresh.slice(0,Math.max(0,Math.min(10,15-deck.length))));if(!deck.length)deck=prioritized(pool,10);G.q=deck;G.total=deck.length;G.again=new Set()}
+function setupCards(pool){const t=today();let due=shuf(pool.filter(w=>box(w.id)>0&&ws(w.id).d<=t));if(G.wrongMode)due=shuf(pool);const daily=G.from&&G.from[0]==="home"&&S.curUnit;const lim=daily?S.curUnit:10;let fresh=G.wrongMode?[]:shuf(pool.filter(w=>box(w.id)===0&&w.u<lim));if(daily){const cur=fresh.filter(w=>w.u===lim-1),old=fresh.filter(w=>w.u<lim-1);const nc=Math.min(cur.length,old.length?6:10);const pick=cur.slice(0,nc).concat(old.slice(0,10-nc));fresh=shuf(pick.length<10?pick.concat(cur.slice(nc,nc+10-pick.length)):pick)}let deck=due.slice(0,15);deck=deck.concat(fresh.slice(0,Math.max(0,Math.min(10,15-deck.length))));if(!deck.length)deck=prioritized(pool,10);G.q=deck;G.total=deck.length;G.again=new Set()}
 MODEFN.kart=()=>{const w=G.q[G.i];const b=box(w.id);
  app.innerHTML=gameTop()+`<div class="flip" id="fl" onclick="flipCard()"><div class="flipin">
  <div class="face"><div class="qlabel">${b===0?"🆕 Yeni kelime":"Tekrar · Kutu "+b}</div><div class="qword">${esc(w.en)}</div><div><button class="say" onclick="event.stopPropagation();speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")})">🔊 Dinle</button><button class="say" onclick="event.stopPropagation();speak(${JSON.stringify(w.en).replace(/"/g,"&quot;")},1)">🐢</button></div><div style="color:var(--mut);margin-top:16px;font-weight:700">👆 Anlamını görmek için dokun</div><div class="boxdots">${[1,2,3,4,5].map(i=>`<i class="${b>=i?"on":""}"></i>`).join("")}</div></div>
