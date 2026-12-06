@@ -1186,6 +1186,23 @@ textarea.winp{resize:vertical;font-family:inherit}
 .bdng button{flex-direction:row;text-align:left}}
 .qbtn .ql2{display:block;white-space:nowrap;font-style:normal;font-size:inherit;font-weight:inherit}
 .unum{line-height:1;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em;aspect-ratio:1;box-sizing:border-box;padding:0;text-box:trim-both cap alphabetic}
+/* ana ekran: kısayoldan/uygulama olarak açılınca da kesin tek ekran */
+@media(max-width:999px) and (min-height:540px){
+#app.r-home{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.r-home .split,.r-home .split>main{min-height:0}
+.r-home .ulist{min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+.r-home .urow{min-height:0;container-type:size}
+.r-home .utx{max-height:100%;overflow:hidden}
+@container (max-height:60px){.r-home .urow .utx small{display:none}}
+@container (max-height:40px){.r-home .urow .ubr{display:none}.r-home .urow .unum{width:24px;height:24px;font-size:13px}}
+}
+@media(min-width:1000px) and (min-height:540px){
+#app.r-home{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+#app.r-home .split{flex:1;min-height:0!important}
+#app.r-home .split>aside,#app.r-home .split>main{height:100%!important;min-height:0}
+#app.r-home .ulist{min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+#app.r-home .urow{min-height:0}
+}
 </style>
 </head>
 <body>
