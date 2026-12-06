@@ -771,6 +771,20 @@ textarea.winp{resize:vertical;font-family:inherit}
 .gok{color:#7c3aed;font-weight:700;font-size:20px}
 @media(min-width:1000px){.exgmenu{align-items:center}.exgsheet{border-radius:24px}}
 .bootmsg{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;padding:24px}.bootmsg b{font-size:20px}.bootmsg small{opacity:.8;max-width:320px;line-height:1.4}.bootspin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:bsp 1s linear infinite;margin-bottom:8px}@keyframes bsp{to{transform:rotate(360deg)}}
+.ulist{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:10px}
+.urow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.18);min-width:0;font:inherit;border:0;cursor:pointer}
+.urow:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.unum{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--c2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.uem{flex:none;font-size:26px;line-height:1}
+.utx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.utx b{font-size:16px;line-height:1.15;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.utx b em{font-style:normal;font-size:10px;font-weight:700;background:#fff;color:#b91c1c;border-radius:99px;padding:1px 6px}
+.utx small{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubar{display:block;height:6px;border-radius:9px;background:rgba(0,0,0,.22);margin-top:4px;overflow:hidden}.ubar u{display:block;height:100%;background:#fff;border-radius:9px}
+.ubr{display:flex;align-items:center;gap:6px;margin-top:4px}.ubr .ubar{flex:1;margin-top:0}.upc2{display:none;font-size:11px;font-weight:800}
+.upc{flex:none;font-weight:800;font-size:13px;background:rgba(0,0,0,.2);padding:3px 8px;border-radius:99px}
+@media(max-width:640px){.ulist{gap:8px}.urow{gap:8px;padding:9px 10px;border-radius:16px;align-items:flex-start}.unum{width:26px;height:26px;font-size:14px;margin-top:1px}.uem{display:none}.utx b{font-size:14px}.utx b em{font-size:9px}.utx small{font-size:11.5px}.ucn{display:none}.upc{display:none}.upc2{display:block}.ubar{height:5px}}
+@media(min-width:1000px){.r-home .ulist{flex:1;grid-template-rows:repeat(5,1fr);gap:14px}.r-home .urow{padding:14px 18px;gap:14px;border-radius:22px}.r-home .unum{width:40px;height:40px;font-size:20px}.r-home .uem{font-size:40px}.r-home .utx b{font-size:21px}.r-home .utx small{font-size:14px}.r-home .ubar{height:9px;margin-top:8px}.r-home .upc{font-size:15px;padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -962,7 +976,7 @@ function renderHome(){const n=lvlOf(S.xp),[a,b]=lvlRange(n);const pct=Math.round
  </div>
  ${examHomeCard()}
  </aside><main><div class="sect">📚 Üniteler</div>
- <div class="units">${UNITS.map((U,i)=>{const p=unitPct(i);return `<button class="unit" style="${grad(U.c)}" onclick="go('unit',${i})"><div class="pc">${p===100?"🏆":p+"%"}</div>${S.curUnit===i+1?`<div class="okul">📍 Okulda</div>`:""}<div class="em">${U.e}</div><div class="no">ÜNİTE ${i+1}</div><div class="nm">${U.n}</div><div class="utr" style="font-size:12px;opacity:.9;margin-bottom:8px">${U.tr}</div><div class="ucnt">${W.filter(w=>w.u===i).length} kelime · ${learnedCount(i)} öğrenildi</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join("")}</div>
+ <div class="ulist">${UNITS.map((U,i)=>{const p=unitPct(i),n=W.filter(w=>w.u===i).length;return `<button class="urow" style="--c1:${U.c[0]};--c2:${U.c[1]}" onclick="go('unit',${i})"><span class="unum">${i+1}</span><span class="uem">${U.e}</span><span class="utx"><b>${U.n}${S.curUnit===i+1?`<em>📍 Okulda</em>`:""}</b><small>${U.tr}<span class="ucn"> · ${n} kelime</span></small><span class="ubr"><i class="ubar"><u style="width:${p}%"></u></i><span class="upc2">${p===100?"🏆":p+"%"}</span></span></span><span class="upc">${p===100?"🏆":p+"%"}</span></button>`}).join("")}</div>
  <p class="note">İlerlemen bu cihazda saklanır · Ayarlar'dan yedek alabilirsin</p></main></div>`}
 
 function modeOk(k,units){const m=MODES[k];if(m.need==="ex")return W.some(w=>units.includes(w.u)&&w.ex);if(m.need)return units.some(u=>QU(u)[m.need].length);return true}
