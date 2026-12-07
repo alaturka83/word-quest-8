@@ -114,6 +114,12 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#faf9ff}tbody tr:last-child td
 .scard .r2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#faf9ff;border-radius:11px;padding:7px 2px;text-align:center}
 .scard .r2 b{display:block;font-size:15px}.scard .r2 small{font-size:10.5px;color:var(--mut);font-weight:600}
 .scard .r3{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);font-weight:600}.scard .r3 .pb{flex:1}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid #cfc8e8;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;flex:none;background:#fff}
+.ck.on{background:var(--r);border-color:var(--r)}tr.sel,.scard.sel{background:#fff5f5}.scard.sel{box-shadow:0 0 0 2px var(--r),var(--sh)}
+.selbtn{display:none;padding:10px 12px}.btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.selbar{display:none}.selbar.on{display:flex;align-items:center;gap:10px;position:sticky;bottom:16px;z-index:25;background:#1f1a3a;color:#fff;border-radius:16px;padding:10px;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .2s}
+.selbar .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:0;padding:10px 13px}.selbar .st{flex:1;min-width:0}.selbar .st b{display:block;font-size:15px}.selbar .st button{color:#c4b5fd;font-weight:700;font-size:12.5px;padding:0}
+.selbar .btn.r{background:#ef4444;color:#fff}
 /* ---------- detay ---------- */
 .dhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh)}
 .dhead .avt{width:64px;height:64px;font-size:40px;border-radius:18px;background:#fff}.dhead .avt i{width:16px;height:16px;border-width:3px}
@@ -192,6 +198,7 @@ body{font-size:14.5px}
 .chart{height:140px;gap:3px}.chart small{font-size:9.5px}.chart>div:nth-child(even) small{visibility:hidden}.chart i span{font-size:9.5px}
 .ubars div{grid-template-columns:118px minmax(0,1fr) 38px;gap:8px;font-size:12.5px}
 .tools{position:sticky;top:calc(56px + var(--st));z-index:20;background:var(--bg);margin:-14px -12px 8px;padding:10px 12px 8px;gap:8px}
+.selbtn{display:inline-flex}.selbar.on{position:fixed;left:10px;right:10px;bottom:calc(74px + var(--sb));margin:0}
 .search{min-width:0;font-size:16px;padding:10px 12px}.sortsel{padding:10px 8px;font-size:13px;max-width:132px}
 .fchips{margin:0 -12px 10px;padding:0 12px 2px}
 .cards{grid-template-columns:minmax(0,1fr)}
@@ -218,7 +225,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 const DAY=86400000,MOB=()=>innerWidth<768;
 let W=[],BYID={},EXD={groups:[]},WTOT=1381;
-const ST={list:null,at:0,view:"dash",arg:null,q:"",sort:"last",dir:-1,flt:"all",err:"",busy:false};
+const ST={list:null,at:0,view:"dash",arg:null,q:"",sort:"last",dir:-1,flt:"all",err:"",busy:false,sel:null,orph:[],onames:[]};
 /* ---------- yardımcılar ---------- */
 function toast(t,ms=2400){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
 function modal(html){const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="mbox">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);const i=m.querySelector("input");if(i&&!MOB())setTimeout(()=>i.focus(),60);return m}
@@ -265,9 +272,10 @@ function renderLogin(msg){root.innerHTML=`<div class="login"><div class="lcard">
 /* ---------- veri ---------- */
 async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.json").then(r=>r.json()),fetch("denemeler.json").then(r=>r.json())]);
  W=[];BYID={};(k.units||[]).forEach((L,u)=>L.forEach(w=>{const o={id:w.id,u,en:w.en,tr:w.tr};W.push(o);BYID[w.id]=o}));WTOT=W.length||1381;EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
-async function loadList(){let out=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
- (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u)return;let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
- ST.list=out;ST.at=Date.now()}
+async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
+ (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
+ let nm=[];tok="";try{do{const r=await api("names?pageSize=300&mask.fieldPaths=t"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)break;const j=await r.json();(j.documents||[]).forEach(d=>nm.push(d.name.split("/").pop()));tok=j.nextPageToken||""}while(tok)}catch(e){}
+ const us=new Set(out.map(x=>x.u));ST.list=out;ST.orph=orph;ST.onames=nm.filter(n=>!us.has(n));ST.at=Date.now()}
 async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.querySelectorAll(".rf");b.forEach(x=>x.classList.add("spinning"));
  try{await loadList();ST.err="";if(!silent)toast("🔄 Güncellendi",1400)}catch(e){if(!silent)toast(e.message==="net"?"📶 Bağlanılamadı":"❌ Yenilenemedi");if(e.message==="login"){logout();return}}finally{ST.busy=false}render()}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list&&Date.now()-ST.at>180000)refresh(true)});
@@ -316,10 +324,10 @@ const FLT=[["all","Tümü",()=>true],["d1","🟢 Bugün",x=>Date.now()-x.upd<DAY
 function sval(x,k){return k==="n"?(x.s.n||x.u).toLocaleLowerCase("tr"):k==="last"?x.upd:k==="wk"?week(x):(x.s[k]||0)}
 function sortBy(k){if(ST.sort===k)ST.dir*=-1;else{ST.sort=k;ST.dir=k==="n"?1:-1}fillStu()}
 function viewStu(){shell("Öğrenciler",`${ST.list.length} kayıtlı öğrenci · 🔄 ${ago(ST.at)}`,`<div class="tools"><input class="search" id="q" type="search" placeholder="🔍 Ad ya da kullanıcı adı" value="${esc(ST.q)}" oninput="ST.q=this.value;fillStu()" enterkeyhint="search">
- <select class="sortsel" id="ss" onchange="ST.sort=this.value;ST.dir=this.value==='n'?1:-1;fillStu()" aria-label="Sırala">${SORTS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
+ <button class="btn ghost selbtn" id="selb" onclick="selMode()" aria-label="Seç">☑️</button><select class="sortsel" id="ss" onchange="ST.sort=this.value;ST.dir=this.value==='n'?1:-1;fillStu()" aria-label="Sırala">${SORTS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
  <div class="fchips" id="fc"></div>
  <div class="tbl"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div><div class="cards" id="cd"></div>
- <p class="note">🟢 son 24 saat · 🟡 bu hafta · 🔴 bir haftadan uzun süredir çalışmadı</p>`,`<button class="btn g" onclick="excel()">📊 Excel'e aktar</button><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button>`);fillStu()}
+ <p class="note">🟢 son 24 saat · 🟡 bu hafta · 🔴 bir haftadan uzun süredir çalışmadı</p><div class="selbar" id="sb"></div>`,`<button class="btn ghost" onclick="selMode()">☑️ Seç</button><button class="btn g" onclick="excel()">📊 Excel'e aktar</button><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button>`);fillStu()}
 function fillStu(){const q=ST.q.trim().toLocaleLowerCase("tr");const base=ST.list.filter(x=>!q||x.u.includes(q.replace(/\s+/g,"_"))||(x.s.n||"").toLocaleLowerCase("tr").includes(q));
  const f=FLT.find(z=>z[0]===ST.flt)||FLT[0];let L=base.filter(f[2]);
  L.sort((a,b)=>{const va=sval(a,ST.sort),vb=sval(b,ST.sort);return (va>vb?1:va<vb?-1:0)*ST.dir});
@@ -328,12 +336,27 @@ function fillStu(){const q=ST.q.trim().toLocaleLowerCase("tr");const base=ST.lis
  const COLS=[["n","Öğrenci"],["lv","Seviye"],["xp","XP"],["sk","Seri"],["le","Öğrenilen"],["wk","Bu hafta"],["ex","Deneme"],["last","Son çalışma"]];
  $("#th").innerHTML=COLS.map(([k,t])=>`<th class="${k!=="n"?"c":""} ${ST.sort===k?"on":""}" onclick="sortBy('${k}')">${t}${ST.sort===k?(ST.dir<0?" ↓":" ↑"):""}</th>`).join("");
  const pct=x=>Math.round((x.s.le||0)/WTOT*100),emp=`<div class="empty">${ST.list.length?"Bu filtreye uyan öğrenci yok.":"Henüz bulut hesabı oluşturan öğrenci yok."}</div>`;
- $("#tb").innerHTML=L.length?L.map(x=>`<tr onclick="go('det','${x.u}')"><td><div class="who"><span class="avt">${x.s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div><b>${esc(x.s.n||x.u)}</b><small>@${esc(x.u)} · ${esc(x.dev)}</small></div></div></td>
+ const SEL=ST.sel,ck=x=>SEL?`<span class="ck ${SEL.has(x.u)?"on":""}">${SEL.has(x.u)?"✓":""}</span>`:"",clk=x=>SEL?`selTog('${x.u}')`:`go('det','${x.u}')`;ST.vis=L.map(x=>x.u);
+ $("#tb").innerHTML=L.length?L.map(x=>`<tr class="${SEL&&SEL.has(x.u)?"sel":""}" onclick="${clk(x)}"><td><div class="who">${ck(x)}<span class="avt">${x.s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div><b>${esc(x.s.n||x.u)}</b><small>@${esc(x.u)} · ${esc(x.dev)}</small></div></div></td>
   <td class="c"><b>${x.s.lv||1}</b></td><td class="c">${num(x.s.xp)}</td><td class="c">🔥 ${x.s.sk||0}</td><td><div class="pb"><i><u style="width:${pct(x)}%"></u></i><b>${x.s.le||0}<small style="color:var(--mut)"> / ${WTOT}</small></b></div></td>
   <td class="c" style="color:${week(x)?"var(--g)":"var(--mut)"};font-weight:700">${week(x)?"+"+num(week(x)):"—"}</td><td class="c">${x.s.ex||0}</td><td class="c"><span class="tag ${dot(x.upd)}">${ago(x.upd)}</span></td></tr>`).join(""):`<tr><td colspan="8">${emp}</td></tr>`;
- $("#cd").innerHTML=L.length?L.map(x=>`<button class="scard" onclick="go('det','${x.u}')"><div class="r1"><div class="who"><span class="avt">${x.s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div><b>${esc(x.s.n||x.u)}</b><small>@${esc(x.u)} · ${esc(x.dev)}</small></div></div><span class="tag ${dot(x.upd)}">${ago(x.upd)}</span></div>
+ $("#cd").innerHTML=L.length?L.map(x=>`<button class="scard ${SEL&&SEL.has(x.u)?"sel":""}" onclick="${clk(x)}"><div class="r1">${ck(x)}<div class="who"><span class="avt">${x.s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div><b>${esc(x.s.n||x.u)}</b><small>@${esc(x.u)} · ${esc(x.dev)}</small></div></div><span class="tag ${dot(x.upd)}">${ago(x.upd)}</span></div>
   <div class="r2"><div><b>${x.s.lv||1}</b><small>Seviye</small></div><div><b>${num(x.s.xp)}</b><small>XP</small></div><div><b>🔥${x.s.sk||0}</b><small>Seri</small></div><div><b style="color:${week(x)?"var(--g)":"var(--mut)"}">${week(x)?"+"+num(week(x)):"—"}</b><small>Bu hafta</small></div></div>
-  <div class="r3"><span>📗</span><div class="pb"><i><u style="width:${pct(x)}%"></u></i><b style="color:var(--ink)">${x.s.le||0} / ${WTOT}</b></div><span>· 📝 ${x.s.ex||0}</span></div></button>`).join(""):emp}
+  <div class="r3"><span>📗</span><div class="pb"><i><u style="width:${pct(x)}%"></u></i><b style="color:var(--ink)">${x.s.le||0} / ${WTOT}</b></div><span>· 📝 ${x.s.ex||0}</span></div></button>`).join(""):emp;selBar()}
+function selMode(){ST.sel=ST.sel?null:new Set();fillStu()}
+function selTog(u){ST.sel.has(u)?ST.sel.delete(u):ST.sel.add(u);fillStu()}
+function selAll(){const v=ST.vis||[];const all=v.every(u=>ST.sel.has(u));v.forEach(u=>all?ST.sel.delete(u):ST.sel.add(u));fillStu()}
+function selBar(){const b=$("#sb"),sb=$("#selb");if(sb)sb.classList.toggle("on",!!ST.sel);document.querySelectorAll(".top .btn").forEach(x=>{if(x.textContent.includes("Seç"))x.classList.toggle("on",!!ST.sel)});if(!b)return;
+ if(!ST.sel){b.className="selbar";b.innerHTML="";return}const n=ST.sel.size,v=ST.vis||[];
+ b.className="selbar on";b.innerHTML=`<button class="btn ghost" onclick="selMode()">✕</button><div class="st"><b>${n} seçildi</b><button onclick="selAll()">${v.length&&v.every(u=>ST.sel.has(u))?"Seçimi kaldır":"Tümünü seç ("+v.length+")"}</button></div><button class="btn r" ${n?"":"disabled"} onclick="delMany()">🗑️ Sil</button>`}
+async function delAcc(x){const a=await api("sync/"+x.id,{m:"DELETE"});if(!a.ok)throw new Error("del");await api("names/"+x.u,{m:"DELETE"}).catch(()=>{})}
+async function delMany(){const L=ST.list.filter(x=>ST.sel.has(x.u));if(!L.length)return;
+ if(!await confirmBox({icon:"🗑️",danger:1,title:`${L.length} hesap silinsin mi?`,text:`${L.slice(0,6).map(x=>"@"+esc(x.u)).join(", ")}${L.length>6?" …":""}<br><br>Buluttaki kayıtları ve kullanıcı adları silinir; kullanıcı adları yeniden alınabilir hale gelir. Bu işlem geri alınamaz.`,yes:"Evet, sil"}))return;
+ let ok=0,perm=false;toast("🗑️ Siliniyor…",1200);for(const x of L){try{await delAcc(x);ok++;ST.list=ST.list.filter(y=>y!==x)}catch(e){if(e.message==="perm")perm=true}}
+ ST.sel=null;fillStu();toast(perm?"🚫 Bazı hesaplar için yetki yok":ok===L.length?`✅ ${ok} hesap silindi`:`⚠️ ${ok}/${L.length} hesap silindi`,3000)}
+async function cleanOrph(){const n=ST.orph.length+ST.onames.length;if(!n)return;if(!await confirmBox({icon:"🧹",title:"Artık kayıtlar temizlensin mi?",text:`Hiçbir öğrenciye bağlı olmayan ${ST.orph.length} eski eşitleme kaydı ve ${ST.onames.length} boşta kalan kullanıcı adı silinecek. Öğrenci hesaplarına dokunulmaz.`,yes:"Temizle"}))return;
+ let ok=0;for(const id of ST.orph){try{if((await api("sync/"+id,{m:"DELETE"})).ok)ok++}catch(e){}}for(const u of ST.onames){try{if((await api("names/"+u,{m:"DELETE"})).ok)ok++}catch(e){}}
+ toast(`🧹 ${ok}/${n} kayıt temizlendi`,2600);await refresh(true)}
 /* ---------- öğrenci detayı ---------- */
 function heatmap(h){const t=today(),dow=(new Date(t*DAY).getUTCDay()+6)%7,start=t-dow-28,mx=Math.max(1,...Object.values(h||{}));
  const lv=v=>!v?"":v<mx*.25?"l1":v<mx*.5?"l2":v<mx*.8?"l3":"l4";let c="";for(let i=0;i<35;i++){const d=start+i;const v=(h||{})[d]||0;c+=d>t?`<div class="c fu"></div>`:`<div class="c ${lv(v)} ${d===t?"td":""}" title="${new Date(d*DAY).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}: ${v} XP">${v||""}</div>`}
@@ -356,7 +379,7 @@ async function resetPin(u){const x=ST.list.find(y=>y.u===u);const m=modal(`<div 
    const w=await api("sync/"+nid,{m:"PATCH",b:JSON.stringify({fields:j.fields})});if(!w.ok)throw 0;const d=await api("sync/"+x.id,{m:"DELETE"});if(!d.ok)throw 0;x.id=nid;m.remove();toast(`✅ Yeni şifre: <b>${pin}</b>`,3500)}
   catch(e){b.disabled=false;b.textContent="Şifreyi değiştir";er.textContent=e&&e.message==="perm"?"Yetki yok. Kuralları kontrol et.":"Değiştirilemedi, tekrar dene."}}}
 async function delStu(u){const x=ST.list.find(y=>y.u===u);if(!await confirmBox({icon:"🗑️",danger:1,title:`@${esc(u)} silinsin mi?`,text:"Öğrencinin buluttaki kaydı ve kullanıcı adı silinir. Cihazındaki ilerleme yerinde kalır ama artık eşitlenmez. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;
- try{const a=await api("sync/"+x.id,{m:"DELETE"});if(!a.ok)throw 0;await api("names/"+u,{m:"DELETE"});ST.list=ST.list.filter(y=>y!==x);toast("🗑️ Hesap silindi");go("stu")}catch(e){toast(e&&e.message==="perm"?"🚫 Yetki yok":"❌ Silinemedi")}}
+ try{await delAcc(x);ST.list=ST.list.filter(y=>y!==x);toast("🗑️ Hesap silindi");go("stu")}catch(e){toast(e&&e.message==="perm"?"🚫 Yetki yok":"❌ Silinemedi")}}
 /* ---------- denemeler ---------- */
 function viewExam(){const L=ST.list;let tot=0;const body=EXD.groups.map(g=>{const rows=g.exams.map(e=>{const R=L.map(x=>(x.s.eb||{})[e.id]).filter(Boolean);if(!R.length)return null;tot+=R.length;const nets=R.map(b=>exNet(b[0],b[1]));const avg=nets.reduce((a,b)=>a+b,0)/nets.length;return{e,n:R.length,avg,max:Math.max(...nets),q:e.qs.length}}).filter(Boolean);
   if(!rows.length)return "";const p=o=>Math.max(0,Math.round(o.avg/o.q*100)),col=v=>v>=70?"#22c55e":v>=40?"#f59e0b":"#ef4444";
@@ -368,6 +391,8 @@ function viewAcct(){const em=(sess()||{}).em||"";const st=isStandalone();
  shell("Hesap","Yönetici ayarları",`<div class="acct"><div class="card"><h3>🛡️ Yönetici</h3>
   <div class="row"><span class="ic">👤</span><div class="tx"><b>${esc(em)}</b><small>Ana yönetici</small></div></div>
   <div class="row"><span class="ic">🔄</span><div class="tx"><b>Son güncelleme</b><small>${ago(ST.at)} · ${ST.list.length} öğrenci</small></div><button class="btn" onclick="refresh()">Yenile</button></div>
+  <div class="row"><span class="ic" style="background:var(--yl)">🧹</span><div class="tx"><b>Veri temizliği</b><small>${ST.orph.length+ST.onames.length?`${ST.orph.length} eski eşitleme kaydı · ${ST.onames.length} boşta kullanıcı adı`:"✅ Artık kayıt yok"}</small></div>${ST.orph.length+ST.onames.length?`<button class="btn" onclick="cleanOrph()">Temizle</button>`:""}</div>
+  <div class="row"><span class="ic" style="background:var(--rl)">🗑️</span><div class="tx"><b>Hesap silme</b><small>Öğrenciler › ☑️ Seç ile bir ya da birden çok hesabı sil</small></div><button class="btn r" onclick="go('stu');selMode()">Seç</button></div>
   <div class="row"><span class="ic" style="background:var(--rl)">🚪</span><div class="tx"><b>Çıkış yap</b><small>Bu cihazda oturumu kapat</small></div><button class="btn r" onclick="askLogout()">Çıkış</button></div></div>
  <div class="card"><h3>📲 Uygulama ve araçlar</h3>
   <div class="row"><span class="ic">📲</span><div class="tx"><b>Ana ekrana ekle</b><small>${st?"✅ Zaten uygulama olarak açık":"Paneli telefonda ya da tablette uygulama gibi aç"}</small></div>${st?"":`<button class="btn pri" onclick="install()">Ekle</button>`}</div>
