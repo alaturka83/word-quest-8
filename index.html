@@ -1425,6 +1425,22 @@ textarea.winp{resize:vertical;font-family:inherit}
 .spsparks{top:33%}
 }
 .spwords{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* --- Bulut eşitleme --- */
+.cscard.on{border:2px solid #a7f3d0}
+.cson{font-style:normal;font-size:11px;background:#dcfce7;color:#166534;border-radius:99px;padding:2px 9px;margin-left:6px;font-weight:800}
+.csbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f5f3ff;border-radius:16px;padding:10px 14px;margin:6px 16px 10px}
+.csbox small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+.cscodesm{font:inherit;font-weight:900;font-size:22px;letter-spacing:.12em;color:#4c1d95;background:none;padding:0;display:flex;align-items:center;gap:6px}.cscodesm i{font-style:normal;font-size:14px;opacity:.7}
+.csst{font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 11px}.csst.g{background:#dcfce7;color:#166534}.csst.b{background:#dbeafe;color:#1e40af}.csst.y{background:#fef3c7;color:#92400e}.csst.r{background:#fee2e2;color:#991b1b}
+.sttile.p{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}.sttile.p small{color:rgba(255,255,255,.85)}
+.sttile.r{background:#fee2e2;color:#991b1b}
+.csm .mbox{max-width:380px}.csico{font-size:48px}.csm h3{margin:4px 0 6px}.cstx{color:var(--mut);font-size:14px;line-height:1.45;margin:0 0 12px}
+.cspin input,.csm #cp1{text-align:center;letter-spacing:.3em;font-size:22px;font-weight:800}
+.cscodein{text-align:center;font-size:26px!important;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.cscode{font-size:40px;font-weight:900;letter-spacing:.14em;color:#4c1d95;background:#f5f3ff;border:2px dashed #c4b5fd;border-radius:18px;padding:12px 8px;margin:8px 0 12px}
+.csmsg{min-height:20px;color:#dc2626;font-weight:700;font-size:13.5px;margin:8px 0}
+.csx{width:100%;margin-top:8px;background:#f3f4f6;color:#374151}
+.csjoinbtn{display:block;width:100%;margin-top:10px;background:#f5f3ff;color:#5b21b6;border-radius:14px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600}
 </style>
 <script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
 </head>
@@ -1581,8 +1597,8 @@ function savePP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
 function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorage.getItem("wq8_p_"+id))||{})}catch(e){return defState()}}
 function curProf(){return P.list.find(x=>x.id===P.active)||{}}
 function load(){S=readProf(P.active);mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];if(typeof pickVoice==="function")pickVoice()}
-function save(){if(!P.active||!S)return;try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}}
-function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home")}
+function save(){if(!P.active||!S)return;if(!csApplying)S._upd=Date.now();try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}if(S.sync&&!csApplying)csSoon()}
+function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home");if(S.sync)setTimeout(()=>csNow(),800)}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
 let newAv=AVATARS[0];
 function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
@@ -1591,7 +1607,7 @@ function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:
 function renderNewProfile(){app.innerHTML=`<div style="padding-top:5vh;text-align:center"><div style="font-size:84px" class="pop" id="avbig">${newAv}</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p style="opacity:.9;font-weight:600">8. sınıf İngilizce kelime macerası<br>10 ünite · ${W.length} kelime</p>
 <div class="mbox" style="margin:20px auto 0"><h3>Adın ne?</h3><input id="nm" class="inp" maxlength="16" placeholder="Adını yaz">
 <p style="margin:14px 0 8px">Bir karakter seç</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${AVATARS.map(a=>`<button onclick="newAv='${a}';renderNewProfileKeep()" style="font-size:30px;padding:6px 0;border-radius:12px;background:${a===newAv?"#ede9fe":"transparent"};border:2px solid ${a===newAv?"#7c3aed":"transparent"}">${a}</button>`).join("")}</div>
-<button class="next bigbtn" onclick="createProfile()">Maceraya Başla 🎮</button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
+<button class="next bigbtn" onclick="createProfile()">Maceraya Başla 🎮</button><button class="csjoinbtn" onclick="csJoin(true)">☁️ Başka cihazda hesabım var · <b>Kodla devam et</b></button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
 function renderNewProfileKeep(){const v=$("#nm").value;renderNewProfile();$("#nm").value=v}
 function createProfile(){const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v;save();SFX.win();confetti(80);go("home")}
 async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
@@ -1649,9 +1665,9 @@ function addXp(n){if(n<=0)return;rollDay();const before=lvlOf(S.xp);const goalBe
 function award(id){if(S.badges[id])return;S.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);save();setTimeout(()=>toast(`<span style="font-size:28px">${b.e}</span> Yeni rozet: ${b.t}`,3000),1200)}
 function checkBadges(){if(S.streak>=3)award("s3");if(S.streak>=7)award("s7");if(S.streak>=30)award("s30");const lc=learnedCount();if(lc>=50)award("w50");if(lc>=200)award("w200");if(lc>=500)award("w500");if(lvlOf(S.xp)>=5)award("lvl5");if(S.st.combo>=10)award("combo10");if(S.st.voice>=20)award("voice");if(S.st.fixed>=20)award("fixer");for(let u=0;u<10;u++)if(unitPct(u)>=100){award("unit");break}
  for(const id in BPROG){if(S.badges[id])continue;try{const [c,m]=BPROG[id]();if(m>0&&c>=m)award(id)}catch(e){}}}
-function markRight(id,fromWrongMode){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);if(s.b===0){s.b=1;s.d=t+1}else if(s.d<=t){s.b=Math.min(5,s.b+1);s.d=t+INT[s.b]}S.w[id]=s;
+function markRight(id,fromWrongMode){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);if(s.b===0){s.b=1;s.d=t+1}else if(s.d<=t){s.b=Math.min(5,s.b+1);s.d=t+INT[s.b]}s.t=Date.now();S.w[id]=s;
  if(S.wrong[id]){if(fromWrongMode){S.wrong[id]--;if(S.wrong[id]<=0){delete S.wrong[id];S.st.fixed++}}}save()}
-function markWrong(id){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);s.b=1;s.d=t;S.w[id]=s;S.wrong[id]=2;save()}
+function markWrong(id){const t=today(),s=Object.assign({b:0,d:0},S.w[id]);s.b=1;s.d=t;s.t=Date.now();S.w[id]=s;S.wrong[id]=2;save()}
 
 /* ---------- navigation ---------- */
 let route=["home"];
@@ -1788,7 +1804,7 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
   ${row("🎙️","#ede9fe","Seslendiren",voice?`${vg==="m"?"👨 ":vg==="f"?"👩 ":""}${esc(voice.name)} · ${vAcc(voice)}`:"Bu cihazda İngilizce ses bulunamadı",`${voice?`<button class="stbtn" onclick="testVoice('${encodeURIComponent(voice.voiceURI)}')">▶<span class="stdl"> Dinle</span></button>`:""}<button class="stbtn p" onclick="go('voices')">Değiştir</button>`,"wrapct")}
   <div class="stsub"><b>🐢 Okuma hızı</b>${opt([[.7,"Yavaş"],[.85,"Normal"],[1,"Hızlı"]],S.set.rate,"setRate")}</div>
   <div class="stsub"><b>🎚️ Ses tonu</b><small>Kalın ton sesi erkeksi yapar</small>${opt([[.75,"Kalın"],[1,"Normal"],[1.25,"İnce"]],S.set.pitch||1,"setPitch")}</div></section>`;
- const backup=`<section class="stcard o3 t-b"><h3><span>💾</span>Yedekleme</h3><p class="stnote">İlerleme yalnızca bu cihazda saklanır. Cihaz değiştirirken yedek al, diğer cihazda geri yükle.</p>
+ const backup=csCard()+`<section class="stcard o3 t-b"><h3><span>💾</span>Dosyaya yedekle</h3><p class="stnote">${S.sync?"İlerlemen bulutta da saklanıyor. İstersen ayrıca bir yedek dosyası da alabilirsin.":"İlerleme bu cihazda saklanır. Bulut eşitlemeyi kullanmıyorsan, cihaz değiştirirken yedek al ve diğer cihazda geri yükle."}</p>
   <div class="sttiles"><button class="sttile g" onclick="backup()"><span>⬇️</span><b>Yedek al</b><small>${esc(S.name)} için dosya indir</small></button><button class="sttile b" onclick="$('#rf').click()"><span>⬆️</span><b>Geri yükle</b><small>Yedek dosyasını seç</small></button></div><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></section>`;
  const teacher=`<section class="stcard o4 t-m"><h3><span>🛠️</span>Öğretmen / Veli</h3>
   ${row("✨","#fef3c7","Açılış ekranı","Uygulama açılırken 3 saniyelik karşılama",`<button class="sw ${localStorage.getItem("wq8_splash")!=="off"?"on":""}" onclick="try{localStorage.getItem('wq8_splash')==='off'?localStorage.removeItem('wq8_splash'):localStorage.setItem('wq8_splash','off')}catch(e){};render()" aria-label="Açılış ekranı"></button>`)}
@@ -1796,7 +1812,7 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
  const danger=`<details class="stcard stdanger o5 t-m"><summary><span>⚠️</span>Tehlikeli işlemler<i>▾</i></summary>
   ${row("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="stbtn r" onclick="askConfirm({icon:'↺',danger:1,title:'İlerleme sıfırlansın mı?',text:'Bu oyuncunun XP, rozet ve kelime ilerlemesi silinir. Geri alınamaz.',yes:'Sıfırla'}).then(ok=>{if(ok){const n=S.name;S=defState();S.name=n;save();go('home')}})">Sıfırla</button>`)}
   ${row("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="stbtn r" onclick="deleteProfile()">Sil</button>`)}</details>`;
- const tabs=[["l","🎯","Öğrenme"],["s","🔊","Ses"],["b","💾","Yedek"],["m","⚙️","Diğer"]];
+ const tabs=[["l","🎯","Öğrenme"],["s","🔊","Ses"],["b","☁️","Bulut"],["m","⚙️","Diğer"]];
  const nav=`<nav class="sttabs">${tabs.map(([k,i,t])=>`<button class="${stTab===k?"on":""}" onclick="stTab='${k}';render()"><span>${i}</span>${t}</button>`).join("")}</nav>`;
  app.innerHTML=topBar("Ayarlar")+`<div class="stwrap tab-${stTab}">${prof}${nav}<div class="stcols"><div class="stcol">${learn}${teacher}</div><div class="stcol">${sound}</div><div class="stcol st3">${backup}${danger}</div></div><p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></div>`}
 let vFilter="all";
@@ -1946,6 +1962,111 @@ async function exportExcel(){if(window._xlBusy)return;window._xlBusy=1;toast("�
   toast("✅ Excel indirildi");SFX.ok()}
  catch(e){console.error(e);toast("❌ Excel hazırlanamadı. İnternet bağlantını kontrol edip tekrar dene.",3200)}
  finally{window._xlBusy=0}}
+
+/* ---------- Bulut eşitleme (eşitleme kodu) ---------- */
+const FB={key:"AIzaSyAaE_0sX48h2v9bsxWEc3fPlQjgamcL0BA",pid:"word-quest-8"};
+const FS_DOC=`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/sync/`;
+const CS_ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const CS_CNT=[["xp"],["st","sessions"],["st","voice"],["st","fixed"],["st","done"],["st","goals"],["st","perfect"],["ex","tot"],["ex","listen"],["ex","rt"]];
+let csApplying=false,csBusy=false,csTimer=null,csStat="idle";
+function csDev(){const u=navigator.userAgent;if(/iPad|Macintosh/.test(u)&&"ontouchend" in document)return "iPad";if(/iPhone/.test(u))return "iPhone";if(/Android/.test(u))return /Mobile/.test(u)?"Android telefon":"Android tablet";if(/Windows/.test(u))return "Windows bilgisayar";if(/Mac/.test(u))return "Mac";if(/CrOS/.test(u))return "Chromebook";return "Cihaz"}
+async function fbToken(force){let a=null;try{a=JSON.parse(localStorage.getItem("wq8_fb"))}catch(e){}
+ if(!force&&a&&a.tok&&a.exp>Date.now()+60000)return a.tok;
+ const keep=j=>{const o={tok:j.tok,ref:j.ref,exp:Date.now()+(+j.exp||3600)*1000};try{localStorage.setItem("wq8_fb",JSON.stringify(o))}catch(e){}return o.tok};
+ if(a&&a.ref){try{const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(a.ref)});
+  if(r.ok){const j=await r.json();return keep({tok:j.id_token,ref:j.refresh_token,exp:j.expires_in})}}catch(e){}}
+ const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:'{"returnSecureToken":true}'});
+ if(!r.ok)throw new Error("auth");const j=await r.json();return keep({tok:j.idToken,ref:j.refreshToken,exp:j.expiresIn})}
+async function fsCall(id,opt,retry){const t=await fbToken();const r=await fetch(FS_DOC+id+(opt.q||""),{method:opt.m||"GET",cache:"no-store",headers:Object.assign({Authorization:"Bearer "+t},opt.b?{"Content-Type":"application/json"}:{}),body:opt.b});
+ if(r.status===401&&!retry){await fbToken(true);return fsCall(id,opt,1)}return r}
+async function fsGet(id){const r=await fsCall(id,{});if(r.status===404)return null;if(!r.ok)throw new Error("get "+r.status);const j=await r.json();let data=null;try{data=JSON.parse(j.fields.data.stringValue)}catch(e){}
+ return{data,ut:j.updateTime,dev:j.fields.dev?j.fields.dev.stringValue:"",upd:j.fields.upd?+j.fields.upd.integerValue:0}}
+async function fsPut(id,data,pre){const b=JSON.stringify({fields:{v:{integerValue:"1"},upd:{integerValue:String(Date.now())},dev:{stringValue:csDev()},data:{stringValue:JSON.stringify(data)}}});
+ const r=await fsCall(id,{m:"PATCH",b,q:pre?"?currentDocument.updateTime="+encodeURIComponent(pre):"?currentDocument.exists=false"});
+ if(r.status===400||r.status===409)return "conflict";if(!r.ok)throw new Error("put "+r.status);return (await r.json()).updateTime}
+async function csHash(code,pin){const d=new TextEncoder().encode("wq8sync:"+csNorm(code)+":"+pin);const h=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function csNorm(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1")}
+function csFmt(c){c=csNorm(c);return c.slice(0,3)+"-"+c.slice(3)}
+function csNewCode(){const a=new Uint32Array(6);crypto.getRandomValues(a);return [...a].map(x=>CS_ABC[x%CS_ABC.length]).join("")}
+const gP=(o,p)=>p.reduce((x,k)=>x&&x[k],o),sP=(o,p,v)=>{let x=o;for(let i=0;i<p.length-1;i++){x[p[i]]=x[p[i]]||{};x=x[p[i]]}x[p[p.length-1]]=v};
+function csStrip(o){const c=JSON.parse(JSON.stringify(o));delete c.sync;return c}
+function csBase(o){const b={};CS_CNT.forEach(p=>b[p.join(".")]=gP(o,p)||0);b.today=o.today;b.todayXp=o.todayXp||0;return b}
+function csMerge(L,R,base){base=base||{};const M=JSON.parse(JSON.stringify(R)),lNew=(L._upd||0)>=(R._upd||0);
+ ["name","goal","set","curUnit","curSince","curAsk"].forEach(k=>{if(lNew&&L[k]!==undefined)M[k]=JSON.parse(JSON.stringify(L[k]))});
+ M.w=M.w||{};M.wrong=M.wrong||{};const Lw=L.w||{},Lwr=L.wrong||{};
+ Object.keys(Lw).forEach(id=>{const a=Lw[id],b=M.w[id];let useL;if(!b)useL=true;else if((a.t||0)!==(b.t||0))useL=(a.t||0)>(b.t||0);else useL=a.b>b.b||(a.b===b.b&&a.d>b.d);
+  if(useL){M.w[id]=a;if(Lwr[id])M.wrong[id]=Lwr[id];else delete M.wrong[id]}});
+ M.qs=Object.assign({},M.qs||{});Object.entries(L.qs||{}).forEach(([k,v])=>{M.qs[k]=Math.max(+M.qs[k]||0,+v||0)});
+ M.badges=Object.assign({},M.badges||{});Object.entries(L.badges||{}).forEach(([k,v])=>{M.badges[k]=M.badges[k]?Math.min(M.badges[k],v):v});
+ M.st=Object.assign({},M.st||{});const Ls=L.st||{};M.st.combo=Math.max(M.st.combo||0,Ls.combo||0);M.st.modes=Object.assign({},M.st.modes||{},Ls.modes||{});
+ const ll=L.last??-1,rl=M.last??-1;if(ll>rl){M.last=L.last;M.streak=L.streak}else if(ll===rl)M.streak=Math.max(M.streak||0,L.streak||0);
+ const lt=L.today??-1,rt=M.today??-1;if(lt>rt){M.today=L.today;M.todayXp=L.todayXp||0}else if(lt===rt)M.todayXp=(M.todayXp||0)+Math.max(0,(L.todayXp||0)-(base.today===L.today?base.todayXp||0:0));
+ if(L.ex||M.ex){const Le=L.ex||{},Me=M.ex=Object.assign({res:{},tot:0,listen:0,days:{},cur:null},M.ex||{});Me.res=Object.assign({},Me.res);Me.days=Object.assign({},Me.days);
+  Object.entries(Le.res||{}).forEach(([id,arr])=>{const have=Me.res[id]||[];const ds=new Set(have.map(r=>r.d));Me.res[id]=have.concat((arr||[]).filter(r=>!ds.has(r.d))).sort((a,b)=>(a.d||0)-(b.d||0))});
+  Object.entries(Le.days||{}).forEach(([d,v])=>{Me.days[d]=Math.max(Me.days[d]||0,v)});
+  if(lNew){Me.cur=Le.cur||null;if(Le.g)Me.g=Le.g}}
+ CS_CNT.forEach(p=>{const lv=gP(L,p)||0,rv=gP(M,p)||0,bv=base[p.join(".")]||0;if(lv||rv)sP(M,p,rv+Math.max(0,lv-bv))});
+ M._upd=Math.max(L._upd||0,R._upd||0);return M}
+function csApply(M,av){const keep=S.sync;csApplying=true;try{Object.keys(S).forEach(k=>{if(k!=="sync"&&!(k in M))delete S[k]});Object.assign(S,M);S.sync=keep;
+  const p=curProf();if(p&&p.id){if(M.name)p.name=M.name;if(av)p.av=av;savePP()}save()}finally{csApplying=false}}
+function csSet(st){csStat=st;const el=document.getElementById("csst");if(el)el.outerHTML=csStatHTML()}
+function csSoon(ms){clearTimeout(csTimer);csTimer=setTimeout(()=>csNow(),ms||15000)}
+function csBlocked(){return ["game","exam"].includes(route&&route[0])}
+async function csNow(manual){if(!S||!S.sync||!S.sync.id)return false;if(csBusy){if(manual)toast("⏳ Eşitleme sürüyor…");return false}
+ if(!navigator.onLine){csSet("off");if(manual)toast("📶 İnternet yok. Bağlanınca kendiliğinden eşitlenecek.",2800);return false}
+ if(csBlocked()&&!manual){csSoon(8000);return false}
+ csBusy=true;csSet("busy");const pid=P.active,id=S.sync.id;
+ try{for(let i=0;i<4;i++){const L=csStrip(S);const rem=await fsGet(id);if(P.active!==pid||!S||!S.sync)return false;
+   if(!rem&&S.sync.linked){csSet("err");toast("⚠️ Bu eşitleme kodu bulunamadı.",3000);return false}
+   const M=rem&&rem.data&&rem.data.s?csMerge(L,rem.data.s,S.sync.base):L;
+   const ut=await fsPut(id,{s:M,av:curProf().av},rem?rem.ut:null);if(ut==="conflict")continue;
+   if(P.active!==pid||!S||!S.sync)return false;
+   const cur=csStrip(S);const changed=(cur._upd||0)!==(L._upd||0);const fin=changed?csMerge(cur,M,csBase(L)):M;
+   csApply(fin,null);
+   S.sync.base=csBase(M);S.sync.at=Date.now();S.sync.linked=1;S.sync.other=rem&&rem.dev&&rem.dev!==csDev()?rem.dev:(S.sync.other||"");csApplying=true;save();csApplying=false;
+   csSet("ok");if(changed)csSoon();csRefresh();if(manual)toast("☁️ Eşitlendi");return true}
+  csSet("err");return false}
+ catch(e){console.warn("sync",e);csSet(navigator.onLine?"err":"off");if(manual)toast("❌ Eşitlenemedi. Biraz sonra tekrar dene.",2800);return false}
+ finally{csBusy=false}}
+function csRefresh(){const a=document.activeElement;if(csBlocked()||document.querySelector(".modal,.cmodal")||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;if(["home","settings","badges","exams","unit","mix","wrong"].includes(route[0]))render()}
+addEventListener("online",()=>{if(S&&S.sync)csNow()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&S&&S.sync&&csTimer){clearTimeout(csTimer);csTimer=null;csNow()}else if(document.visibilityState==="visible"&&S&&S.sync&&Date.now()-(S.sync.at||0)>60000)csNow()});
+function csAgo(t){if(!t)return "henüz eşitlenmedi";const s=Math.round((Date.now()-t)/1000);if(s<45)return "az önce";const m=Math.round(s/60);if(m<60)return m+" dk önce";const h=Math.round(m/60);if(h<24)return h+" saat önce";return new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}
+function csStatHTML(){const m={busy:["🔄","Eşitleniyor…","b"],ok:["✅","Eşitlendi · "+csAgo(S.sync&&S.sync.at),"g"],off:["📶","İnternet yok · bağlanınca eşitlenecek","y"],err:["⚠️","Eşitlenemedi · tekrar denenecek","r"],idle:["☁️","Son eşitleme: "+csAgo(S.sync&&S.sync.at),"g"]}[csStat]||["☁️","","g"];return `<span id="csst" class="csst ${m[2]}">${m[0]} ${m[1]}</span>`}
+function csPinBox(){return `<div class="cspin"><input id="cp1" class="inp" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')"></div>`}
+function csModal(html){const m=document.createElement("div");m.className="modal csm";m.innerHTML=`<div class="mbox">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);const i=m.querySelector("input");if(i)setTimeout(()=>i.focus(),60);return m}
+function csCreate(){const m=csModal(`<div class="csico">☁️</div><h3>Eşitleme kodu oluştur</h3><p class="cstx">Önce 4 haneli bir şifre belirle. Diğer cihazda kodla birlikte bu şifreyi gireceksin.</p>${csPinBox()}<input id="cp2" class="inp" inputmode="numeric" maxlength="4" placeholder="Şifreyi tekrar yaz" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-top:8px;text-align:center;letter-spacing:.3em">
+ <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Kodu oluştur</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
+ m.querySelector("#csgo").onclick=async()=>{const a=$("#cp1").value,b=$("#cp2").value,msg=$("#csm");if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";return}if(a!==b){msg.textContent="İki şifre aynı değil.";return}
+  if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}const btn=$("#csgo");btn.disabled=true;btn.textContent="Oluşturuluyor…";
+  try{let code,id,ok=false;for(let i=0;i<5&&!ok;i++){code=csNewCode();id=await csHash(code,a);const ut=await fsPut(id,{s:csStrip(S),av:curProf().av},null);if(ut!=="conflict")ok=true}
+   if(!ok)throw 0;S.sync={id,code,at:Date.now(),linked:1,base:csBase(S),dev:csDev()};csApplying=true;save();csApplying=false;csStat="ok";m.remove();SFX.win();csShowCode(true);if(route[0]==="settings")render()}
+  catch(e){btn.disabled=false;btn.textContent="Kodu oluştur";msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
+function csShowCode(first){if(!S.sync)return;csModal(`<div class="csico">${first?"🎉":"🔑"}</div><h3>${first?"Kodun hazır!":"Eşitleme kodun"}</h3><div class="cscode">${csFmt(S.sync.code)}</div>
+ <p class="cstx">Tabletinde ya da telefonunda <b>Ayarlar › Bulut › Kodum var</b>'a bu kodu ve şifreni gir. ${first?"<br><b>Kodu bir yere not et.</b> Şifreni kimseyle paylaşma.":""}</p>
+ <button class="next" style="width:100%" onclick="navigator.clipboard&&navigator.clipboard.writeText('${csFmt(S.sync.code)}').then(()=>toast('📋 Kod kopyalandı'));this.closest('.modal').remove()">📋 Kopyala ve kapat</button>`)}
+function csJoin(newProfile){const m=csModal(`<div class="csico">🔗</div><h3>Kodla bağlan</h3><p class="cstx">Diğer cihazındaki <b>Ayarlar › Bulut</b> bölümünde görünen kodu ve şifreni yaz.</p>
+ <input id="cjc" class="inp cscodein" maxlength="8" placeholder="ABC-123" autocomplete="off" autocapitalize="characters" oninput="let v=csNorm(this.value).slice(0,6);this.value=v.length>3?v.slice(0,3)+'-'+v.slice(3):v">
+ <input id="cp1" class="inp" inputmode="numeric" maxlength="4" placeholder="Şifre (4 rakam)" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')" style="margin-top:8px;text-align:center;letter-spacing:.3em">
+ ${!newProfile&&learnedCount()+S.xp>0?`<p class="cstx" style="font-size:12.5px;margin-top:10px">ℹ️ Bu cihazdaki ilerlemen kaybolmaz, ikisi birleştirilir.</p>`:""}
+ <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Bağlan</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
+ m.querySelector("#csgo").onclick=async()=>{const code=csNorm($("#cjc").value),pin=$("#cp1").value,msg=$("#csm");if(code.length!==6){msg.textContent="Kod 6 karakter olmalı (ör. K7P-3MX).";return}if(!/^\d{4}$/.test(pin)){msg.textContent="Şifre 4 rakam olmalı.";return}
+  if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}const btn=$("#csgo");btn.disabled=true;btn.textContent="Bağlanıyor…";
+  try{const id=await csHash(code,pin);const rem=await fsGet(id);if(!rem||!rem.data||!rem.data.s){btn.disabled=false;btn.textContent="Bağlan";msg.textContent="Kod ya da şifre hatalı.";return}
+   if(newProfile){const r=rem.data.s;let nm=r.name||"Oyuncu";if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===nm.toLocaleLowerCase("tr")&&!(readProf(p.id).sync&&readProf(p.id).sync.id===id))){nm=nm+" 2"}
+    const ex=P.list.find(p=>{const st=readProf(p.id);return st.sync&&st.sync.id===id});if(ex){m.remove();selectProfile(ex.id);return}
+    const pid="p"+Date.now();P.list.push({id:pid,name:nm,av:rem.data.av||"🦊"});P.active=pid;savePP();S=Object.assign(defState(),r);S.name=nm;S.sync={id,code,at:0,linked:1,base:csBase(r),dev:csDev()};csApplying=true;save();csApplying=false;rollDay()}
+   else{S.sync={id,code,at:0,linked:1,base:{},dev:csDev()};csApplying=true;save();csApplying=false}
+   const ok=await csNow();m.remove();SFX.win();confetti(60);toast(ok?"☁️ Bağlandı! İlerlemen eşitlendi.":"☁️ Bağlandı. Eşitleme birazdan tamamlanacak.",3000);go(newProfile?"home":route[0])}
+  catch(e){console.warn(e);btn.disabled=false;btn.textContent="Bağlan";msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
+async function csUnlink(){if(!await askConfirm({icon:"✂️",title:"Bu cihazın bağlantısı kesilsin mi?",text:"Bu cihazdaki ilerleme yerinde kalır ama artık diğer cihazlarla eşitlenmez. İstersen sonra kodla yeniden bağlanabilirsin.",yes:"Bağlantıyı kes"}))return;clearTimeout(csTimer);delete S.sync;save();csStat="idle";render()}
+function csCard(){const on=S.sync&&S.sync.id;
+ if(!on)return `<section class="stcard o3 t-b cscard"><h3><span>☁️</span>Cihazlarımı Bağla</h3><p class="stnote">Tabletinden ve telefonundan <b>aynı ilerlemeyle</b> devam et. Kelimeler, XP, seri, rozetler ve deneme sonuçların kendiliğinden eşitlenir. E-posta ya da hesap gerekmez.</p>
+  <div class="sttiles"><button class="sttile p" onclick="csCreate()"><span>✨</span><b>Kod oluştur</b><small>Bu cihazdaki ilerlemeyle başla</small></button><button class="sttile b" onclick="csJoin(false)"><span>🔗</span><b>Kodum var</b><small>Diğer cihazımla bağla</small></button></div></section>`;
+ return `<section class="stcard o3 t-b cscard on"><h3><span>☁️</span>Bulut Eşitleme <em class="cson">Açık</em></h3>
+  <div class="csbox"><div><small>Eşitleme kodun</small><button class="cscodesm" onclick="csShowCode()">${csFmt(S.sync.code)} <i>👁️</i></button></div>${csStatHTML()}</div>
+  ${S.sync.other?`<p class="stnote" style="margin-top:-2px">🔗 Bağlı diğer cihaz: <b>${esc(S.sync.other)}</b></p>`:""}
+  <div class="sttiles"><button class="sttile g" onclick="csNow(true)"><span>🔄</span><b>Şimdi eşitle</b><small>Normalde kendiliğinden olur</small></button><button class="sttile r" onclick="csUnlink()"><span>✂️</span><b>Bağlantıyı kes</b><small>Bu cihazda eşitlemeyi kapat</small></button></div></section>`}
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
 
@@ -2005,7 +2126,7 @@ function rateCard(r){const w=G.q[G.i],t=today(),s=Object.assign({b:0,d:0},S.w[w.
  if(r===0){s.b=1;s.d=t;G.bad++;G.combo=0;if(!G.again.has(w.id)){G.again.add(w.id);G.q.push(w);G.total++}if(!G.missed.includes(w.id))G.missed.push(w.id);SFX.bad();G.xp+=2}
  else if(r===1){s.b=Math.max(1,s.b);s.d=t+1;G.ok++;G.combo=0;G.xp+=4;SFX.tap()}
  else{s.b=Math.min(5,s.b+1);s.d=t+INT[s.b];G.ok++;G.combo++;G.best=Math.max(G.best,G.combo);G.xp+=6;SFX.ok();if(G.wrongMode&&S.wrong[w.id]){S.wrong[w.id]--;if(S.wrong[w.id]<=0){delete S.wrong[w.id];S.st.fixed++}}}
- S.w[w.id]=s;save();nextQ()}
+ s.t=Date.now();S.w[w.id]=s;save();nextQ()}
 
 /* --- quick test (mixed direction) --- */
 MODEFN.test=()=>{const w=G.q[G.i];const dir=(G.i%2===0)?"en":"tr";const key=dir==="en"?"tr":"en";const opts=shuf([w,...distractors(w,key,3)]);G.cur={w,opts,key};
@@ -2345,7 +2466,7 @@ async function ensureData(){const need=[];
  return W.length>0&&EXD.groups.length>0}
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
- if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500)})();
+ if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);if(S&&S.sync)setTimeout(()=>csNow(),1200)})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
