@@ -332,6 +332,16 @@ body{font-size:14px}
 .atile .ic em{position:absolute;top:-5px;right:-7px;font-style:normal;background:var(--r);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 5px;min-width:17px;text-align:center}
 .atile b{font-size:13.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atile small{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:767px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.atile{padding:10px 8px;align-items:center;text-align:center}.atile .ic{margin-bottom:4px;width:36px;height:36px}.atile b{font-size:12px;white-space:normal;line-height:1.2}.atile small{font-size:10.5px}.ahead{margin-bottom:12px}}
+
+.bell{position:relative;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#fff;border:1px solid var(--line);flex:none}
+.abar .bell{background:var(--line2);border:0}.bell em{position:absolute;top:-5px;right:-5px;font-style:normal;background:var(--r);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 5px;min-width:17px;text-align:center;line-height:17px}
+.bell.on{animation:ring 2.4s ease-in-out infinite}@keyframes ring{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(14deg)}94%{transform:rotate(-12deg)}97%{transform:rotate(8deg)}}
+.rqinfo{background:#f5f3ff;border:1px solid #e9e3ff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#4c1d95;margin-bottom:12px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.rqh{display:flex;align-items:center;gap:10px}.rqh b{display:block;font-size:15px}.rqh small{color:var(--mut);font-size:12px}
+.rqn{background:var(--pll);border-radius:10px;padding:8px 10px;margin:10px 0 8px;font-size:13.5px}.rqn.mut{color:var(--mut);font-style:italic}
+.rqa{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2);margin-bottom:10px}.rqa em{font-style:normal;margin-left:4px}
+.rw2{display:flex;gap:8px}.rw2 .btn{flex:1}.rw2 .btn.r{flex:0 0 auto}
 @media(min-width:768px){.abar,.bnav{display:none!important}}
 </style>
 </head>
@@ -397,7 +407,7 @@ async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.
 async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
  (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}s.n=cap(s.n||f.u.stringValue);out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
  let nm=[];tok="";try{do{const r=await api("names?pageSize=300&mask.fieldPaths=t"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)break;const j=await r.json();(j.documents||[]).forEach(d=>nm.push(d.name.split("/").pop()));tok=j.nextPageToken||""}while(tok)}catch(e){}
- const us=new Set(out.map(x=>x.u));ST.list=out;ST.orph=orph;ST.onames=nm.filter(n=>!us.has(n));ST.at=Date.now()}
+ await loadReqs();const us=new Set(out.map(x=>x.u));ST.list=out;ST.orph=orph;ST.onames=nm.filter(n=>!us.has(n));ST.at=Date.now()}
 async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.querySelectorAll(".rf");b.forEach(x=>x.classList.add("spinning"));
  try{await loadList();ST.err="";if(!silent)toast("🔄 Güncellendi",1400)}catch(e){if(!silent)toast(e.message==="net"?"📶 Bağlanılamadı":"❌ Yenilenemedi");if(e.message==="login"){logout();return}}finally{ST.busy=false}render()}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list){if(Date.now()-ST.at>180000)refresh(true);else livePoll()}});
@@ -409,6 +419,7 @@ async function livePoll(){if(liveBusy||ST.busy||!ST.list||!sess()||document.visi
   (j||[]).forEach(o=>{const d=o.document;if(!d)return;const f=d.fields||{};if(!f.u)return;let sm={};try{sm=JSON.parse(f.sum.stringValue)}catch(e){}sm.n=cap(sm.n||f.u.stringValue);
    const id=d.name.split("/").pop(),rec={id,u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s:sm};
    const k=ST.list.findIndex(x=>x.id===id||x.u===rec.u);if(k<0){ST.list.push(rec);news.push(rec.u)}else ST.list[k]=rec;ch++});
+  const nr=await loadReqs();if(nr){refreshBells();if(ST.dr&&ST.dr.k==="req")renderDrawer();if(ST.view==="dash"&&!ch)liveRender()}
   ST.at=Date.now();
   if(ch){if(news.length)toast(news.length>1?`🆕 ${news.length} yeni öğrenci katıldı`:`🆕 @${esc(news[0])} katıldı`,3000);liveRender()}else liveStamp()}
  catch(e){}finally{liveBusy=false}}
@@ -544,6 +555,28 @@ async function wordsExcel(){if(window._xlBusy)return;window._xlBusy=1;toast("�
  catch(e){console.error(e);toast("❌ Excel hazırlanamadı. İnternet bağlantını kontrol et.",3200)}
  finally{window._xlBusy=0}}
 
+/* ---------- şifre talepleri ---------- */
+async function loadReqs(){try{const r=await api("req?pageSize=200");if(!r.ok)return;const j=await r.json();const old=new Set((ST.reqs||[]).map(x=>x.id)),first=!ST.reqs;
+ ST.reqAll=(j.documents||[]).map(d=>{const f=d.fields||{},g=k=>(f[k]||{}).stringValue||"";return{id:d.name.split("/").pop(),u:g("u"),note:g("note"),dev:g("dev"),st:g("st")||"wait",t:+(f.t||{}).integerValue||0}});
+ ST.reqs=ST.reqAll.filter(x=>x.st==="wait").sort((a,b)=>b.t-a.t);const nw=ST.reqs.filter(x=>!old.has(x.id));if(!first&&nw.length)toast(`🔔 @${esc(nw[0].u)} şifre talebinde bulundu`,3500);return nw.length}catch(e){}}
+function reqBell(){const n=(ST.reqs||[]).length;return `<button class="bell ${n?"on":""}" onclick="openReqs()" title="Şifre talepleri" aria-label="Şifre talepleri">🔔${n?`<em>${n}</em>`:""}</button>`}
+function openReqs(){openDrawer({k:"req"})}
+function reqDetail(){const R=ST.reqs||[];if(!R.length)return `<div class="empty" style="padding:40px 10px"><div style="font-size:40px">🔔</div>Bekleyen şifre talebi yok.<br><small>Öğrenci “Şifremi unuttum”a bastığında burada görünür.</small></div>`;
+ return `<div class="rqinfo">🔐 Onaylarsan yeni şifre üretilir ve <b>yalnızca talebi gönderen cihaza</b> otomatik iletilir; öğrenciye ayrıca söylemen gerekmez. Talebi gönderen cihazın, hesabın bilinen cihazıyla aynı olup olmadığına bak.</div>`+R.map(q=>{const x=ST.list.find(y=>y.u===q.u),same=x&&x.dev&&q.dev&&x.dev===q.dev;
+  return `<div class="rq"><div class="rqh"><span class="avt">${x?x.s.av||"🦊":"❔"}</span><div><b>@${esc(q.u)}</b><small>${ago(q.t)} · ${esc(q.dev||"cihaz bilinmiyor")}</small></div></div>
+  ${q.note?`<div class="rqn">💬 “${esc(q.note)}”</div>`:`<div class="rqn mut">Not yazılmamış</div>`}
+  ${x?`<div class="rqa"><span>Hesap: <b>${esc(x.s.n)}</b> · Sv ${x.s.lv||1} · ${num(x.s.xp)} XP</span><span>Son cihazı: <b>${esc(x.dev||"—")}</b> ${same?`<em class="tag g">✓ aynı cihaz türü</em>`:`<em class="tag y">farklı cihaz</em>`}</span><span>Son çalışma: ${ago(x.upd)}</span></div>`:`<div class="rqa"><span class="tag r">Bu kullanıcı adına ait hesap bulunamadı</span></div>`}
+  <div class="rw2"><button class="btn r" onclick="rejectReq('${q.id}')">Reddet</button>${x?`<button class="btn pri" onclick="approveReq('${q.id}')">✓ Onayla ve şifre gönder</button>`:""}</div></div>`}).join("")}
+async function movePin(x,pin){const r=await api("sync/"+x.id);if(!r.ok)throw new Error("get");const j=await r.json();const nid=await hash(x.u,pin);if(nid===x.id)return;
+ const w=await api("sync/"+nid,{m:"PATCH",b:JSON.stringify({fields:j.fields})});if(!w.ok)throw new Error("put");const d=await api("sync/"+x.id,{m:"DELETE"});if(!d.ok)throw new Error("del");x.id=nid}
+async function approveReq(id){const q=(ST.reqs||[]).find(r=>r.id===id),x=q&&ST.list.find(y=>y.u===q.u);if(!x)return;
+ if(!await confirmBox({icon:"🔑",title:`@${esc(q.u)} için yeni şifre gönderilsin mi?`,text:"4 haneli yeni bir şifre üretilip talebi gönderen cihaza iletilecek. Hesabın diğer cihazlarında yeni şifreyle tekrar giriş gerekecek. İlerleme korunur.",yes:"Onayla"}))return;
+ const pin=String(Math.floor(1000+Math.random()*9000));toast("🔑 Şifre yenileniyor…",1500);
+ try{await movePin(x,pin);const r=await api("req/"+id+"?updateMask.fieldPaths=p&updateMask.fieldPaths=st",{m:"PATCH",b:JSON.stringify({fields:{p:{stringValue:pin},st:{stringValue:"ok"}}})});if(!r.ok)throw 0;
+  ST.reqs=ST.reqs.filter(r=>r.id!==id);renderDrawer();refreshBells();toast(`✅ Yeni şifre (${pin}) @${esc(q.u)} cihazına gönderildi`,4000)}catch(e){toast("❌ İşlem tamamlanamadı, tekrar dene",3000)}}
+async function rejectReq(id){const q=(ST.reqs||[]).find(r=>r.id===id);if(!await confirmBox({icon:"✋",danger:1,title:"Talep reddedilsin mi?",text:`@${esc(q.u)} cihazında “Talebin onaylanmadı, öğretmeninle görüş” yazacak.`,yes:"Reddet"}))return;
+ try{const r=await api("req/"+id+"?updateMask.fieldPaths=st",{m:"PATCH",b:JSON.stringify({fields:{st:{stringValue:"red"}}})});if(!r.ok)throw 0;ST.reqs=ST.reqs.filter(r=>r.id!==id);renderDrawer();refreshBells();toast("Talep reddedildi")}catch(e){toast("❌ Yapılamadı")}}
+function refreshBells(){document.querySelectorAll(".bell").forEach(b=>b.outerHTML=reqBell())}
 /* ---------- ölçütler ---------- */
 const lastOf=x=>x.upd||0,daysAgo=x=>(Date.now()-lastOf(x))/DAY;
 const behind=x=>{const cu=x.s.cu||0;if(!cu)return false;const u=(x.s.u||[]).slice(0,cu);return u.length&&u.reduce((a,b)=>a+(b||0),0)/u.length<50};
@@ -559,8 +592,8 @@ function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.v
  root.innerHTML=`<div class="app"><aside class="side"><div class="brand"><img src="imza.webp" alt=""><div><b>Word Quest 8</b><small>Yönetim Paneli</small></div></div>
   ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">İçerik ve yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
   <div class="sidefoot"><div class="me"><span>👤</span><div><b>${esc(em)}</b><small>Yönetici</small></div></div></div></aside>
- <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd"><i class="live"></i>Canlı · ${ago(ST.at)}</span><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
- <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>Word Quest 8</b><small>Yönetim Paneli</small></div>${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
+ <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd"><i class="live"></i>Canlı · ${ago(ST.at)}</span>${reqBell()}<button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
+ <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>Word Quest 8</b><small>Yönetim Paneli</small></div>${reqBell()}${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
  <div class="page"><div class="ph"><div><h2>${o.t}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:""}</div><span class="sp"></span><div class="acts">${o.act||""}</div></div>${o.body}</div></div></div>
  <nav class="bnav">${NAV.map(([k,i,t,s])=>`<button class="${v===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${s}${k==="stu"&&n?`<em>${n}</em>`:""}</button>`).join("")}</nav>`}
 function gSearch(v){ST.q=v;if(ST.view!=="stu"){go("stu");const g=$("#gq");if(g){g.focus();g.setSelectionRange(v.length,v.length)}}else{const q=$("#q");if(q)q.value=v;fillStu()}}
@@ -578,7 +611,7 @@ function viewDash(){const L=ST.list,t=today(),N=L.length;
  const days=[...Array(14)].map((_,i)=>t-13+i),act=days.map(d=>L.filter(x=>(x.s.h||{})[d]).length),mx=Math.max(1,...act),dn=d=>new Date(d*DAY).toLocaleDateString("tr-TR",{day:"numeric",month:"numeric"});
  const avg7=Math.round(act.slice(7).reduce((a,b)=>a+b,0)/7*10)/10;
  const cnt=k=>L.filter(FLT.find(f=>f[0]===k)[2]).length;
- const AL=[["idle","😴","var(--rl)","7 günden uzun süredir girmeyenler","Hatırlatma gerekebilir"],["drop","📉","var(--yl)","Bu hafta hiç çalışmayanlar","Geçen hafta çalışmışlardı"],["behind","📚","var(--bl)","Okuldaki ünitenin gerisinde kalanlar","İşlenen ünitelerde ortalama %50'nin altında"],["zero","🆕","var(--pl)","Hesap açıp hiç çalışmayanlar","Henüz hiç XP kazanmamış"]].map(a=>({a,n:cnt(a[0])})).filter(o=>o.n);
+ const RQ=(ST.reqs||[]).length;const AL=[["idle","😴","var(--rl)","7 günden uzun süredir girmeyenler","Hatırlatma gerekebilir"],["drop","📉","var(--yl)","Bu hafta hiç çalışmayanlar","Geçen hafta çalışmışlardı"],["behind","📚","var(--bl)","Okuldaki ünitenin gerisinde kalanlar","İşlenen ünitelerde ortalama %50'nin altında"],["zero","🆕","var(--pl)","Hesap açıp hiç çalışmayanlar","Henüz hiç XP kazanmamış"]].map(a=>({a,n:cnt(a[0])})).filter(o=>o.n);
  const top=L.map(x=>({x,w:week(x)})).filter(o=>o.w>0).sort((a,b)=>b.w-a.w).slice(0,5);
  const uavg=UNITS.map((U,i)=>Math.round(L.reduce((a,x)=>a+((x.s.u||[])[i]||0),0)/N));
  const wc={};L.forEach(x=>(x.s.wl||[]).forEach(id=>wc[id]=(wc[id]||0)+1));const hard=Object.entries(wc).filter(([id])=>BYID[id]).sort((a,b)=>b[1]-a[1]).slice(0,MOB()?10:14);
@@ -588,13 +621,13 @@ function viewDash(){const L=ST.list,t=today(),N=L.length;
  <div class="grid g21"><div class="card" data-k="act"><div class="ch"><h3>Günlük çalışan öğrenci sayısı</h3><small>son 14 gün</small></div>
   <div class="chart">${days.map((d,i)=>`<div title="${dn(d)}: ${act[i]} öğrenci"><i class="${d===t?"t":""}" style="height:${Math.round(act[i]/mx*100)}%">${act[i]?`<span>${act[i]}</span>`:""}</i><small>${d===t?"Bugün":dn(d)}</small></div>`).join("")}</div>
   <div class="mstat"><div><b>${avg7}</b><small>Günlük ort. (7 gün)</small></div><div><b>${num(wk)}</b><small>Bu hafta XP</small></div><div><b>${num(wkp)}</b><small>Geçen hafta XP</small></div></div></div>
- <div class="card" data-k="al"><div class="ch"><h3>⚠️ İlgilenmen gerekenler</h3></div><div class="alerts">${AL.length?AL.map(({a,n})=>`<button class="al" onclick="ST.flt='${a[0]}';ST.q='';go('stu')"><span class="ic" style="background:${a[2]}">${a[1]}</span><span class="tx"><b>${a[3]}</b><small>${a[4]}</small></span><span class="n">${n}</span><span class="go">›</span></button>`).join(""):`<div class="empty">🎉 Şu an dikkat gerektiren bir durum yok.</div>`}</div></div></div>
+ <div class="card" data-k="al"><div class="ch"><h3>⚠️ İlgilenmen gerekenler</h3></div><div class="alerts">${RQ?`<button class="al" onclick="openReqs()"><span class="ic" style="background:var(--yl)">🔑</span><span class="tx"><b>Şifre talepleri</b><small>Şifresini unutan öğrenciler onay bekliyor</small></span><span class="n">${RQ}</span><span class="go">›</span></button>`:""}${AL.length||RQ?AL.map(({a,n})=>`<button class="al" onclick="ST.flt='${a[0]}';ST.q='';go('stu')"><span class="ic" style="background:${a[2]}">${a[1]}</span><span class="tx"><b>${a[3]}</b><small>${a[4]}</small></span><span class="n">${n}</span><span class="go">›</span></button>`).join(""):`<div class="empty">🎉 Şu an dikkat gerektiren bir durum yok.</div>`}</div></div></div>
  <div class="grid g111"><div class="card" data-k="top"><div class="ch"><h3>🏆 Bu haftanın en çalışkanları</h3><span class="sp"></span><span class="lnk" onclick="ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')">Tümü ›</span></div><div class="rank">${top.length?top.map((o,i)=>`<button onclick="openStu('${o.x.u}')"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="who"><span class="avt">${o.x.s.av||"🦊"}</span><span><b>${esc(o.x.s.n||o.x.u)}</b><small>@${esc(o.x.u)}</small></span></span><span class="vl" style="color:var(--g)">+${num(o.w)} XP</span></button>`).join(""):`<div class="empty">Bu hafta henüz çalışan yok.</div>`}</div></div>
  <div class="card" data-k="uni"><div class="ch"><h3>📚 Ünite ortalamaları</h3><small>tüm öğrenciler</small></div><div class="ubars">${UNITS.map((U,i)=>`<div><span>${i+1}. ${U.n}</span><i><u style="width:${uavg[i]}%;background:${U.c}"></u></i><b>%${uavg[i]}</b></div>`).join("")}</div></div>
  <div class="card" data-k="hard"><div class="ch"><h3>❗ En çok zorlanılan kelimeler</h3><span class="help" title="Öğrencilerin “Yanlışlarım” listesinde en sık yer alan kelimeler">?</span></div>${hard.length?`<div class="chips">${hard.map(([id,n])=>`<span class="chip"><b>${esc(BYID[id].en)}</b><small>${esc(BYID[id].tr)}</small><em>${n} öğrenci</em></span>`).join("")}</div>`:`<div class="empty">Henüz veri yok.</div>`}</div></div>
  <p class="note">Veriler öğrencilerin son eşitlemesine göredir. Bir kutuya dokunarak ilgili öğrenci listesini açabilirsin.</p>`;
  if(MOB()){const tp=document.createElement("div");tp.innerHTML=body;const C={};tp.querySelectorAll("[data-k]").forEach(c=>C[c.dataset.k]=c.outerHTML);
-  const SEG=[["al","⚠️","Dikkat",AL.reduce((a,o)=>a+o.n,0)],["act","📈","Aktivite"],["top","🏆","Sıralama"],["uni","📚","Üniteler"],["hard","❗","Kelimeler"]];if(!C[ST.dt])ST.dt="al";
+  const SEG=[["al","⚠️","Dikkat",AL.reduce((a,o)=>a+o.n,0)+RQ],["act","📈","Aktivite"],["top","🏆","Sıralama"],["uni","📚","Üniteler"],["hard","❗","Kelimeler"]];if(!C[ST.dt])ST.dt="al";
   shell({t:"Genel Bakış",sub:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}),body:tp.querySelector(".kpis").outerHTML+`<div class="seg">${SEG.map(([k,i,t,n])=>`<button class="${ST.dt===k?"on":""}" onclick="ST.dt='${k}';render()"><span>${i}${n?`<em>${n}</em>`:""}</span>${t}</button>`).join("")}</div>${C[ST.dt]}`});return}
  shell({t:"Genel Bakış",sub:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),body,act:`<button class="btn g" onclick="excel()">📊 Excel raporu</button>`})}
 /* ---------- öğrenciler ---------- */
@@ -640,13 +673,14 @@ async function delMany(){const L=ST.list.filter(x=>ST.sel.has(x.u));if(!L.length
 /* ---------- çekmece ---------- */
 function openStu(u,tab){openDrawer({k:"stu",u,tab:tab||"ozet"})}
 function openExam(id){openDrawer({k:"exam",id})}
-function openDrawer(d){const was=!!ST.dr;ST.dr=d;if(!was)history.pushState({dr:1},"",d.k==="stu"?"#ogrenci/"+d.u:"#deneme/"+d.id);else history.replaceState({dr:1},"",d.k==="stu"?"#ogrenci/"+d.u:"#deneme/"+d.id);renderDrawer();if(ST.view==="stu"&&$("#tb"))fillStu()}
+function openDrawer(d){const was=!!ST.dr;ST.dr=d;if(!was)history.pushState({dr:1},"",d.k==="stu"?"#ogrenci/"+d.u:d.k==="req"?"#talepler":"#deneme/"+d.id);else history.replaceState({dr:1},"",d.k==="stu"?"#ogrenci/"+d.u:d.k==="req"?"#talepler":"#deneme/"+d.id);renderDrawer();if(ST.view==="stu"&&$("#tb"))fillStu()}
 function closeDrawer(silent){if(!ST.dr)return;ST.dr=null;document.querySelectorAll(".dov,.drawer").forEach(e=>e.remove());document.body.style.overflow="";if(!silent){if(history.state&&history.state.dr)history.back();}history.replaceState(null,"","#"+ST.view);if(ST.view==="stu"&&$("#tb"))fillStu()}
 addEventListener("popstate",()=>{if(ST.dr){ST.dr=null;document.querySelectorAll(".dov,.drawer").forEach(e=>e.remove());document.body.style.overflow="";if(ST.view==="stu"&&$("#tb"))fillStu()}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&ST.dr&&!document.querySelector(".modal"))closeDrawer()});
 function renderDrawer(){const d=ST.dr;if(!d)return;let ov=$(".dov"),dr=$(".drawer");if(!dr){ov=document.createElement("div");ov.className="dov";ov.onclick=()=>closeDrawer();dr=document.createElement("aside");dr.className="drawer";document.body.append(ov,dr)}document.body.style.overflow="hidden";
  const sc=(dr.querySelector(".dbody")||{}).scrollTop||0;
  if(d.k==="stu"){const x=ST.list.find(y=>y.u===d.u);if(!x){closeDrawer();return}dr.innerHTML=`<div class="dtop"><button class="x" onclick="closeDrawer()" aria-label="Kapat">${MOB()?"←":"✕"}</button><span class="tt">${esc(x.s.n||x.u)}</span>${stuNav(x)}</div><div class="dbody">${stuDetail(x,d.tab)}</div>`}
+ else if(d.k==="req"){dr.innerHTML=`<div class="dtop"><button class="x" onclick="closeDrawer()" aria-label="Kapat">${MOB()?"←":"✕"}</button><span class="tt">🔔 Şifre talepleri</span></div><div class="dbody">${reqDetail()}</div>`}
  else{dr.innerHTML=`<div class="dtop"><button class="x" onclick="closeDrawer()" aria-label="Kapat">${MOB()?"←":"✕"}</button><span class="tt">Deneme ayrıntısı</span></div><div class="dbody">${examDetail(d.id)}</div>`}
  if(d.keep)dr.querySelector(".dbody").scrollTop=sc;d.keep=0}
 function stuNav(x){const v=ST.vis&&ST.vis.length?ST.vis:ST.list.map(y=>y.u),i=v.indexOf(x.u);if(i<0||v.length<2)return "";return `<button class="btn ghost sm" ${i?"":"disabled"} onclick="openStu('${v[i-1]}',ST.dr.tab)" aria-label="Önceki">‹</button><button class="btn ghost sm" ${i<v.length-1?"":"disabled"} onclick="openStu('${v[i+1]}',ST.dr.tab)" aria-label="Sonraki">›</button>`}
@@ -726,7 +760,7 @@ function viewAcct(){const em=(sess()||{}).em||"",st=isStandalone(),oc=ST.orph.le
  <p class="note">Panel adresi: <b>${esc(location.host+location.pathname)}</b></p>`})}
 
 async function delAcc(x){const a=await api("sync/"+x.id,{m:"DELETE"});if(!a.ok)throw new Error("del");await api("names/"+x.u,{m:"DELETE"}).catch(()=>{})}
-async function cleanOrph(){const n=ST.orph.length+ST.onames.length;if(!n)return;if(!await confirmBox({icon:"🧹",title:"Artık kayıtlar temizlensin mi?",text:`Hiçbir öğrenciye bağlı olmayan ${ST.orph.length} eski eşitleme kaydı ve ${ST.onames.length} boşta kalan kullanıcı adı silinecek. Öğrenci hesaplarına dokunulmaz.`,yes:"Temizle"}))return;
+async function cleanOrph(){const oldR=(ST.reqAll||[]).filter(q=>q.st!=="wait"&&Date.now()-q.t>7*DAY);for(const q of oldR){try{await api("req/"+q.id,{m:"DELETE"})}catch(e){}}const n=ST.orph.length+ST.onames.length;if(!n)return;if(!await confirmBox({icon:"🧹",title:"Artık kayıtlar temizlensin mi?",text:`Hiçbir öğrenciye bağlı olmayan ${ST.orph.length} eski eşitleme kaydı ve ${ST.onames.length} boşta kalan kullanıcı adı silinecek. Öğrenci hesaplarına dokunulmaz.`,yes:"Temizle"}))return;
  let ok=0;for(const id of ST.orph){try{if((await api("sync/"+id,{m:"DELETE"})).ok)ok++}catch(e){}}for(const u of ST.onames){try{if((await api("names/"+u,{m:"DELETE"})).ok)ok++}catch(e){}}
  toast(`🧹 ${ok}/${n} kayıt temizlendi`,2600);await refresh(true)}
 async function resetPin(u){const x=ST.list.find(y=>y.u===u);const m=modal(`<div class="ic">🔑</div><h3>@${esc(u)} için yeni şifre</h3><p>Öğrencinin ilerlemesi korunur. Yeni şifreyi öğrenciye söyle; diğer cihazlarında yeniden giriş yapması gerekir.</p><input class="pin" id="np" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')"><div class="err" id="er"></div><div class="rw"><button class="btn ghost" onclick="this.closest('.modal').remove()">Vazgeç</button><button class="btn pri" id="ok">Şifreyi değiştir</button></div>`);
@@ -746,8 +780,8 @@ async function excel(){if(!ST.list||!ST.list.length){toast("Henüz öğrenci yok
  ws.views=[{state:"frozen",ySplit:3,xSplit:2,showGridLines:false}];ws.autoFilter={from:{row:3,column:1},to:{row:3,column:hd.length}};
  const buf=await wb.xlsx.writeBuffer();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=`Word-Quest-8-Ogrenci-Raporu-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();a.remove();toast("✅ Rapor indirildi")}catch(e){toast("❌ Excel hazırlanamadı. İnternetini kontrol et.")}}
 /* ---------- başlat ---------- */
-(async function start(){const h=decodeURIComponent(location.hash.slice(1));let open=null;if(h.startsWith("ogrenci/")){ST.view="stu";open=["stu",h.slice(8)]}else if(h.startsWith("deneme/")){ST.view="exam";open=["exam",h.slice(7)]}else if(["dash","stu","exam","words","acct"].includes(h))ST.view=h;
- history.replaceState(null,"","#"+ST.view);await loadStatic();if(!sess()){renderLogin();return}try{await token()}catch(e){}await render();if(open&&ST.list){open[0]==="stu"?(ST.list.find(x=>x.u===open[1])&&openStu(open[1])):openExam(open[1])}})();
+(async function start(){const h=decodeURIComponent(location.hash.slice(1));let open=null;if(h==="talepler")open=["req"];else if(h.startsWith("ogrenci/")){ST.view="stu";open=["stu",h.slice(8)]}else if(h.startsWith("deneme/")){ST.view="exam";open=["exam",h.slice(7)]}else if(["dash","stu","exam","words","acct"].includes(h))ST.view=h;
+ history.replaceState(null,"","#"+ST.view);await loadStatic();if(!sess()){renderLogin();return}try{await token()}catch(e){}await render();if(open&&ST.list){open[0]==="req"?openReqs():open[0]==="stu"?(ST.list.find(x=>x.u===open[1])&&openStu(open[1])):openExam(open[1])}})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>

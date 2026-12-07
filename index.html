@@ -1495,6 +1495,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 .lkb .csmsg{margin:8px 0 0;min-height:0}.lkb .csmsg:empty{display:none}.lkb .csuhint{margin:6px 2px 0}
 .lkgo{width:100%;margin-top:14px}
 .lklink{display:block;width:100%;margin-top:8px;background:none;font:inherit;font-size:13.5px;color:#6d28d9;font-weight:600;padding:6px;text-align:center}.lklink.sm{font-size:12.5px;color:#6b7280;text-decoration:underline}
+.rqspin{animation:rqs 2s ease-in-out infinite}@keyframes rqs{50%{transform:rotate(180deg)}}
 .fpol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:14px;line-height:1.6;color:var(--ink)}
 .outbtn{background:rgba(239,68,68,.22)!important}
 .top .chip{white-space:nowrap;flex:none}.top>button.chip:first-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -1679,6 +1680,7 @@ function renderNewProfile(){app.className="r-np";const keep=["cun","cp1","cp2"].
   <p class="csmsg" id="csm"></p>
   <button class="next npbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button>
   <button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>
+  ${csReqGet()?`<button class="lklink" onclick="csReqWait()">⏳ Şifre talebimin durumu</button>`:""}
   <div class="nplinks">${navigator.onLine?"":`<button class="nplocal" onclick="createProfile(true)">İnternet yok · Hesapsız başla</button>`}${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
  ["cun","cp1","cp2"].forEach((i,k)=>{if(keep[k])$("#"+i).value=keep[k]});if(keep[0])csCheckName();else if(innerWidth>900)setTimeout(()=>F("cun")&&F("cun").focus(),60)}
 function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");if(!a)return;a.innerHTML=newAv+"<i>✎</i>";a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
@@ -2133,7 +2135,7 @@ function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").
  document.body.appendChild(m);
  if(mode==="in"&&L.k==="pin")F("cun").value=old;
  const sw=m.querySelector("#lksw");if(sw)sw.onclick=()=>{L.mode=mode==="new"?"in":"new";csLock()};
- const fp=m.querySelector("#lkfp");if(fp)fp.onclick=csForgot;
+ const fp=m.querySelector("#lkfp");if(fp)fp.onclick=()=>csForgot(csUser(F("cun").value)||old);
  m.querySelector("#lkgo").onclick=async()=>{const msg=F("csm"),btn=F("lkgo"),u=csUser(F("cun").value),a=F("cp1").value;msg.textContent="";
   if(!/^[a-z0-9_çğıöşü]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı (harf, rakam, _).";return}if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";return}
   if(mode==="new"&&a!==F("cp2").value){msg.textContent="İki şifre aynı değil.";return}if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}
@@ -2144,9 +2146,38 @@ function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").
    delete S.lock;csRename(u);csApplying=true;save();csApplying=false;m.remove();SFX.win();confetti(60);render();
    csModal(`<div class="csico">🎉</div><h3>Hazırsın!</h3><div class="cscode" style="font-size:28px">@${esc(u)}</div><p class="cstx">${mode==="new"?"Yeni hesabın açıldı. Bol şans!":"Giriş yapıldı, ilerlemen yüklendi."} Diğer cihazlarında da bu kullanıcı adı ve şifreyle giriş yap.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Devam et</button>`)}
   catch(e){btn.disabled=false;btn.textContent=t;msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
-function csForgot(){const m=document.createElement("div");m.className="modal csm";m.style.zIndex=10001;m.innerHTML=`<div class="mbox"><div class="csico">🤔</div><h3>Şifreni mi unuttun?</h3><p class="cstx" style="text-align:left">Şifreler gizli tutulur, uygulama şifreni gösteremez. Şöyle yap:</p>
- <ol class="fpol"><li><b>Öğretmenine</b> kullanıcı adını söyle.</li><li>Öğretmenin yönetim panelinden sana <b>yeni bir şifre</b> verir.</li><li>Yeni şifrenle buradan giriş yap. İlerlemen <b>silinmez</b>.</li></ol>
- <p class="cstx" style="font-size:12.5px">💡 Hesabının açık olduğu cihazlarda şifre sorulmaz; şifre yalnızca yeni bir cihazda giriş yaparken gerekir.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Anladım</button></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
+const RQK="wq8_req";
+function csReqGet(){try{return JSON.parse(localStorage.getItem(RQK))}catch(e){return null}}
+function csForgot(pref){const ex=csReqGet();if(ex&&ex.id){csReqWait();return}
+ const m=document.createElement("div");m.className="modal csm";m.style.zIndex=10001;m.innerHTML=`<div class="mbox"><div class="csico">🔑</div><h3>Şifremi unuttum</h3>
+ <p class="cstx">Öğretmenine bir talep gönderilecek. Onaylarsa yeni şifren <b>bu cihaza</b> gelecek.</p>
+ <label class="lkl">Kullanıcı adın</label>${csUserIn(false)}
+ <label class="lkl">Öğretmenin seni tanısın <small style="font-weight:500">(adın, sınıfın…)</small></label><input id="rqnote" class="inp" maxlength="80" placeholder="ör. Ali Yılmaz · 8/B" style="text-align:left;font-size:15px">
+ <p class="csmsg" id="csm"></p><button class="next" style="width:100%;margin-top:6px" id="rqgo">📨 Öğretmenime bildir</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button></div>`;
+ document.body.appendChild(m);if(pref)F("cun").value=pref;
+ m.querySelector("#rqgo").onclick=async()=>{const u=csUser(F("cun").value),note=($("#rqnote").value||"").trim().slice(0,80),msg=F("csm"),btn=$("#rqgo");msg.textContent="";
+  if(u.length<3){msg.textContent="Kullanıcı adını yaz.";return}if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}btn.disabled=true;btn.textContent="Gönderiliyor…";
+  try{const nm=await fsGet(u,"names");if(!nm){btn.disabled=false;btn.textContent="📨 Öğretmenime bildir";msg.textContent="Böyle bir kullanıcı adı yok.";return}
+   const R=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");const b=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("wq8req:"+u+":"+R)));const id=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+   const r=await fsCall(id,{coll:"req",m:"PATCH",q:"?currentDocument.exists=false",b:JSON.stringify({fields:{u:{stringValue:u},note:{stringValue:note},dev:{stringValue:csDev()},t:{integerValue:String(Date.now())},st:{stringValue:"wait"}}})});if(!r.ok)throw 0;
+   localStorage.setItem(RQK,JSON.stringify({u,id,t:Date.now()}));m.remove();csReqWait()}
+  catch(e){btn.disabled=false;btn.textContent="📨 Öğretmenime bildir";msg.textContent="Gönderilemedi. İnternetini kontrol edip tekrar dene."}}}
+async function csReqCheck(){const q=csReqGet();if(!q)return null;try{const r=await fsCall(q.id,{coll:"req"});if(r.status===404)return{st:"gone",q};if(!r.ok)return null;const j=await r.json(),f=j.fields||{};return{st:(f.st||{}).stringValue||"wait",p:(f.p||{}).stringValue||"",q}}catch(e){return null}}
+async function csReqDone(){const q=csReqGet();localStorage.removeItem(RQK);if(q)try{await fsCall(q.id,{coll:"req",m:"DELETE"})}catch(e){}}
+let rqT=null;
+function csReqWait(){const q=csReqGet();if(!q)return;document.querySelectorAll(".rqwait").forEach(x=>x.remove());const m=document.createElement("div");m.className="modal csm rqwait";m.style.zIndex=10002;
+ const paint=(st,p)=>{const box=m.querySelector(".mbox");if(st==="ok")box.innerHTML=`<div class="csico">🎉</div><h3>Yeni şifren geldi!</h3><p class="cstx">@${esc(q.u)} hesabının yeni şifresi:</p><div class="cscode">${esc(p)}</div><p class="cstx">Bu şifreyi bir yere not et ve kimseyle paylaşma.</p><button class="next" style="width:100%" id="rqin">🔑 Şimdi giriş yap</button>`;
+  else if(st==="red"||st==="gone")box.innerHTML=`<div class="csico">✋</div><h3>Talebin onaylanmadı</h3><p class="cstx">Öğretmenin bu talebi onaylamadı. Lütfen öğretmeninle yüz yüze görüş.</p><button class="next" style="width:100%" id="rqok">Tamam</button>`;
+  else box.innerHTML=`<div class="csico rqspin">⏳</div><h3>Talebin gönderildi</h3><p class="cstx"><b>@${esc(q.u)}</b> için öğretmeninin onayı bekleniyor. Onaylanınca yeni şifren burada görünecek. Uygulamayı kapatsan da talebin kaybolmaz.</p><p class="cstx" style="font-size:12.5px">Gönderilme: ${new Date(q.t).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</p><button class="next" style="width:100%" id="rqclose">Tamam, bekliyorum</button><button class="lklink sm" id="rqcancel">Talebi iptal et</button>`;
+  const b=x=>m.querySelector(x);
+  if(b("#rqclose"))b("#rqclose").onclick=()=>{clearInterval(rqT);m.remove()};
+  if(b("#rqcancel"))b("#rqcancel").onclick=async()=>{clearInterval(rqT);await csReqDone();m.remove();toast("Talep iptal edildi")};
+  if(b("#rqok"))b("#rqok").onclick=async()=>{await csReqDone();m.remove()};
+  if(b("#rqin"))b("#rqin").onclick=async()=>{const u=q.u;await csReqDone();m.remove();document.querySelectorAll(".modal.csm").forEach(x=>x.remove());
+   if(S&&S.lock){S.lock.mode="in";S.lock.u=u;csLock();F("cun").value=u;F("cp1").value=p;F("lkgo").click()}else{csJoin(!S);setTimeout(()=>{F("cun").value=u;F("cp1").value=p;F("csgo").click()},80)}}};
+ m.innerHTML=`<div class="mbox"></div>`;document.body.appendChild(m);paint("wait");
+ const tick=async()=>{const r=await csReqCheck();if(!r||!document.body.contains(m))return;if(r.st!=="wait"){clearInterval(rqT);SFX[r.st==="ok"?"win":"bad"]();paint(r.st,r.p)}};clearInterval(rqT);tick();rqT=setInterval(tick,8000)}
+async function csReqBoot(){const q=csReqGet();if(!q||!navigator.onLine)return;const r=await csReqCheck();if(r&&r.st!=="wait")csReqWait()}
 async function csNow(manual){if(!S||!S.sync||!S.sync.id)return false;if(csBusy){if(manual)toast("⏳ Eşitleme sürüyor…");return false}
  if(!navigator.onLine){csSet("off");if(manual)toast("📶 İnternet yok. Bağlanınca kendiliğinden eşitlenecek.",2800);return false}
  if(csBlocked()&&!manual){csSoon(8000);return false}
@@ -2191,7 +2222,7 @@ function csCreate(){const m=csModal(`<div class="csico">☁️</div><h3>Hesap ol
 function csJoin(newProfile){const m=csModal(`<div class="csico">🔑</div><h3>Giriş yap</h3><p class="cstx">Kullanıcı adını ve şifreni yaz.</p>
  ${csUserIn(false)}${csPinIn("cp1","Şifre (4 rakam)")}
  ${!newProfile&&learnedCount()+S.xp>0?`<p class="cstx" style="font-size:12.5px;margin-top:10px">ℹ️ Bu cihazdaki ilerlemen kaybolmaz, ikisi birleştirilir.</p>`:""}
- <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Giriş yap</button><button class="lklink" onclick="csForgot()">🤔 Şifremi unuttum</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
+ <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Giriş yap</button><button class="lklink" onclick="csForgot(csUser(F('cun').value))">🤔 Şifremi unuttum</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
  m.querySelector("#csgo").onclick=async()=>{const u=csUser(F("cun").value),pin=F("cp1").value,msg=F("csm");if(u.length<3){msg.textContent="Kullanıcı adını yaz.";return}if(!/^\d{4}$/.test(pin)){msg.textContent="Şifre 4 rakam olmalı.";return}
   if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}const btn=F("csgo");btn.disabled=true;btn.textContent="Giriş yapılıyor…";
   try{const id=await csHash(u,pin);const rem=await fsGet(id);
@@ -2616,7 +2647,7 @@ async function ensureData(){const need=[];
  return W.length>0&&EXD.groups.length>0}
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
- if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
+ if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();await csReqBoot();if(document.querySelector(".rqwait"))return;if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
