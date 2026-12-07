@@ -1471,7 +1471,8 @@ textarea.winp{resize:vertical;font-family:inherit}
 .npavs button{aspect-ratio:1;font-size:23px;border-radius:11px;background:#f5f3ff;border:2px solid transparent;transition:transform .12s;display:grid;place-items:center;padding:0}
 .npavs button.on{background:#ede9fe;border-color:#7c3aed;transform:scale(1.1)}
 .npbtn{display:block;width:100%;margin-top:16px;padding:15px;font-size:17px}
-.npcard .csjoinbtn{margin-top:10px}
+.npcard .npalt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.npalt .csjoinbtn{margin-top:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;padding:9px 6px}.npalt .csjoinbtn b{font-size:14px}.csjoinbtn.gst{background:#fff7ed;color:#9a3412}
+.csjoinbtn{margin-top:10px}
 .npwho{display:flex;align-items:center;gap:10px;background:#f5f3ff;border-radius:16px;padding:8px 10px}
 .npwho span{font-size:30px}.npwho b{flex:1;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .npwho button{background:#fff;color:#6d28d9;font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px}
@@ -1682,9 +1683,9 @@ function renderNewProfile(){app.className="r-np";const keep=["cun","cp1","cp2"].
   <label class="nplbl">4 haneli şifren</label><div class="nppins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div>
   <p class="csmsg" id="csm"></p>
   <button class="next npbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button>
-  <button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>
+  <div class="npalt"><button class="csjoinbtn" onclick="csJoin(true)">🔑 Hesabım var<b>Giriş yap</b></button><button class="csjoinbtn gst" onclick="guestStart()">👤 Hesapsız<b>Misafir girişi</b></button></div>
   ${csReqGet()?`<button class="lklink" onclick="csReqWait()">⏳ Şifre talebimin durumu</button>`:""}
-  <div class="nplinks"><button class="nplocal" onclick="guestStart()">👤 Misafir olarak devam et</button>${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
+  <div class="nplinks">${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
  ["cun","cp1","cp2"].forEach((i,k)=>{if(keep[k])$("#"+i).value=keep[k]});if(keep[0])csCheckName();else if(innerWidth>900)setTimeout(()=>F("cun")&&F("cun").focus(),60)}
 function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");if(!a)return;a.innerHTML=newAv+"<i>✎</i>";a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
 function npAvSheet(){const m=document.createElement("div");m.className="modal csm npsheet";m.innerHTML=`<div class="mbox"><div class="npsh"><h3>Karakterini seç</h3><button onclick="this.closest('.modal').remove()" aria-label="Kapat">✕</button></div><div class="npavs">${AVATARS.map(a=>`<button class="${a===newAv?"on":""}" onclick="newAv='${a}';npPick(this);setTimeout(()=>{const x=document.querySelector('.npsheet');x&&x.remove()},160)">${a}</button>`).join("")}</div></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
@@ -2151,11 +2152,11 @@ function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").
   :`<div class="lkinfo">Yeni şifreni öğretmeninden öğren ve aşağıya yaz. İlerlemen yerinde duruyor.</div>`;
  const fNew=`<label class="lkl">Yeni kullanıcı adın</label>${csUserIn(true)}<label class="lkl">4 haneli şifren</label><div class="lkpins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div><p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Hesabı oluştur ve devam et</button><button class="lklink" id="lksw">Başka bir hesabım var · <b>Giriş yap</b></button>`;
  const fIn=`<label class="lkl">Kullanıcı adın</label>${csUserIn(false)}<label class="lkl">Şifren</label>${csPinIn("cp1","4 haneli şifre")}<p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Giriş yap ve devam et</button><button class="lklink" id="lkfp">🤔 Şifremi bilmiyorum</button>${L.k!=="pin"?`<button class="lklink" id="lksw">‹ Yeni hesap oluştur</button>`:""}`;
- m.innerHTML=`<div class="mbox">${head}<div class="lkb">${info}${mode==="new"?fNew:fIn}${P.list.length>1?`<button class="lklink sm" onclick="this.closest('.modal').remove();switchProfile()">Başka oyuncu seç</button>`:""}</div></div>`;
+ m.innerHTML=`<div class="mbox">${head}<div class="lkb">${info}${mode==="new"?fNew:fIn}${L.k==="local"?`<button class="lklink sm" id="lkgst">👤 Misafir olarak devam et (yalnızca bu cihaz)</button>`:""}${P.list.length>1?`<button class="lklink sm" onclick="this.closest('.modal').remove();switchProfile()">Başka oyuncu seç</button>`:""}</div></div>`;
  document.body.appendChild(m);
  if(mode==="in"&&L.k==="pin")F("cun").value=old;
  const sw=m.querySelector("#lksw");if(sw)sw.onclick=()=>{L.mode=mode==="new"?"in":"new";csLock()};
- const fp=m.querySelector("#lkfp");if(fp)fp.onclick=()=>csForgot(csUser(F("cun").value)||old);
+ const gb=m.querySelector("#lkgst");if(gb)gb.onclick=async()=>{m.remove();if(await askConfirm({icon:"👤",title:"Misafir olarak devam edilsin mi?",text:"İlerlemen yalnızca bu cihazda kalır; başka cihazdan göremezsin, öğretmenin de göremez. Sonradan Ayarlar › Bulut'tan hesap açabilirsin.",yes:"Misafir olarak devam et"})){delete S.lock;S.guest=1;save();render()}else csLock()};const fp=m.querySelector("#lkfp");if(fp)fp.onclick=()=>csForgot(csUser(F("cun").value)||old);
  m.querySelector("#lkgo").onclick=async()=>{const msg=F("csm"),btn=F("lkgo"),u=csUser(F("cun").value),a=F("cp1").value;msg.textContent="";
   if(!/^[a-z0-9_çğıöşü]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı (harf, rakam, _).";return}if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";return}
   if(mode==="new"&&a!==F("cp2").value){msg.textContent="İki şifre aynı değil.";return}if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}
