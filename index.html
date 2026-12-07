@@ -2116,8 +2116,8 @@ function csMerge(L,R,base){base=base||{};const M=JSON.parse(JSON.stringify(R)),l
  M.qs=Object.assign({},M.qs||{});Object.entries(L.qs||{}).forEach(([k,v])=>{M.qs[k]=Math.max(+M.qs[k]||0,+v||0)});
  M.badges=Object.assign({},M.badges||{});Object.entries(L.badges||{}).forEach(([k,v])=>{M.badges[k]=M.badges[k]?Math.min(M.badges[k],v):v});
  M.st=Object.assign({},M.st||{});const Ls=L.st||{};M.st.combo=Math.max(M.st.combo||0,Ls.combo||0);M.st.modes=Object.assign({},M.st.modes||{},Ls.modes||{});
- const ll=L.last??-1,rl=M.last??-1;if(ll>rl){M.last=L.last;M.streak=L.streak}else if(ll===rl)M.streak=Math.max(M.streak||0,L.streak||0);
- const lt=L.today??-1,rt=M.today??-1;if(lt>rt){M.today=L.today;M.todayXp=L.todayXp||0}else if(lt===rt)M.todayXp=(M.todayXp||0)+Math.max(0,(L.todayXp||0)-(base.today===L.today?base.todayXp||0:0));
+ const ll=L.last==null?-1:L.last,rl=M.last==null?-1:M.last;if(ll>rl){M.last=L.last;M.streak=L.streak}else if(ll===rl)M.streak=Math.max(M.streak||0,L.streak||0);
+ const lt=L.today==null?-1:L.today,rt=M.today==null?-1:M.today;if(lt>rt){M.today=L.today;M.todayXp=L.todayXp||0}else if(lt===rt)M.todayXp=(M.todayXp||0)+Math.max(0,(L.todayXp||0)-(base.today===L.today?base.todayXp||0:0));
  if(L.ex||M.ex){const Le=L.ex||{},Me=M.ex=Object.assign({res:{},tot:0,listen:0,days:{},cur:null},M.ex||{});Me.res=Object.assign({},Me.res);Me.days=Object.assign({},Me.days);
   Object.entries(Le.res||{}).forEach(([id,arr])=>{const have=Me.res[id]||[];const ds=new Set(have.map(r=>r.d));Me.res[id]=have.concat((arr||[]).filter(r=>!ds.has(r.d))).sort((a,b)=>(a.d||0)-(b.d||0))});
   Object.entries(Le.days||{}).forEach(([d,v])=>{Me.days[d]=Math.max(Me.days[d]||0,v)});
