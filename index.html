@@ -1672,7 +1672,7 @@ function save(){if(!P.active||!S)return;if(!csApplying)S._upd=Date.now();try{loc
 function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home");if(S.sync)setTimeout(()=>csNow(),800);else csNudge()}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
 let newAv=AVATARS[0];
-function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
+function renderProfiles(){auditSoon();app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
  <div class="badges" style="margin-top:20px">${P.list.map(p=>{const st=readProf(p.id);const n=lvlOf(st.xp);return `<button class="bdg" onclick="selectProfile('${p.id}')"><div class="e" style="font-size:48px">${p.av}</div><b style="font-size:16px">${esc(p.name)}</b><small>Seviye ${n} · ⭐ ${st.xp}</small><small>🔥 ${st.streak} gün</small></button>`}).join("")}
  ${P.list.length<8?`<button class="bdg" style="background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.5)" onclick="newAv=AVATARS[P.list.length%AVATARS.length];npStep=1;npName='';renderNewProfile()"><div class="e" style="font-size:48px">➕</div><b style="font-size:16px">Yeni Oyuncu</b><small style="color:#fff;opacity:.8">Profil ekle</small></button>`:""}</div></div>`}
 let npStep=1,npName="";
@@ -1716,8 +1716,11 @@ async function hb(off){if(!location.protocol.startsWith("http")||!navigator.onLi
   await fsCall(devId(),{coll:"live",m:"PATCH",b:JSON.stringify({fields:f})})}catch(e){}}
 function hbSoon(){clearTimeout(hbT);hbT=setTimeout(()=>{if(Date.now()-hbAt>2500)hb();else hbSoon()},1500)}
 setInterval(()=>hb(),60000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")hb()});
-async function csAudit(){if(!navigator.onLine||!P.list.length)return;const gone=[];
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){hb();auditSoon()}});
+let auditAt=0,auditing=false;
+function auditSoon(){if(auditing||Date.now()-auditAt<15000||!navigator.onLine)return;setTimeout(async()=>{const was=P.list.length;await csAudit();if(!S&&P.list.length!==was)render()},300)}
+async function csAudit(){if(!navigator.onLine||!P.list.length||auditing)return;auditing=true;auditAt=Date.now();try{return await csAuditRun()}finally{auditing=false}}
+async function csAuditRun(){const gone=[];
  for(const p of P.list.slice()){const st=readProf(p.id);if(!st.sync||!st.sync.u||!st.sync.linked||!st.sync.id)continue;
   try{const rem=await fsGet(st.sync.id);if(rem)continue;const nm=await fsGet(st.sync.u,"names");
    if(nm){st.lock={k:"pin",u:st.sync.u};delete st.sync;try{localStorage.setItem("wq8_p_"+p.id,JSON.stringify(st))}catch(e){}if(P.active===p.id){S.lock=st.lock;delete S.sync}}
