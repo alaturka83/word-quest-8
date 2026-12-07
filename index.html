@@ -426,6 +426,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 }
 
 @font-face{font-family:"AppEmoji";src:url(emoji.woff2) format("woff2");font-display:block}
+@font-face{font-family:"AppEmoji";src:url(emoji2.woff2) format("woff2");font-display:block;unicode-range:U+1F436,U+1F431,U+1F430,U+1F43B,U+1F439,U+1F437,U+1F42E,U+1F414,U+1F989,U+1F98B,U+1F433,U+1F988,U+1F41D,U+1F99C,U+1F992,U+1F993,U+1F418,U+1F994,U+1F916,U+1F47B}
 html.pc-emoji body{font-family:"AppEmoji",system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 html.pc-emoji :is(button,input,select,textarea,option,svg text){font-family:"AppEmoji",system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 
@@ -1442,10 +1443,10 @@ textarea.winp{resize:vertical;font-family:inherit}
 /* yeni oyuncu */
 #app.r-np .csuin{font-size:17px!important}#app.r-np .csuwrap{padding:0 0 0 12px}#app.r-np .csuin,#app.r-np .cspinin{padding:11px 10px}
 #app.r-np{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;min-height:min(var(--ah,100dvh),100dvh);max-width:520px!important}
-.np{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 0}
-.nphero{display:flex;align-items:center;gap:14px;justify-content:center}
-.npav{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.25);flex:none}
-.npht h1{font-size:27px;font-weight:800;margin:0;line-height:1.1}.npht p{margin:4px 0 0;opacity:.85;font-weight:600;font-size:14px}
+.np{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:4px 0 0}
+.nphero{display:flex;align-items:center;gap:12px;justify-content:center;padding-top:4px}
+.npav{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.25);flex:none}
+.npht h1{font-size:24px;font-weight:800;margin:0;line-height:1.1}.npht p{margin:4px 0 0;opacity:.85;font-weight:600;font-size:14px}
 .npsteps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
 .npsteps span{display:flex;align-items:center;gap:6px;opacity:.6}.npsteps span.on,.npsteps span.ok{opacity:1}
 .npsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:12px}
@@ -1456,9 +1457,9 @@ textarea.winp{resize:vertical;font-family:inherit}
 .nplbl{display:block;font-size:13px;font-weight:800;color:#6b7280;margin:0 0 6px;letter-spacing:.02em}
 .nplbl:not(:first-child),.npwho+.nplbl{margin-top:14px}
 .npinp{text-align:left;font-weight:700;padding:12px 14px;font-size:17px}
-.npavs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.npavs button{aspect-ratio:1;font-size:27px;border-radius:14px;background:#f5f3ff;border:2px solid transparent;transition:transform .12s;display:grid;place-items:center;padding:0}
-.npavs button.on{background:#ede9fe;border-color:#7c3aed;transform:scale(1.06)}
+.npavs{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.npavs button{aspect-ratio:1;font-size:23px;border-radius:11px;background:#f5f3ff;border:2px solid transparent;transition:transform .12s;display:grid;place-items:center;padding:0}
+.npavs button.on{background:#ede9fe;border-color:#7c3aed;transform:scale(1.1)}
 .npbtn{display:block;width:100%;margin-top:16px;padding:15px;font-size:17px}
 .npcard .csjoinbtn{margin-top:10px}
 .npwho{display:flex;align-items:center;gap:10px;background:#f5f3ff;border-radius:16px;padding:8px 10px}
@@ -1469,7 +1470,8 @@ textarea.winp{resize:vertical;font-family:inherit}
 .npinfo{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;font-weight:600}
 .nplinks{display:flex;justify-content:center;gap:4px;margin-top:4px}.nplinks .nplocal{width:auto}
 .nplocal{display:block;width:100%;margin-top:2px;background:none;color:#6b7280;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;padding:6px}
-@media(max-height:700px){.np{gap:10px}.npcard{padding:14px 14px 8px}.npavs{gap:5px}.npavs button{aspect-ratio:auto;height:40px}.cspinin,.csuin{padding:8px 10px!important}.npcard .csjoinbtn{padding:9px}.npav{width:64px;height:64px;font-size:40px}.npht h1{font-size:23px}.npavs button{font-size:23px;border-radius:12px}.npbtn{padding:12px;margin-top:12px}.nplbl:not(:first-child),.npwho+.nplbl{margin-top:10px}}
+@media(min-width:768px){#app.r-np .np{justify-content:center}.npavs button{font-size:26px}}
+@media(max-height:700px){.np{gap:10px}.npcard{padding:14px 14px 8px}.npavs{gap:4px}.npavs button{font-size:20px}.cspinin,.csuin{padding:8px 10px!important}.npcard .csjoinbtn{padding:9px}.npav{width:54px;height:54px;font-size:32px}.npht h1{font-size:21px}.npavs button{font-size:23px;border-radius:12px}.npbtn{padding:12px;margin-top:12px}.nplbl:not(:first-child),.npwho+.nplbl{margin-top:10px}}
 .csmsg{min-height:20px;color:#dc2626;font-weight:700;font-size:13.5px;margin:8px 0}
 .csx{width:100%;margin-top:8px;background:#f3f4f6;color:#374151}
 .csjoinbtn{display:block;width:100%;margin-top:10px;background:#f5f3ff;color:#5b21b6;border-radius:14px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600}
@@ -1626,7 +1628,7 @@ const KEY="wq8_v1";
 let S;
 function defState(){return{name:"",xp:0,streak:0,last:-1,today:-1,todayXp:0,goal:100,w:{},wrong:{},badges:{},st:{sessions:0,combo:0,voice:0,fixed:0},set:{sound:true,rate:.85}}}
 const PKEY="wq8_profiles";let P={active:null,list:[]};
-const AVATARS=["🦊","🐼","🦁","🐯","🐸","🐧","🦄","🐙","🐵","🐨","🦖","🐬"];
+const AVATARS=["🦊","🐼","🦁","🐯","🐸","🐧","🦄","🐙","🐵","🐨","🦖","🐬","🐶","🐱","🐰","🐻","🐹","🐷","🐮","🐔","🦉","🦋","🐳","🦈","🐝","🦜","🦒","🦓","🐘","🦔","🤖","👻"];
 function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.isArray(p.list))P=p}catch(e){}
  if(!P.list.length){try{const old=localStorage.getItem(KEY);const o=old&&JSON.parse(old);if(o&&o.name){const id="p"+Date.now();P.list.push({id,name:o.name,av:"🦊"});localStorage.setItem("wq8_p_"+id,old);localStorage.removeItem(KEY)}}catch(e){}}
  P.active=P.list.length===1?P.list[0].id:null;savePP()}
@@ -2076,12 +2078,17 @@ function csApply(M,av){const keep=S.sync;csApplying=true;try{Object.keys(S).forE
 function csSet(st){csStat=st;const el=document.getElementById("csst");if(el)el.outerHTML=csStatHTML()}
 function csSoon(ms){clearTimeout(csTimer);csTimer=setTimeout(()=>csNow(),ms||15000)}
 function csBlocked(){return ["game","exam"].includes(route&&route[0])}
+async function csGone(){const u=S.sync.u;let nm=null;try{nm=await fsGet(u,"names")}catch(e){csSet("err");return}
+ clearTimeout(csTimer);delete S.sync;save();csStat="idle";if(route[0]==="settings")render();document.querySelectorAll(".modal.csm").forEach(m=>m.remove());SFX.bad();
+ const m=nm?csModal(`<div class="csico">🔑</div><h3>Şifren değiştirildi</h3><p class="cstx"><b>@${esc(u)}</b> hesabının şifresi öğretmenin tarafından değiştirildi. Yeni şifreni öğretmeninden öğrenip yeniden giriş yap.</p><button class="next" style="width:100%" id="cg1">🔑 Giriş yap</button><button class="tool csx" onclick="this.closest('.modal').remove()">Sonra</button>`)
+ :csModal(`<div class="csico">🚫</div><h3>Hesabın silindi</h3><p class="cstx"><b>@${esc(u)}</b> hesabı öğretmenin tarafından silindi. Bu cihazdaki ilerlemen yerinde duruyor ama artık eşitlenmiyor.<br>İstersen yeni bir hesap oluşturup devam edebilirsin.</p><button class="next" style="width:100%" id="cg1">✨ Yeni hesap oluştur</button><button class="tool csx" onclick="this.closest('.modal').remove()">Tamam</button>`);
+ m.querySelector("#cg1").onclick=()=>{m.remove();nm?csJoin(false):csCreate()}}
 async function csNow(manual){if(!S||!S.sync||!S.sync.id)return false;if(csBusy){if(manual)toast("⏳ Eşitleme sürüyor…");return false}
  if(!navigator.onLine){csSet("off");if(manual)toast("📶 İnternet yok. Bağlanınca kendiliğinden eşitlenecek.",2800);return false}
  if(csBlocked()&&!manual){csSoon(8000);return false}
  csBusy=true;csSet("busy");const pid=P.active,id=S.sync.id;
  try{for(let i=0;i<4;i++){const L=csStrip(S);const rem=await fsGet(id);if(P.active!==pid||!S||!S.sync)return false;
-   if(!rem&&S.sync.linked){csSet("err");toast("⚠️ Bu eşitleme kodu bulunamadı.",3000);return false}
+   if(!rem&&S.sync.linked){csGone();return false}
    const M=rem&&rem.data&&rem.data.s?csMerge(L,rem.data.s,S.sync.base):L;
    const ut=await fsPut(id,{s:M,av:curProf().av},rem?rem.ut:null);if(ut==="conflict")continue;
    if(P.active!==pid||!S||!S.sync)return false;
