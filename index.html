@@ -167,7 +167,7 @@ h1,h2,h3{margin:0}
 .lvl5 i.on{background:#8b5cf6}
 .search{width:100%;padding:14px 16px;border-radius:16px;border:0;font:inherit;font-size:16px;margin-bottom:12px;outline:none;user-select:text;-webkit-user-select:text}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(10,6,30,.7);display:grid;place-items:center;z-index:50;padding:20px;animation:pop .2s both}
+.modal{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);background:rgba(10,6,30,.7);display:flex;flex-direction:column;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:50;padding:20px;animation:pop .2s both}.modal>*{margin:auto 0;flex:none}
 .mbox{background:#fff;color:var(--ink);border-radius:26px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:var(--sh)}
 .mbox h3{font-size:22px;font-weight:700;margin:6px 0}
 .mbox p{color:var(--mut);margin:6px 0 14px}
@@ -1452,8 +1452,8 @@ textarea.winp{resize:vertical;font-family:inherit}
 .nphero .npav{position:relative;cursor:pointer;border:0;padding:0;color:inherit}
 .nphero .npav i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;color:#6d28d9;font-style:normal;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .nphero.v .npav{width:92px;height:92px;font-size:56px}.nphero.v .npht h1{font-size:25px}.nphero.v .npht p{margin-top:2px}
-.npsheet{place-items:end center;padding:0}.npsheet .mbox{max-width:480px;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));text-align:left}
-@media(min-width:600px){.npsheet{place-items:center;padding:20px}.npsheet .mbox{border-radius:24px}}
+.npsheet{padding:0}.npsheet>.mbox{margin:auto 0 0}.npsheet .mbox{max-width:480px;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));text-align:left}
+@media(min-width:600px){.npsheet{padding:20px}.npsheet>.mbox{margin:auto 0;border-radius:24px}}
 .npsh{display:flex;align-items:center;margin-bottom:12px}.npsh h3{flex:1;margin:0;font-size:18px}.npsh button{width:34px;height:34px;border-radius:50%;background:#f3f4f6;font-size:15px}
 .npsheet .npavs{grid-template-columns:repeat(6,1fr);gap:8px}.npsheet .npavs button{font-size:30px;border-radius:14px}
 @media(min-width:768px){.nphero.v .npav{width:104px;height:104px;font-size:62px}}
@@ -1508,7 +1508,9 @@ textarea.winp{resize:vertical;font-family:inherit}
 .cspinin{text-align:center;letter-spacing:.3em;font-size:20px!important;font-weight:800;margin-top:8px}
 .csuin{text-align:left!important}.cspinin::placeholder{letter-spacing:normal;font-size:15px;font-weight:600}
 </style>
-<script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
+<script>(function(){function f(){var h=window.innerHeight,v=window.visualViewport;if(v&&v.height&&v.height<h&&v.scale<=1.01)h=v.height;document.documentElement.style.setProperty("--ah",Math.round(h)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});addEventListener("pageshow",f);addEventListener("load",function(){f();setTimeout(f,300);setTimeout(f,1000)});if(window.visualViewport)visualViewport.addEventListener("resize",f);
+ function g(){var v=window.visualViewport,r=document.documentElement.style;if(!v)return;r.setProperty("--vvh",Math.round(v.height)+"px");r.setProperty("--vvt",Math.round(v.offsetTop)+"px")}g();if(window.visualViewport){visualViewport.addEventListener("resize",g);visualViewport.addEventListener("scroll",g)}
+ document.addEventListener("focusin",function(e){var t=e.target;if(!t||!t.closest||!t.closest(".modal")||!/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;setTimeout(function(){g();try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},350)})})();</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -1654,13 +1656,14 @@ let S;
 function defState(){return{name:"",xp:0,streak:0,last:-1,today:-1,todayXp:0,goal:100,w:{},wrong:{},badges:{},st:{sessions:0,combo:0,voice:0,fixed:0},set:{sound:true,rate:.85}}}
 const PKEY="wq8_profiles";let P={active:null,list:[]};
 const AVATARS=["🦊","🐼","🦁","🐯","🐸","🐧","🦄","🐙","🐵","🐨","🦖","🐬","🐶","🐱","🐰","🐻","🐹","🐷","🐮","🐔","🦉","🦋","🐳","🦈","🐝","🦜","🦒","🦓","🐘","🦔","🤖","👻"];
-function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.isArray(p.list))P=p}catch(e){}
+const cap=x=>{x=String(x||"");return x.charAt(0).toLocaleUpperCase("tr")+x.slice(1)};
+function loadP(){try{const p=JSON.parse(localStorage.getItem(PKEY));if(p&&Array.isArray(p.list)){P=p;P.list.forEach(q=>q.name=cap(q.name))}}catch(e){}
  if(!P.list.length){try{const old=localStorage.getItem(KEY);const o=old&&JSON.parse(old);if(o&&o.name){const id="p"+Date.now();P.list.push({id,name:o.name,av:"🦊"});localStorage.setItem("wq8_p_"+id,old);localStorage.removeItem(KEY)}}catch(e){}}
  P.active=P.list.length===1?P.list[0].id:null;savePP()}
 function savePP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
 function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorage.getItem("wq8_p_"+id))||{})}catch(e){return defState()}}
 function curProf(){return P.list.find(x=>x.id===P.active)||{}}
-function load(){S=readProf(P.active);if(S.sync&&!S.sync.u)delete S.sync;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];if(typeof pickVoice==="function")pickVoice()}
+function load(){S=readProf(P.active);if(S.name&&cap(S.name)!==S.name)S.name=cap(S.name);if(S.sync&&!S.sync.u)delete S.sync;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];if(typeof pickVoice==="function")pickVoice()}
 function save(){if(!P.active||!S)return;if(!csApplying)S._upd=Date.now();try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}if(S.sync&&!csApplying)csSoon()}
 function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home");if(S.sync)setTimeout(()=>csNow(),800);else csNudge()}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
@@ -1682,7 +1685,7 @@ function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.clas
 function npAvSheet(){const m=document.createElement("div");m.className="modal csm npsheet";m.innerHTML=`<div class="mbox"><div class="npsh"><h3>Karakterini seç</h3><button onclick="this.closest('.modal').remove()" aria-label="Kapat">✕</button></div><div class="npavs">${AVATARS.map(a=>`<button class="${a===newAv?"on":""}" onclick="newAv='${a}';npPick(this);setTimeout(()=>{const x=document.querySelector('.npsheet');x&&x.remove()},160)">${a}</button>`).join("")}</div></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
 function renderNewProfileKeep(){renderNewProfile()}
 async function createProfile(local){const u=csUser(F("cun").value),v=u,msg=F("csm");msg.textContent="";if(!/^[a-z0-9_çğıöşü]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı (harf, rakam, _).";F("cun").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v)){msg.textContent="Bu cihazda bu adla bir oyuncu zaten var.";return}
- const mk=()=>{const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v};
+ const mk=()=>{const id="p"+Date.now();P.list.push({id,name:cap(v),av:newAv});P.active=id;savePP();S=defState();S.name=cap(v)};
  if(local){if(!await askConfirm({icon:"📴",title:"Hesapsız başlansın mı?",text:"İlerlemen yalnızca bu cihazda kalır, diğer cihazlarla eşitlenmez. Daha sonra <b>Ayarlar › Bulut › Hesap oluştur</b> ile hesap açabilirsin.",yes:"Hesapsız başla"}))return;mk();save();SFX.win();confetti(80);go("home");return}
  const a=F("cp1").value,b=F("cp2").value;
  if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";F("cp1").focus();return}if(a!==b){msg.textContent="İki şifre aynı değil.";F("cp2").focus();return}
@@ -2117,7 +2120,7 @@ async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:
  const id=await csHash(u,a);S.sync={id,u,at:0,linked:0,base:{}};csApplying=true;save();csApplying=false;
  let ok=false;try{const ut=await fsPut(id,{s:csStrip(S),av:curProf().av},null,u);ok=ut&&ut!=="conflict"}catch(e){}
  if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);return true}
-function csRename(u){const p=curProf();if(p){p.name=u;savePP()}S.name=u}
+function csRename(u){u=cap(u);const p=curProf();if(p){p.name=u;savePP()}S.name=u}
 function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").forEach(m=>m.remove());const L=S.lock,old=L.u,mode=L.mode||(L.k==="pin"?"in":"new");
  const m=document.createElement("div");m.className="modal csm cslock";
  const head=L.k==="local"?`<div class="lkh p"><div class="lki">☁️</div><h3>Bulut hesabı gerekli</h3><p>Devam etmek için bir kullanıcı adı ve şifre belirle.</p></div>`:L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
@@ -2194,7 +2197,7 @@ function csJoin(newProfile){const m=csModal(`<div class="csico">🔑</div><h3>Gi
   try{const id=await csHash(u,pin);const rem=await fsGet(id);
    if(!rem||!rem.data||!rem.data.s){const nm=await fsGet(u,"names");btn.disabled=false;btn.textContent="Giriş yap";msg.textContent=nm?"Şifre hatalı.":"Böyle bir kullanıcı adı yok.";return}
    if(newProfile){const ex=P.list.find(p=>{const st=readProf(p.id);return st.sync&&st.sync.id===id});if(ex){m.remove();selectProfile(ex.id);return}
-    const r=rem.data.s;let nm=r.name||u;if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===nm.toLocaleLowerCase("tr")))nm=nm+" 2";
+    const r=rem.data.s;let nm=cap(r.name||u);if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===nm.toLocaleLowerCase("tr")))nm=nm+" 2";
     const pid="p"+Date.now();P.list.push({id:pid,name:nm,av:rem.data.av||"🦊"});P.active=pid;savePP();S=Object.assign(defState(),r);S.name=nm;S.sync={id,u,at:0,linked:1,base:csBase(r)};csApplying=true;save();csApplying=false;rollDay()}
    else{S.sync={id,u,at:0,linked:1,base:{}};delete S.lock;csApplying=true;save();csApplying=false}
    const ok=await csNow();m.remove();SFX.win();confetti(60);toast(ok?"☁️ Giriş yapıldı! İlerlemen eşitlendi.":"☁️ Giriş yapıldı. Eşitleme birazdan tamamlanacak.",3000);go(newProfile?"home":route[0])}

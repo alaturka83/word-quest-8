@@ -345,7 +345,7 @@ const UNITS=[{n:"Friendship",tr:"Arkadaşlık",e:"🤝",c:"#8b5cf6"},{n:"Teen Li
 const $=s=>document.querySelector(s),root=$("#root");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
-const DAY=86400000,MOB=()=>innerWidth<768;
+const DAY=86400000,MOB=()=>innerWidth<768,cap=x=>{x=String(x||"");return x.charAt(0).toLocaleUpperCase("tr")+x.slice(1)};
 let W=[],BYID={},EXD={groups:[]},WTOT=1381;
 const ST={list:null,at:0,view:"dash",arg:null,q:"",sort:"last",dir:-1,flt:"all",err:"",busy:false,sel:null,orph:[],onames:[]};
 /* ---------- yardımcılar ---------- */
@@ -395,7 +395,7 @@ function renderLogin(msg){root.innerHTML=`<div class="login"><div class="lcard">
 async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.json",{cache:"no-store"}).then(r=>r.json()),fetch("denemeler.json").then(r=>r.json())]);
  if(validUnits(k.units))SRV=k.units;const dr=readJSON(DKEY);setWords(dr&&validUnits(dr.units)?dr.units:(SRV||[]));EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
 async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
- (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
+ (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}s.n=cap(s.n||f.u.stringValue);out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
  let nm=[];tok="";try{do{const r=await api("names?pageSize=300&mask.fieldPaths=t"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)break;const j=await r.json();(j.documents||[]).forEach(d=>nm.push(d.name.split("/").pop()));tok=j.nextPageToken||""}while(tok)}catch(e){}
  const us=new Set(out.map(x=>x.u));ST.list=out;ST.orph=orph;ST.onames=nm.filter(n=>!us.has(n));ST.at=Date.now()}
 async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.querySelectorAll(".rf");b.forEach(x=>x.classList.add("spinning"));
@@ -406,7 +406,7 @@ async function livePoll(){if(liveBusy||ST.busy||!ST.list||!sess()||document.visi
  try{const max=ST.list.reduce((a,x)=>Math.max(a,x.upd||0),0),t=await token();if(!t)return;
   const r=await fetch(FS.replace(/\/$/,"")+":runQuery",{method:"POST",cache:"no-store",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"sync"}],where:{fieldFilter:{field:{fieldPath:"upd"},op:"GREATER_THAN",value:{integerValue:String(max)}}},select:{fields:["u","sum","upd","dev"].map(f=>({fieldPath:f}))},limit:300}})});
   if(!r.ok)return;const j=await r.json();const news=[];let ch=0;
-  (j||[]).forEach(o=>{const d=o.document;if(!d)return;const f=d.fields||{};if(!f.u)return;let sm={};try{sm=JSON.parse(f.sum.stringValue)}catch(e){}
+  (j||[]).forEach(o=>{const d=o.document;if(!d)return;const f=d.fields||{};if(!f.u)return;let sm={};try{sm=JSON.parse(f.sum.stringValue)}catch(e){}sm.n=cap(sm.n||f.u.stringValue);
    const id=d.name.split("/").pop(),rec={id,u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s:sm};
    const k=ST.list.findIndex(x=>x.id===id||x.u===rec.u);if(k<0){ST.list.push(rec);news.push(rec.u)}else ST.list[k]=rec;ch++});
   ST.at=Date.now();
