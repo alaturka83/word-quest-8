@@ -1438,6 +1438,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 .cspin input,.csm #cp1{text-align:center;letter-spacing:.3em;font-size:22px;font-weight:800}
 .cscodein{text-align:center;font-size:26px!important;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
 .cscode{font-size:40px;font-weight:900;letter-spacing:.14em;color:#4c1d95;background:#f5f3ff;border:2px dashed #c4b5fd;border-radius:18px;padding:12px 8px;margin:8px 0 12px}
+.npcs{margin-top:16px;padding-top:14px;border-top:1px dashed #ddd6fe;text-align:left}.npcsh{margin:0;font-weight:800;color:#5b21b6;font-size:15px}.npcst{margin:2px 0 10px;font-size:12.5px;color:#6b7280;font-weight:600}.npcs .csmsg{margin:8px 0 0}.nplocal{display:block;width:100%;margin-top:8px;background:none;color:#6b7280;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;padding:6px}
 .csmsg{min-height:20px;color:#dc2626;font-weight:700;font-size:13.5px;margin:8px 0}
 .csx{width:100%;margin-top:8px;background:#f3f4f6;color:#374151}
 .csjoinbtn{display:block;width:100%;margin-top:10px;background:#f5f3ff;color:#5b21b6;border-radius:14px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600}
@@ -1603,7 +1604,7 @@ function readProf(id){try{return Object.assign(defState(),JSON.parse(localStorag
 function curProf(){return P.list.find(x=>x.id===P.active)||{}}
 function load(){S=readProf(P.active);if(S.sync&&!S.sync.u)delete S.sync;mixSel=S.curUnit?Array.from({length:S.curUnit},(_,i)=>i):[0,1,2,3,4,5,6,7,8,9];if(typeof pickVoice==="function")pickVoice()}
 function save(){if(!P.active||!S)return;if(!csApplying)S._upd=Date.now();try{localStorage.setItem("wq8_p_"+P.active,JSON.stringify(S))}catch(e){}if(S.sync&&!csApplying)csSoon()}
-function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home");if(S.sync)setTimeout(()=>csNow(),800)}
+function selectProfile(id){P.active=id;savePP();load();rollDay();SFX.tap();go("home");if(S.sync)setTimeout(()=>csNow(),800);else csNudge()}
 function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
 let newAv=AVATARS[0];
 function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
@@ -1612,9 +1613,27 @@ function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:
 function renderNewProfile(){app.innerHTML=`<div style="padding-top:5vh;text-align:center"><div style="font-size:84px" class="pop" id="avbig">${newAv}</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p style="opacity:.9;font-weight:600">8. sınıf İngilizce kelime macerası<br>10 ünite · ${W.length} kelime</p>
 <div class="mbox" style="margin:20px auto 0"><h3>Adın ne?</h3><input id="nm" class="inp" maxlength="16" placeholder="Adını yaz">
 <p style="margin:14px 0 8px">Bir karakter seç</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${AVATARS.map(a=>`<button onclick="newAv='${a}';renderNewProfileKeep()" style="font-size:30px;padding:6px 0;border-radius:12px;background:${a===newAv?"#ede9fe":"transparent"};border:2px solid ${a===newAv?"#7c3aed":"transparent"}">${a}</button>`).join("")}</div>
-<button class="next bigbtn" onclick="createProfile()">Maceraya Başla 🎮</button><button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
-function renderNewProfileKeep(){const v=$("#nm").value;renderNewProfile();$("#nm").value=v}
-function createProfile(){const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v;save();SFX.win();confetti(80);go("home")}
+<div class="npcs"><p class="npcsh">☁️ Kullanıcı adın ve şifren</p><p class="npcst">Tabletinden ya da telefonundan bu bilgilerle girip kaldığın yerden devam edeceksin.</p>${csUserIn(true)}${csPinIn("cp1","Şifre (4 rakam)")}${csPinIn("cp2","Şifreyi tekrar yaz")}<p class="csmsg" id="csm"></p></div>
+<button class="next bigbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button><button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button><button class="nplocal" onclick="createProfile(true)">İnternet yok mu? Hesapsız başla</button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
+function renderNewProfileKeep(){const k=["nm","cun","cp1","cp2"],v=k.map(i=>($("#"+i)||{}).value||"");renderNewProfile();k.forEach((i,j)=>{const e=$("#"+i);if(e)e.value=v[j]});if(v[1])csCheckName()}
+async function createProfile(local){const v=$("#nm").value.trim(),msg=$("#csm");if(!v){$("#nm").focus();toast("Önce adını yaz");return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}
+ const mk=()=>{const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v};
+ if(local){if(!await askConfirm({icon:"📴",title:"Hesapsız başlansın mı?",text:"İlerlemen yalnızca bu cihazda kalır, diğer cihazlarla eşitlenmez. Daha sonra <b>Ayarlar › Bulut › Hesap oluştur</b> ile hesap açabilirsin.",yes:"Hesapsız başla"}))return;mk();save();SFX.win();confetti(80);go("home");return}
+ const u=$("#cun").value,a=$("#cp1").value,b=$("#cp2").value;msg.textContent="";
+ if(!/^[a-z0-9_]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı.";$("#cun").focus();return}if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";$("#cp1").focus();return}if(a!==b){msg.textContent="İki şifre aynı değil.";$("#cp2").focus();return}
+ if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli. İnternet yoksa “Hesapsız başla”yı seçebilirsin.";return}
+ const btn=$("#npgo");btn.disabled=true;btn.textContent="Hesap oluşturuluyor…";
+ try{const r=await fsCall(u,{coll:"names",m:"PATCH",q:"?currentDocument.exists=false",b:JSON.stringify({fields:{t:{integerValue:String(Date.now())}}})});
+  if(r.status===409||r.status===400){btn.disabled=false;btn.textContent="Hesabı oluştur ve başla 🎮";msg.textContent="Bu kullanıcı adı alınmış, başka bir tane dene.";return}if(!r.ok)throw 0}
+ catch(e){btn.disabled=false;btn.textContent="Hesabı oluştur ve başla 🎮";msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene.";return}
+ mk();const id=await csHash(u,a);S.sync={id,u,at:0,linked:0,base:{}};csApplying=true;save();csApplying=false;
+ let ok=false;try{const ut=await fsPut(id,{s:csStrip(S),av:newAv},null,u);ok=ut&&ut!=="conflict"}catch(e){}
+ if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);
+ SFX.win();confetti(80);go("home");
+ csModal(`<div class="csico">🎉</div><h3>Hesabın hazır!</h3><div class="cscode">@${u}</div><p class="cstx">Başka bir cihazda <b>Hesabım var · Giriş yap</b>'a bu kullanıcı adını ve şifreni yaz.<br><b>Şifreni unutma</b> ve kimseyle paylaşma.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Tamam</button>`)}
+function csNudge(){if(!S||S.sync||!navigator.onLine)return;const t=today();if(S.csAsk&&t-S.csAsk<3)return;S.csAsk=t;csApplying=true;save();csApplying=false;
+ setTimeout(()=>{if(!S||S.sync||document.querySelector(".modal"))return;const m=csModal(`<div class="csico">☁️</div><h3>Bulut hesabı oluştur</h3><p class="cstx">Kendine bir kullanıcı adı ve şifre belirle; ilerlemen kaybolmasın, tabletinden ve telefonundan aynı yerden devam et.</p><button class="next" style="width:100%" id="nyes">✨ Hesap oluştur</button><button class="tool csx" id="nno">Daha sonra</button>`);
+  m.querySelector("#nyes").onclick=()=>{m.remove();csCreate()};m.querySelector("#nno").onclick=()=>m.remove()},1200)}
 async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function ws(id){return S.w[id]||{b:0,d:0}}
@@ -2480,7 +2499,7 @@ async function ensureData(){const need=[];
  return W.length>0&&EXD.groups.length>0}
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
- if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);if(S&&S.sync)setTimeout(()=>csNow(),1200)})();
+ if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);if(S&&S.sync)setTimeout(()=>csNow(),1200);else if(S)setTimeout(csNudge,(localStorage.getItem("wq8_splash")==="off"?0:4200))})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
