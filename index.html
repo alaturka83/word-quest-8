@@ -1447,6 +1447,16 @@ textarea.winp{resize:vertical;font-family:inherit}
 .nphero{display:flex;align-items:center;gap:12px;justify-content:center;padding-top:4px}
 .npav{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.25);flex:none}
 .npht h1{font-size:24px;font-weight:800;margin:0;line-height:1.1}.npht p{margin:4px 0 0;opacity:.85;font-weight:600;font-size:14px}
+
+.nphero.v{flex-direction:column;gap:8px;text-align:center}
+.nphero .npav{position:relative;cursor:pointer;border:0;padding:0;color:inherit}
+.nphero .npav i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;color:#6d28d9;font-style:normal;font-size:13px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nphero.v .npav{width:92px;height:92px;font-size:56px}.nphero.v .npht h1{font-size:25px}.nphero.v .npht p{margin-top:2px}
+.npsheet{place-items:end center;padding:0}.npsheet .mbox{max-width:480px;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));text-align:left}
+@media(min-width:600px){.npsheet{place-items:center;padding:20px}.npsheet .mbox{border-radius:24px}}
+.npsh{display:flex;align-items:center;margin-bottom:12px}.npsh h3{flex:1;margin:0;font-size:18px}.npsh button{width:34px;height:34px;border-radius:50%;background:#f3f4f6;font-size:15px}
+.npsheet .npavs{grid-template-columns:repeat(6,1fr);gap:8px}.npsheet .npavs button{font-size:30px;border-radius:14px}
+@media(min-width:768px){.nphero.v .npav{width:104px;height:104px;font-size:62px}}
 .npsteps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
 .npsteps span{display:flex;align-items:center;gap:6px;opacity:.6}.npsteps span.on,.npsteps span.ok{opacity:1}
 .npsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:12px}
@@ -1657,16 +1667,16 @@ function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:
  ${P.list.length<8?`<button class="bdg" style="background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.5)" onclick="newAv=AVATARS[P.list.length%AVATARS.length];npStep=1;npName='';renderNewProfile()"><div class="e" style="font-size:48px">➕</div><b style="font-size:16px">Yeni Oyuncu</b><small style="color:#fff;opacity:.8">Profil ekle</small></button>`:""}</div></div>`}
 let npStep=1,npName="";
 function renderNewProfile(){app.className="r-np";const keep=["cun","cp1","cp2"].map(i=>{const e=document.getElementById(i);return e?e.value:""});
- app.innerHTML=`<div class="np"><div class="nphero"><div class="npav pop" id="avbig">${newAv}</div><div class="npht"><h1>${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p>8. sınıf İngilizce · ${W.length} kelime</p></div></div>
+ app.innerHTML=`<div class="np"><div class="nphero v"><button class="npav pop" id="avbig" onclick="npAvSheet()" aria-label="Karakter seç">${newAv}<i>✎</i></button><div class="npht"><h1>${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p>8. sınıf İngilizce · ${W.length} kelime</p></div></div>
  <div class="npcard"><label class="nplbl">Kullanıcı adın</label>${csUserIn(true)}
-  <label class="nplbl">Karakterini seç</label><div class="npavs">${AVATARS.map(a=>`<button class="${a===newAv?"on":""}" onclick="newAv='${a}';npPick(this)">${a}</button>`).join("")}</div>
   <label class="nplbl">4 haneli şifren</label><div class="nppins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div>
   <p class="csmsg" id="csm"></p>
   <button class="next npbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button>
   <button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>
   <div class="nplinks">${navigator.onLine?"":`<button class="nplocal" onclick="createProfile(true)">İnternet yok · Hesapsız başla</button>`}${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
  ["cun","cp1","cp2"].forEach((i,k)=>{if(keep[k])$("#"+i).value=keep[k]});if(keep[0])csCheckName();else if(innerWidth>900)setTimeout(()=>F("cun")&&F("cun").focus(),60)}
-function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");a.textContent=newAv;a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
+function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");if(!a)return;a.innerHTML=newAv+"<i>✎</i>";a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
+function npAvSheet(){const m=document.createElement("div");m.className="modal csm npsheet";m.innerHTML=`<div class="mbox"><div class="npsh"><h3>Karakterini seç</h3><button onclick="this.closest('.modal').remove()" aria-label="Kapat">✕</button></div><div class="npavs">${AVATARS.map(a=>`<button class="${a===newAv?"on":""}" onclick="newAv='${a}';npPick(this);setTimeout(()=>{const x=document.querySelector('.npsheet');x&&x.remove()},160)">${a}</button>`).join("")}</div></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
 function renderNewProfileKeep(){renderNewProfile()}
 async function createProfile(local){const u=csUser(F("cun").value),v=u,msg=F("csm");msg.textContent="";if(!/^[a-z0-9_çğıöşü]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı (harf, rakam, _).";F("cun").focus();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v)){msg.textContent="Bu cihazda bu adla bir oyuncu zaten var.";return}
  const mk=()=>{const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v};
