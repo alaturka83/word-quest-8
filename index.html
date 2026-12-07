@@ -1547,8 +1547,7 @@ function curUnits(){const out=[[],[],[],[],[],[],[],[],[],[]];W.forEach(w=>{cons
 function readJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function hasDraft(){const d=readJSON(DKEY);return !!(d&&validUnits(d.units))}
 (function initWords(){const d=readJSON(DKEY),c=readJSON(WKEY);
- if(d&&validUnits(d.units)){setWords(d.units);WSRC="taslak";WUPD=d.updated||""}
- else if(c&&validUnits(c.units)){setWords(c.units);WSRC="sunucu";WUPD=c.updated||""}
+ if(c&&validUnits(c.units)){setWords(c.units);WSRC="sunucu";WUPD=c.updated||""}
  else setWords(defaultUnits())})();
 const QKEY="wq8_qs_cache";let QS=QEMB;
 function QU(u){const x=QS[u];if(Array.isArray(x))return{lgs:x,halves:[],dialogs:[],readings:[]};return Object.assign({lgs:[],halves:[],dialogs:[],readings:[]},x||{})}
@@ -1557,7 +1556,6 @@ function syncQs(){if(!location.protocol.startsWith("http"))return;fetch("sorular
 function syncWords(){if(!location.protocol.startsWith("http"))return;fetch("kelimeler.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!validUnits(j.units))return;
  const old=readJSON(WKEY);const changed=!old||JSON.stringify(old.units)!==JSON.stringify(j.units);try{localStorage.setItem(WKEY,JSON.stringify(j))}catch(e){}
  const d=readJSON(DKEY);if(d&&JSON.stringify(d.units)===JSON.stringify(j.units)){localStorage.removeItem(DKEY)}
- if(hasDraft())return;
  if(changed||WSRC!=="sunucu"){const before=JSON.stringify(curUnits());setWords(j.units);WSRC="sunucu";WUPD=j.updated||"";
   if(before!==JSON.stringify(j.units)&&old){const n=W.length;setTimeout(()=>toast(`📚 Kelime listesi güncellendi · ${n} kelime`),600)}
   if(!(route[0]==="game"&&G&&!G.done)&&P.active&&S)render()}}).catch(()=>{})}
@@ -1884,9 +1882,8 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
   <div class="stsub"><b>🎚️ Ses tonu</b><small>Kalın ton sesi erkeksi yapar</small>${opt([[.75,"Kalın"],[1,"Normal"],[1.25,"İnce"]],S.set.pitch||1,"setPitch")}</div></section>`;
  const backup=csCard()+`<section class="stcard o3 t-b"><h3><span>💾</span>Dosyaya yedekle</h3><p class="stnote">${S.sync?"İlerlemen bulutta da saklanıyor. İstersen ayrıca bir yedek dosyası da alabilirsin.":"İlerleme bu cihazda saklanır. Bulut eşitlemeyi kullanmıyorsan, cihaz değiştirirken yedek al ve diğer cihazda geri yükle."}</p>
   <div class="sttiles"><button class="sttile g" onclick="backup()"><span>⬇️</span><b>Yedek al</b><small>${esc(S.name)} için dosya indir</small></button><button class="sttile b" onclick="$('#rf').click()"><span>⬆️</span><b>Geri yükle</b><small>Yedek dosyasını seç</small></button></div><input type="file" id="rf" accept=".json,application/json" class="hidden" onchange="restore(this)"></section>`;
- const teacher=`<section class="stcard o4 t-m"><h3><span>🛠️</span>Öğretmen / Veli</h3>
-  ${row("✨","#fef3c7","Açılış ekranı","Uygulama açılırken 3 saniyelik karşılama",`<button class="sw ${localStorage.getItem("wq8_splash")!=="off"?"on":""}" onclick="try{localStorage.getItem('wq8_splash')==='off'?localStorage.removeItem('wq8_splash'):localStorage.setItem('wq8_splash','off')}catch(e){};render()" aria-label="Açılış ekranı"></button>`)}
-  ${row("📚","#e0e7ff","Kelime Yönetimi",`${W.length} kelime · ${hasDraft()?"⚠️ yayınlanmamış değişiklik var":"liste güncel"}`,`<button class="stbtn p" onclick="openWordsAdmin()">🔒 Aç</button>`)}</section>`;
+ const teacher=`<section class="stcard o4 t-m"><h3><span>✨</span>Görünüm</h3>
+  ${row("✨","#fef3c7","Açılış ekranı","Uygulama açılırken 3 saniyelik karşılama",`<button class="sw ${localStorage.getItem("wq8_splash")!=="off"?"on":""}" onclick="try{localStorage.getItem('wq8_splash')==='off'?localStorage.removeItem('wq8_splash'):localStorage.setItem('wq8_splash','off')}catch(e){};render()" aria-label="Açılış ekranı"></button>`)}</section>`;
  const danger=`<details class="stcard stdanger o5 t-m"><summary><span>⚠️</span>Tehlikeli işlemler<i>▾</i></summary>
   ${row("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="stbtn r" onclick="askConfirm({icon:'↺',danger:1,title:'İlerleme sıfırlansın mı?',text:'Bu oyuncunun XP, rozet ve kelime ilerlemesi silinir. Geri alınamaz.',yes:'Sıfırla'}).then(ok=>{if(ok){const n=S.name;S=defState();S.name=n;save();go('home')}})">Sıfırla</button>`)}
   ${row("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="stbtn r" onclick="deleteProfile()">Sil</button>`)}</details>`;

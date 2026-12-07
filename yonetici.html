@@ -230,6 +230,52 @@ body{font-size:14px}
 .mbox{border-radius:20px 20px 0 0;max-width:none;padding:22px 18px calc(22px + var(--sb))}
 .toast{bottom:calc(80px + var(--sb))}
 }
+
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px;position:sticky;top:calc(55px + var(--st));z-index:20}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:9px;font-size:11px;font-weight:650;color:var(--mut)}
+.seg button span{font-size:17px;position:relative}.seg button em{position:absolute;top:-4px;right:-12px;font-style:normal;background:var(--r);color:#fff;font-size:9.5px;border-radius:99px;padding:0 5px;font-weight:700}
+.seg button.on{background:var(--pl);color:var(--p)}
+.exrows{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.exrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line2);width:100%;text-align:left}.exrow:last-child{border-bottom:0}.exrow:active{background:var(--pll)}.exrow.none{opacity:.6}
+.exrow>div{flex:1;min-width:0}.exrow>div b{display:block;font-size:14px;font-weight:700}.exrow>div small{color:var(--mut);font-size:12px}.exrow i{color:var(--mut);font-style:normal;font-size:18px}
+.ring{--p:0;--c:#22c55e;width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line2) 0)}
+.ring b{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:750}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.sgrp{margin-bottom:16px}.sgrp h4{margin:0 0 6px 4px;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sbox{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.srw{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line2);width:100%;text-align:left;min-width:0}.srw:last-child{border-bottom:0}
+.srw.tap:hover{background:var(--pll)}.srw.tap:active{background:var(--pl)}
+.srw .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.srw .tx{flex:1;min-width:0}.srw .tx b{display:block;font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srw .tx small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{font-style:normal;color:var(--mut);font-size:20px}
+/* kelimeler */
+.wst{display:flex;align-items:center;gap:12px;border-radius:var(--rad);padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);background:#fff}
+.wst>span{font-size:22px}.wst>div{flex:1;min-width:0}.wst b{display:block;font-size:14px}.wst small{color:var(--mut);font-size:12.5px}
+.wst.warn{background:#fffbeb;border-color:#fde68a}.wst.ok{background:#f0fdf4;border-color:#bbf7d0}
+.whelp{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px;margin-bottom:12px;font-size:13.5px}.whelp ol{margin:6px 0 10px;padding-left:20px;line-height:1.6}
+.wunits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.wunits button{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;border-top:3px solid var(--uc)}
+.wunits b{font-size:15px}.wunits span{font-size:10.5px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wunits small{font-size:10.5px;color:var(--mut)}
+.wunits button.on{background:var(--uc);color:#fff;border-color:var(--uc)}.wunits button.on span,.wunits button.on small{color:#fff}
+.wgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}.wgrid aside{display:flex;flex-direction:column;gap:14px}
+.wf{display:block;font-size:12.5px;font-weight:650;color:var(--mut);margin-bottom:10px;text-align:left}.wf small{font-weight:500}
+.wf input,.wf select,.wf textarea{display:block;width:100%;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);outline:none;background:#fff;resize:vertical}
+.wf input:focus,.wf textarea:focus,.wf select:focus{border-color:var(--p2);box-shadow:0 0 0 3px var(--pl)}
+.lnk2{display:block;width:100%;margin-top:8px;color:var(--p);font-weight:650;font-size:13px;padding:6px}
+.wtools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wtools button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border:1px solid var(--line);border-radius:11px;text-align:left}.wtools button:hover{background:var(--pll)}.wtools button:disabled{opacity:.45}
+.wtools span{width:30px;height:30px;border-radius:8px;background:var(--pl);display:grid;place-items:center;font-size:15px;margin-bottom:4px}.wtools b{font-size:13px}.wtools small{font-size:11.5px;color:var(--mut)}
+.wlh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.wlh>div{flex:1;min-width:0}.wlh b{display:block;font-size:16px}.wlh small{color:var(--mut);font-size:12.5px}
+.wfab{display:none}.wlh .wfab+.wfab{margin-left:-4px}
+.wrows{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:11px;overflow:hidden;max-height:62vh;overflow-y:auto}
+.wrow{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line2);text-align:left;width:100%}.wrow:last-child{border-bottom:0}.wrow:hover{background:var(--pll)}
+.wrow>div{flex:1;min-width:0}.wrow b{display:block;font-size:14px;font-weight:650}.wrow span{display:block;font-size:12.5px;color:var(--mut)}
+.wrow em{font-style:normal;font-size:13px}.wrow em.nw{font-size:10.5px;font-weight:700;background:var(--gl);color:#166534;border-radius:99px;padding:1px 7px}.wrow i{font-style:normal;color:var(--mut);font-size:18px}
+.mbox.wide{max-width:520px;text-align:left}.wed h3{margin:0 0 12px;font-size:17px}.wed .rw{margin-top:10px}.wed .rw .btn.r{flex:0 0 auto;padding:11px 14px}
+.wex{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px}.wex summary{cursor:pointer;font-weight:650;font-size:13.5px;color:var(--ink2)}.wex[open] summary{margin-bottom:8px}
+@media(max-width:1199px){.wunits{grid-template-columns:repeat(5,minmax(0,1fr))}.wgrid{grid-template-columns:minmax(0,1fr)}.wgrid aside{display:grid;grid-template-columns:1fr 1fr}.wgrid main{order:-1}}
+@media(max-width:767px){.sgrid{grid-template-columns:minmax(0,1fr);gap:0}.wgrid aside{grid-template-columns:minmax(0,1fr)}.wadd{display:none}.wfab{display:inline-flex}
+ .wrows{max-height:calc(100dvh - 330px);min-height:240px}.wlist{padding:12px}.wunits{gap:4px}.wunits button{padding:6px 2px}.wunits span{display:none}.wst{padding:10px 12px}.wst .btn{padding:8px 10px}}
 @media(min-width:768px){.abar,.bnav{display:none!important}}
 </style>
 </head>
@@ -290,8 +336,8 @@ function renderLogin(msg){root.innerHTML=`<div class="login"><div class="lcard">
    localStorage.setItem("wq8_fbadm",JSON.stringify({tok:j.idToken,ref:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000,em}));localStorage.setItem("wq8_admem",em);ST.list=null;ST.view="dash";render()}
   catch(e){go.disabled=false;go.textContent="Giriş yap";er.textContent="Bağlanılamadı. İnternetini kontrol et."}}}
 /* ---------- veri ---------- */
-async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.json").then(r=>r.json()),fetch("denemeler.json").then(r=>r.json())]);
- W=[];BYID={};(k.units||[]).forEach((L,u)=>L.forEach(w=>{const o={id:w.id,u,en:w.en,tr:w.tr};W.push(o);BYID[w.id]=o}));WTOT=W.length||1381;EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
+async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.json",{cache:"no-store"}).then(r=>r.json()),fetch("denemeler.json").then(r=>r.json())]);
+ if(validUnits(k.units))SRV=k.units;const dr=readJSON(DKEY);setWords(dr&&validUnits(dr.units)?dr.units:(SRV||[]));EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
 async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
  (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
  let nm=[];tok="";try{do{const r=await api("names?pageSize=300&mask.fieldPaths=t"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)break;const j=await r.json();(j.documents||[]).forEach(d=>nm.push(d.name.split("/").pop()));tok=j.nextPageToken||""}while(tok)}catch(e){}
@@ -299,6 +345,132 @@ async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?p
 async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.querySelectorAll(".rf");b.forEach(x=>x.classList.add("spinning"));
  try{await loadList();ST.err="";if(!silent)toast("🔄 Güncellendi",1400)}catch(e){if(!silent)toast(e.message==="net"?"📶 Bağlanılamadı":"❌ Yenilenemedi");if(e.message==="login"){logout();return}}finally{ST.busy=false}render()}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list&&Date.now()-ST.at>180000)refresh(true)});
+/* ---------- kelime yönetimi ---------- */
+const XU=[{c:["#8b5cf6","#6d28d9"]},{c:["#ec4899","#be185d"]},{c:["#f97316","#c2410c"]},{c:["#06b6d4","#0e7490"]},{c:["#3b82f6","#1d4ed8"]},{c:["#22c55e","#15803d"]},{c:["#eab308","#a16207"]},{c:["#14b8a6","#0f766e"]},{c:["#a855f7","#7e22ce"]},{c:["#ef4444","#b91c1c"]}].map((x,i)=>Object.assign({},UNITS[i],x));
+const DKEY="wq8_words_draft";let SRV=null;
+const WK={u:0,q:"",f:"all",sort:"new",bulk:false,help:false};
+function readJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function validUnits(x){return Array.isArray(x)&&x.length===10&&x.every(L=>Array.isArray(L)&&L.every(w=>w&&typeof w.id==="string"&&typeof w.en==="string"&&typeof w.tr==="string"))}
+function setWords(units){W=[];BYID={};units.forEach((L,u)=>L.forEach(w=>{const o={id:w.id,u,en:w.en,tr:w.tr};if(w.ex){o.ex=w.ex;o.exTr=w.exTr||"";o.dis=Array.isArray(w.dis)?w.dis.slice(0,3):[]}W.push(o);BYID[o.id]=o}));WTOT=W.length||WTOT}
+function curUnits(){const out=[[],[],[],[],[],[],[],[],[],[]];W.forEach(w=>{const o={id:w.id,en:w.en,tr:w.tr};if(w.ex){o.ex=w.ex;o.exTr=w.exTr;o.dis=w.dis}out[w.u].push(o)});return out}
+function hasDraft(){const d=readJSON(DKEY);return !!(d&&validUnits(d.units))}
+function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({version:2,updated:new Date().toISOString().slice(0,10),units:curUnits()}))}catch(e){toast("Kaydedilemedi")}}
+function newId(u){return u+"-n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+const normEn=x=>x.toLowerCase().replace(/\s+/g," ").trim(),clean=x=>String(x||"").trim().replace(/\s+/g," ");
+function dupInfo(en,exceptId){const n=normEn(en);return W.filter(w=>w.id!==exceptId&&normEn(w.en)===n)}
+function draftDiff(){const base=SRV||[];const bm={};base.forEach((L,u)=>L.forEach(w=>bm[w.id]={...w,u}));let add=0,ed=0,del=0;const seen={};
+ const sig=x=>JSON.stringify([x.en,x.tr,x.u,x.ex||"",x.exTr||"",(x.dis||[]).join(";")]);W.forEach(w=>{seen[w.id]=1;const o=bm[w.id];if(!o)add++;else if(sig(o)!==sig(w))ed++});for(const k in bm)if(!seen[k])del++;return{add,ed,del,total:add+ed+del}}
+function addWord(u,en,tr,force){en=clean(en);tr=clean(tr);if(!en||!tr)return "empty";const d=dupInfo(en);if(d.some(w=>w.u===u))return "dup";if(d.length&&!force)return "ask";const o={id:newId(u),u,en,tr};W.push(o);BYID[o.id]=o;return true}
+async function wAdd(){const en=$("#aen").value,tr=$("#atr").value;let r=addWord(WK.u,en,tr);
+ if(r==="ask"){const d=dupInfo(clean(en));r=await confirmBox({icon:"🔁",title:"Bu kelime başka ünitede var",text:`<b>${esc(clean(en))}</b> ${d.map(w=>w.u+1+". ünite").join(", ")}'de de bulunuyor. Yine de eklensin mi?`,yes:"Ekle"})?addWord(WK.u,en,tr,true):false}
+ if(r==="empty"){toast("İngilizce ve Türkçe alanlarını doldur");return}if(r==="dup"){toast("Bu kelime bu ünitede zaten var");return}
+ if(r===true){saveDraft();toast(`➕ “${esc(clean(en))}” eklendi`);const m=document.querySelector(".modal");if(m&&m.querySelector("#aen")&&MOB())m.remove();render();setTimeout(()=>{const a=$("#aen");if(a&&!MOB())a.focus()},50)}}
+function wBulk(){const lines=$("#bulk").value.split(/\n/).map(x=>x.trim()).filter(Boolean);let ok=0,skip=0;
+ lines.forEach(l=>{const i=l.indexOf(":");if(i<1){skip++;return}if(addWord(WK.u,l.slice(0,i),l.slice(i+1),true)===true)ok++;else skip++});
+ if(ok)saveDraft();WK.bulk=false;document.querySelectorAll(".modal").forEach(m=>m.remove());render();toast(`➕ ${ok} kelime eklendi${skip?` · ${skip} satır atlandı`:""}`,3200)}
+function wEdit(id){const w=BYID[id];const m=modal(`<div class="wed"><h3>Kelimeyi düzenle</h3>
+ <label class="wf">İngilizce<input id="een" value="${esc(w.en)}" autocapitalize="off"></label><label class="wf">Türkçe anlamı<input id="etr" value="${esc(w.tr)}"></label>
+ <label class="wf">Ünite<select id="eun">${XU.map((U,i)=>`<option value="${i}" ${i===w.u?"selected":""}>${i+1}. ${U.n}</option>`).join("")}</select></label>
+ <details class="wex" ${w.ex?"open":""}><summary>✍️ Örnek cümle ${w.ex?"✓":"(isteğe bağlı)"}</summary>
+  <label class="wf">Cümle <small>kelimeyi [köşeli parantez] içine al</small><textarea id="eex" rows="2" placeholder="ör. I [accepted] her invitation.">${esc(w.ex||"")}</textarea></label>
+  <label class="wf">Cümlenin Türkçesi<input id="eextr" value="${esc(w.exTr||"")}" placeholder="ör. Davetini kabul ettim."></label>
+  <label class="wf">3 yanlış şık <small>noktalı virgülle ayır</small><input id="edis" value="${esc((w.dis||[]).join("; "))}" placeholder="ör. refused; argued; panicked"></label></details>
+ <div class="err" id="wer"></div>
+ <div class="rw"><button class="btn r" id="wdel">🗑️</button><button class="btn ghost" onclick="this.closest('.modal').remove()">İptal</button><button class="btn pri" id="wsv">Kaydet</button></div></div>`);
+ m.querySelector(".mbox").classList.add("wide");
+ m.querySelector("#wdel").onclick=async()=>{m.remove();if(!await confirmBox({icon:"🗑️",danger:1,title:`“${esc(w.en)}” silinsin mi?`,text:"Liste yayınlanınca öğrencilerin bu kelimedeki ilerlemesi de görünmez olur.",yes:"Sil"}))return;W.splice(W.indexOf(w),1);delete BYID[id];saveDraft();render();toast("🗑️ Silindi")};
+ m.querySelector("#wsv").onclick=()=>{const er=$("#wer"),en=clean($("#een").value),tr=clean($("#etr").value),u=+$("#eun").value;if(!en||!tr){er.textContent="İngilizce ve Türkçe boş olamaz.";return}
+  if(dupInfo(en,id).some(x=>x.u===u)){er.textContent="O ünitede aynı kelime var.";return}
+  const ex=clean($("#eex").value),extr=$("#eextr").value.trim(),dis=$("#edis").value.split(/;/).map(x=>x.trim()).filter(Boolean);
+  if(ex){const mm=ex.match(/\[[^\]]+\]/g);if(!mm||mm.length!==1){er.textContent="Cümlede kelimeyi bir kez [köşeli parantez] içine al.";return}if(dis.length<3){er.textContent="3 yanlış şık yaz (noktalı virgülle ayır).";return}if(!extr){er.textContent="Cümlenin Türkçesini yaz.";return}w.ex=ex;w.exTr=extr;w.dis=dis.slice(0,3)}else{delete w.ex;delete w.exTr;delete w.dis}
+  w.en=en;w.tr=tr;w.u=u;m.remove();saveDraft();toast("✅ Kaydedildi");render()}}
+function wTools(){const dr=hasDraft();const m=modal(`<div class="wed"><h3>🧰 Araçlar</h3><div class="sbox">
+ <button class="srw tap" onclick="this.closest('.modal').remove();wordsExcel()"><span class="ic" style="background:var(--gl)">📊</span><span class="tx"><b>Excel indir</b><small>Tüm kelimeler ve anlamları · .xlsx</small></span></button>
+ <button class="srw tap" onclick="this.closest('.modal').remove();wPublish()"><span class="ic" style="background:var(--pl)">💾</span><span class="tx"><b>JSON indir</b><small>kelimeler.json (yayınlamak için)</small></span></button>
+ <button class="srw tap" onclick="this.closest('.modal').remove();$('#wf2').click()"><span class="ic" style="background:var(--bl)">📂</span><span class="tx"><b>Dosya yükle</b><small>kelimeler.json</small></span></button>
+ ${dr?`<button class="srw tap" onclick="this.closest('.modal').remove();wDrop()"><span class="ic" style="background:var(--rl)">↺</span><span class="tx"><b>Değişiklikleri geri al</b><small>Yayınlanmamış değişiklikleri sil</small></span></button>`:""}</div>
+ <button class="btn ghost wide" style="margin-top:12px" onclick="this.closest('.modal').remove()">Kapat</button></div>`);m.querySelector(".mbox").classList.add("wide")}
+function wAddSheet(){const m=modal(`<div class="wed"><h3>➕ ${WK.u+1}. üniteye kelime ekle</h3>${wAddForm()}</div>`);m.querySelector(".mbox").classList.add("wide")}
+function wAddForm(){return WK.bulk?`<div class="wf"><small>Her satıra bir kelime yaz: <b>kelime: anlam</b></small><textarea id="bulk" rows="7" placeholder="hang out: takılmak&#10;look forward to: dört gözle beklemek"></textarea></div><button class="btn pri wide" onclick="wBulk()">Hepsini ekle</button><button class="lnk2" onclick="WK.bulk=false;wReAdd()">‹ Tek tek ekle</button>`
+ :`<label class="wf">İngilizce<input id="aen" placeholder="ör. look forward to" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')$('#atr').focus()"></label><label class="wf">Türkçe anlamı<input id="atr" placeholder="ör. dört gözle beklemek" autocomplete="off" onkeydown="if(event.key==='Enter')wAdd()"></label><button class="btn pri wide" onclick="wAdd()">➕ Ekle</button><button class="lnk2" onclick="WK.bulk=true;wReAdd()">📋 Toplu ekle (birden çok kelime)</button>`}
+function wReAdd(){const m=document.querySelector(".modal .wed");if(m){m.innerHTML=`<h3>➕ ${WK.u+1}. üniteye kelime ekle</h3>${wAddForm()}`;return}const b=$("#wadd");if(b)b.innerHTML=wAddForm()}
+function wPublish(){const j={version:2,updated:new Date().toISOString().slice(0,10),count:W.length,units:curUnits()};const b=new Blob([JSON.stringify(j,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kelimeler.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);WK.help=true;render();toast("⬇️ kelimeler.json indirildi")}
+function wImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result);if(!validUnits(j.units))throw 0;if(!await confirmBox({icon:"📂",title:"Liste yüklensin mi?",text:`${j.units.flat().length} kelimelik liste şu anki listenin yerine geçecek (taslak olarak).`,yes:"Yükle"}))return;setWords(j.units);saveDraft();render();toast("✅ Liste yüklendi")}catch(e){toast("❌ Geçerli bir kelimeler.json değil")}};r.readAsText(f);inp.value=""}
+async function wDrop(){if(!await confirmBox({icon:"↺",danger:1,title:"Değişiklikler geri alınsın mı?",text:"Yayınlanmamış tüm değişiklikler silinir ve sitedeki liste kullanılır.",yes:"Geri al"}))return;localStorage.removeItem(DKEY);if(SRV)setWords(SRV);render();toast("↺ Geri alındı")}
+function viewWords(){const draft=hasDraft(),df=draft?draftDiff():null,U=XU[WK.u],all=W.filter(w=>w.u===WK.u),nEx=all.filter(w=>w.ex).length,nNew=all.filter(w=>/-n/.test(w.id)).length;
+ const status=draft?`<div class="wst warn"><span>📝</span><div><b>${df.total} değişiklik yayınlanmadı</b><small>${[df.add&&`${df.add} eklendi`,df.ed&&`${df.ed} düzenlendi`,df.del&&`${df.del} silindi`].filter(Boolean).join(" · ")||"liste değişti"} · öğrenciler henüz görmüyor</small></div><button class="btn pri" onclick="wPublish()">⬇️ Yayınla</button></div>`
+  :`<div class="wst ok"><span>✅</span><div><b>Liste güncel</b><small>${W.length} kelime · öğrenciler bu listeyi görüyor</small></div></div>`;
+ const help=WK.help?`<div class="whelp"><b>📤 Öğrencilere ulaşması için:</b><ol><li>İnen <b>kelimeler.json</b> dosyasını word-quest-8 klasörüne kopyala (eskisinin üzerine).</li><li>GitHub Desktop → <b>Commit to main</b> → <b>Push origin</b>.</li><li>Birkaç dakika içinde tüm öğrencilerde yeni liste görünür.</li></ol><button class="btn sm ghost" onclick="WK.help=false;render()">Tamam</button></div>`:"";
+ const units=`<div class="wunits">${XU.map((X,i)=>`<button class="${i===WK.u?"on":""}" style="--uc:${X.c[0]}" onclick="WK.u=${i};WK.q='';WK.f='all';render()"><b>${i+1}</b><span>${X.n}</span><small>${W.filter(w=>w.u===i).length}</small></button>`).join("")}</div>`;
+ const chip=(k,t,n)=>`<button class="fchip ${WK.f===k?"on":""}" onclick="WK.f='${k}';wFill()">${t}<b>${n}</b></button>`;
+ const tools=`<div class="card"><div class="ch"><h3>🧰 Araçlar</h3></div><div class="wtools">
+  <button onclick="wordsExcel()"><span style="background:var(--gl)">📊</span><b>Excel indir</b><small>Tüm kelimeler · .xlsx</small></button>
+  <button onclick="wPublish()"><span>💾</span><b>JSON indir</b><small>kelimeler.json</small></button>
+  <button onclick="$('#wf').click()"><span>📂</span><b>Dosya yükle</b><small>kelimeler.json</small></button>
+  <button onclick="wDrop()" ${draft?"":"disabled"}><span style="background:var(--rl)">↺</span><b>Geri al</b><small>${draft?"Değişiklikleri sil":"Değişiklik yok"}</small></button></div><input type="file" id="wf" accept=".json" hidden onchange="wImport(this)"></div>`;
+ const list=`<div class="card wlist"><div class="wlh"><div><b>${WK.u+1}. ${U.n}</b><small>${U.tr} · <span id="wcnt">${all.length} kelime</span></small></div><button class="btn ghost wfab" onclick="wTools()" aria-label="Araçlar">⋯</button><button class="btn pri wfab" onclick="wAddSheet()">➕ Ekle</button></div>
+  <input class="search" id="wq" type="search" placeholder="🔍 Bu ünitede ara" value="${esc(WK.q)}" oninput="WK.q=this.value;wFill()" style="width:100%;margin-bottom:8px">
+  <div class="fchips" style="margin-bottom:8px">${chip("all","Tümü",all.length)}${chip("ex","✍️ Cümleli",nEx)}${chip("noex","Cümlesiz",all.length-nEx)}${nNew?chip("new","🆕 Yeni",nNew):""}<span style="flex:1"></span><button class="fchip ${WK.sort==="az"?"on":""}" onclick="WK.sort=WK.sort==='az'?'new':'az';wFill()">${WK.sort==="az"?"A→Z":"Son eklenen"}</button></div>
+  <div class="wrows" id="wrows"></div><input type="file" id="wf2" accept=".json" hidden onchange="wImport(this)"><p class="note">Düzenlemek, örnek cümle eklemek, başka üniteye taşımak ya da silmek için kelimeye dokun.</p></div>`;
+ shell({t:"Kelimeler",sub:`${W.length} kelime · 10 ünite · değişiklikleri yayınlayınca öğrencilere ulaşır`,ms:`${W.length} kelime${draft?" · ⚠️ yayınlanmadı":""}`,act:`<button class="btn g" onclick="wordsExcel()">📊 Excel indir</button>`,
+  body:`${status}${help}${units}<div class="wgrid"><aside>${MOB()?"":`<div class="card wadd"><div class="ch"><h3>➕ ${WK.u+1}. üniteye ekle</h3></div><div id="wadd">${wAddForm()}</div></div>`}${MOB()?"":tools}</aside><main>${list}</main></div>`});wFill()}
+function wFill(){const el=$("#wrows");if(!el)return;const q=WK.q.trim(),all=W.filter(w=>w.u===WK.u);
+ let L=all.filter(w=>(!q||normEn(w.en).includes(normEn(q))||w.tr.toLocaleLowerCase("tr").includes(q.toLocaleLowerCase("tr")))&&(WK.f==="all"||(WK.f==="ex"&&w.ex)||(WK.f==="noex"&&!w.ex)||(WK.f==="new"&&/-n/.test(w.id))));
+ L=WK.sort==="az"?L.slice().sort((a,b)=>a.en.localeCompare(b.en,"en")):L.slice().reverse();
+ document.querySelectorAll(".wlist .fchip").forEach(b=>{const o=b.getAttribute("onclick");if(o.includes("WK.f="))b.classList.toggle("on",o.includes(`'${WK.f}'`))});
+ const c=$("#wcnt");if(c)c.textContent=`${all.length} kelime${q||WK.f!=="all"?` · ${L.length} gösteriliyor`:""}`;
+ el.innerHTML=L.length?L.map(w=>`<button class="wrow" onclick="wEdit('${w.id}')"><div><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></div>${w.ex?'<em title="Örnek cümlesi var">✍️</em>':""}${/-n/.test(w.id)?'<em class="nw">yeni</em>':""}<i>›</i></button>`).join(""):`<div class="empty">🔍 Kelime bulunamadı</div>`}
+async function wordsExcel(){if(window._xlBusy)return;window._xlBusy=1;toast("📊 Excel hazırlanıyor…",1500);
+ try{await loadXL();const EJ=window.ExcelJS;const UNITS=XU;const wb=new EJ.Workbook();wb.creator="Word Quest 8";wb.created=new Date();
+  const hex=c=>"FF"+c.replace("#","").toUpperCase();const light=(c,a)=>{const n=parseInt(c.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.round(x+(255-x)*a).toString(16).padStart(2,"0");return "FF"+(m(r)+m(g)+m(b)).toUpperCase()};
+  const PUR="#6D28D9",DARK="#1E1B4B";const thin={style:"thin",color:{argb:"FFD9D3EE"}};const border={top:thin,left:thin,bottom:thin,right:thin};
+  const date=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  const plain=x=>(x||"").replace(/\[|\]/g,"");
+  const units=UNITS.map((U,i)=>({U,i,L:W.filter(w=>w.u===i).slice().sort((a,b)=>a.en.localeCompare(b.en,"en"))}));
+  function titleBlock(ws,cols,title,sub,color){ws.mergeCells(1,1,1,cols);ws.mergeCells(2,1,2,cols);
+   const t=ws.getCell(1,1);t.value=title;t.font={name:"Calibri",size:18,bold:true,color:{argb:"FFFFFFFF"}};t.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(color)}};t.alignment={vertical:"middle",horizontal:"left",indent:1};ws.getRow(1).height=34;
+   const u=ws.getCell(2,1);u.value=sub;u.font={name:"Calibri",size:11,italic:true,color:{argb:"FF4B5563"}};u.fill={type:"pattern",pattern:"solid",fgColor:{argb:light(color,.85)}};u.alignment={vertical:"middle",indent:1};ws.getRow(2).height=22;ws.getRow(3).height=8}
+  function header(ws,row,names,color){const r=ws.getRow(row);names.forEach((n,k)=>{const c=r.getCell(k+1);c.value=n;c.font={name:"Calibri",size:11,bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(color)}};c.alignment={vertical:"middle",horizontal:"center",wrapText:true};c.border={top:{style:"medium",color:{argb:hex(color)}},bottom:{style:"medium",color:{argb:hex(DARK)}},left:thin,right:thin}});r.height=26}
+  function body(ws,row,vals,band,opts){const r=ws.getRow(row);vals.forEach((v,k)=>{const c=r.getCell(k+1);c.value=v;c.border=border;c.font={name:"Calibri",size:11,color:{argb:"FF1F2937"},...(opts.bold&&opts.bold.includes(k)?{bold:true}:{})};c.alignment={vertical:"middle",wrapText:true,horizontal:opts.center&&opts.center.includes(k)?"center":"left"};if(band)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF7F5FF"}}});return r}
+  const setup=(ws,hdrRow,cols,land)=>{ws.views=[{state:"frozen",ySplit:hdrRow,showGridLines:false}];ws.autoFilter={from:{row:hdrRow,column:1},to:{row:hdrRow,column:cols}};
+   ws.pageSetup={paperSize:9,orientation:land?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2},printTitlesRow:`${hdrRow}:${hdrRow}`};
+   ws.headerFooter={oddFooter:"&L&8Word Quest 8 · Kelime Listesi&R&8Sayfa &P / &N"}};
+  // Özet
+  const so=wb.addWorksheet("Özet",{properties:{tabColor:{argb:hex(PUR)}}});so.columns=[{width:8},{width:6},{width:24},{width:22},{width:14},{width:16},{width:16}];
+  titleBlock(so,7,"📚 Word Quest 8 · 8. Sınıf İngilizce Kelime Listesi",`Toplam ${W.length} kelime · 10 ünite · Hazırlanma: ${date}`,PUR);
+  header(so,4,["Ünite","","İngilizce Adı","Türkçe Adı","Kelime","Örnek cümleli","Cümle oranı"],PUR);so.mergeCells(4,1,4,2);
+  units.forEach(({U,i,L},k)=>{const rr=5+k;const ex=L.filter(w=>w.ex).length;const r=body(so,rr,[i+1,U.e,U.n,U.tr,L.length,ex,null],k%2,{center:[0,1,4,5,6],bold:[2]});
+   r.getCell(7).value={formula:`IF(E${rr}=0,0,F${rr}/E${rr})`};r.getCell(7).numFmt="0%";
+   const nc=r.getCell(1);nc.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(U.c[0])}};nc.font={bold:true,color:{argb:"FFFFFFFF"},size:12};
+   r.getCell(3).value={text:U.n,hyperlink:`#'${(i+1)+" "+U.n}'!A1`};r.getCell(3).font={bold:true,color:{argb:hex(U.c[1])},underline:false};r.height=22});
+  const tr=15;const t=body(so,tr,["TOPLAM","","","",null,null,null],false,{center:[4,5,6],bold:[0,4,5,6]});so.mergeCells(tr,1,tr,4);
+  t.getCell(5).value={formula:"SUM(E5:E14)"};t.getCell(6).value={formula:"SUM(F5:F14)"};t.getCell(7).value={formula:"IF(E15=0,0,F15/E15)"};t.getCell(7).numFmt="0%";
+  for(let k=1;k<=7;k++){const c=t.getCell(k);c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFEDE9FE"}};c.font={bold:true,size:12,color:{argb:hex(DARK)}};c.border={...border,top:{style:"medium",color:{argb:hex(PUR)}}}}t.height=24;
+  so.getCell("A17").value="ℹ️ Ünite adına tıklayınca o ünitenin sayfası açılır. Tüm kelimeler tek listede “Tüm Kelimeler” sayfasındadır.";so.getCell("A17").font={italic:true,size:10,color:{argb:"FF6B7280"}};so.mergeCells("A17:G17");
+  so.views=[{showGridLines:false}];so.pageSetup={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:1};
+  // Tüm kelimeler
+  const sa=wb.addWorksheet("Tüm Kelimeler",{properties:{tabColor:{argb:"FF0EA5E9"}}});sa.columns=[{width:7},{width:9},{width:20},{width:30},{width:34},{width:48},{width:44}];
+  titleBlock(sa,7,"Tüm Kelimeler ve Anlamları",`${W.length} kelime · ünite sırasına ve alfabeye göre · ${date}`,"#0369A1");
+  header(sa,4,["No","Ünite","Ünite Adı","İngilizce","Türkçe Anlamı","Örnek Cümle","Cümlenin Türkçesi"],"#0369A1");
+  let rn=5,no=1;units.forEach(({U,i,L})=>L.forEach((w,k)=>{const r=body(sa,rn,[no++,i+1,U.n,w.en,w.tr,plain(w.ex),w.exTr||""],rn%2===0,{center:[0,1],bold:[3]});
+   const uc=r.getCell(2);uc.fill={type:"pattern",pattern:"solid",fgColor:{argb:hex(U.c[0])}};uc.font={bold:true,color:{argb:"FFFFFFFF"}};
+   r.getCell(3).font={color:{argb:hex(U.c[1])},bold:true};r.getCell(6).font={italic:true,color:{argb:"FF4B5563"}};r.getCell(7).font={italic:true,color:{argb:"FF6B7280"}};
+   if(k===L.length-1)for(let c=1;c<=7;c++)r.getCell(c).border={...border,bottom:{style:"medium",color:{argb:hex(U.c[0])}}};rn++}));
+  setup(sa,4,7,true);
+  // Ünite sayfaları
+  units.forEach(({U,i,L})=>{const ws=wb.addWorksheet(`${i+1} ${U.n}`.slice(0,31),{properties:{tabColor:{argb:hex(U.c[0])}}});ws.columns=[{width:7},{width:30},{width:34},{width:50},{width:46}];
+   titleBlock(ws,5,`${U.e}  ${i+1}. Ünite · ${U.n} (${U.tr})`,`${L.length} kelime · alfabetik sıra · ${date}`,U.c[1]);
+   header(ws,4,["No","İngilizce","Türkçe Anlamı","Örnek Cümle","Cümlenin Türkçesi"],U.c[0]);
+   L.forEach((w,k)=>{const r=body(ws,5+k,[k+1,w.en,w.tr,plain(w.ex),w.exTr||""],k%2===1,{center:[0],bold:[1]});r.getCell(4).font={italic:true,color:{argb:"FF4B5563"}};r.getCell(5).font={italic:true,color:{argb:"FF6B7280"}};
+    if(k%2===1)for(let c=1;c<=5;c++)r.getCell(c).fill={type:"pattern",pattern:"solid",fgColor:{argb:light(U.c[0],.9)}}});
+   const back=ws.getCell(L.length+6,1);back.value={text:"← Özet sayfasına dön",hyperlink:"#'Özet'!A1"};back.font={color:{argb:hex(PUR)},underline:true,size:10};ws.mergeCells(L.length+6,1,L.length+6,3);
+   setup(ws,4,5,true)});
+  const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Word-Quest-8-Kelime-Listesi-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("✅ Excel indirildi")}
+ catch(e){console.error(e);toast("❌ Excel hazırlanamadı. İnternet bağlantını kontrol et.",3200)}
+ finally{window._xlBusy=0}}
+
 /* ---------- ölçütler ---------- */
 const lastOf=x=>x.upd||0,daysAgo=x=>(Date.now()-lastOf(x))/DAY;
 const behind=x=>{const cu=x.s.cu||0;if(!cu)return false;const u=(x.s.u||[]).slice(0,cu);return u.length&&u.reduce((a,b)=>a+(b||0),0)/u.length<50};
@@ -308,11 +480,11 @@ const FLT=[["all","Tümü",()=>true,1],["d1","🟢 Bugün",x=>daysAgo(x)<1,1],["
 const SORTS=[["last","Son çalışma"],["wk","Bu hafta XP"],["xp","Toplam XP"],["le","Öğrenilen kelime"],["sk","Seri"],["ex","Deneme"],["n","Ad (A-Z)"]];
 function sval(x,k){return k==="n"?(x.s.n||x.u).toLocaleLowerCase("tr"):k==="last"?x.upd:k==="wk"?week(x):(x.s[k]||0)}
 /* ---------- kabuk ---------- */
-const NAV=[["dash","📊","Genel Bakış","Genel"],["stu","👥","Öğrenciler","Öğrenciler"],["exam","📝","Denemeler","Denemeler"],["acct","⚙️","Ayarlar","Ayarlar"]];
+const NAV=[["dash","📊","Genel Bakış","Genel"],["stu","👥","Öğrenciler","Öğrenciler"],["exam","📝","Denemeler","Denemeler"],["words","📚","Kelimeler","Kelimeler"],["acct","⚙️","Ayarlar","Ayarlar"]];
 function go(v){if(ST.dr)closeDrawer(1);ST.view=v;if(v!=="stu")ST.sel=null;history.replaceState(null,"","#"+v);render();scrollTo(0,0)}
 function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.view;
  root.innerHTML=`<div class="app"><aside class="side"><div class="brand"><img src="imza.webp" alt=""><div><b>Word Quest 8</b><small>Yönetim Paneli</small></div></div>
-  ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">Yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
+  ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">İçerik ve yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
   <div class="sidefoot"><div class="me"><span>👤</span><div><b>${esc(em)}</b><small>Yönetici</small></div></div></div></aside>
  <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd">${ago(ST.at)} güncellendi</span><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
  <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>${o.t}</b><small>${o.ms||ago(ST.at)+" güncellendi"}</small></div>${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
@@ -324,7 +496,7 @@ async function render(){if(!sess()){renderLogin();return}
  if(ST.err==="login"){logout();renderLogin("Oturum süresi doldu, yeniden giriş yap.");return}
  if(ST.err){const t=ST.err==="perm"?["🚫","Bu hesabın yönetici yetkisi yok","Firestore güvenlik kurallarında yönetici UID'sinin doğru yazıldığından emin ol."]:["📶","Bağlanılamadı","İnternet bağlantını kontrol edip tekrar dene."];
   shell({t:"Yönetim Paneli",body:`<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:42px">${t[0]}</div><h3>${t[1]}</h3><p style="color:var(--mut)">${t[2]}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" onclick="ST.err='';ST.list=null;render()">🔄 Tekrar dene</button><button class="btn ghost" onclick="logout()">Çıkış</button></div></div>`});return}
- const v=ST.view;if(v==="dash")viewDash();else if(v==="stu")viewStu();else if(v==="exam")viewExam();else viewAcct();if(ST.dr)renderDrawer()}
+ const v=ST.view;if(v==="dash")viewDash();else if(v==="stu")viewStu();else if(v==="exam")viewExam();else if(v==="words")viewWords();else viewAcct();if(ST.dr)renderDrawer()}
 let rzT,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;const a=document.activeElement;if(sess()&&ST.list&&!(a&&a.tagName==="INPUT"))render()},250)});
 /* ---------- genel bakış ---------- */
 function viewDash(){const L=ST.list,t=today(),N=L.length;
@@ -340,14 +512,17 @@ function viewDash(){const L=ST.list,t=today(),N=L.length;
  const kpi=(i,t,v,s,f,cls)=>`<button class="kpi" onclick="${f}"><span class="t"><i>${i}</i>${t}</span><b>${v}</b><small class="${cls||""}">${s}</small></button>`;
  const body=`<div class="kpis">${kpi("👥","Kayıtlı öğrenci",N,"bulut hesabı olan","ST.flt='all';go('stu')")}${kpi("🟢","Bugün çalışan",a1,`öğrencilerin %${pc(a1)}'i`,"ST.flt='d1';go('stu')")}${kpi("📅","Bu hafta çalışan",a7,`öğrencilerin %${pc(a7)}'i`,"ST.flt='d7';go('stu')")}
   ${kpi("⚡","Bu hafta toplam XP",num(wk),chg===null?"geçen hafta veri yok":`${chg>=0?"▲":"▼"} %${Math.abs(chg)} geçen haftaya göre`,"ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')",chg===null?"":chg>=0?"up":"dn")}</div>
- <div class="grid g21"><div class="card"><div class="ch"><h3>Günlük çalışan öğrenci sayısı</h3><small>son 14 gün</small></div>
+ <div class="grid g21"><div class="card" data-k="act"><div class="ch"><h3>Günlük çalışan öğrenci sayısı</h3><small>son 14 gün</small></div>
   <div class="chart">${days.map((d,i)=>`<div title="${dn(d)}: ${act[i]} öğrenci"><i class="${d===t?"t":""}" style="height:${Math.round(act[i]/mx*100)}%">${act[i]?`<span>${act[i]}</span>`:""}</i><small>${d===t?"Bugün":dn(d)}</small></div>`).join("")}</div>
   <div class="mstat"><div><b>${avg7}</b><small>Günlük ort. (7 gün)</small></div><div><b>${num(wk)}</b><small>Bu hafta XP</small></div><div><b>${num(wkp)}</b><small>Geçen hafta XP</small></div></div></div>
- <div class="card"><div class="ch"><h3>⚠️ İlgilenmen gerekenler</h3></div><div class="alerts">${AL.length?AL.map(({a,n})=>`<button class="al" onclick="ST.flt='${a[0]}';ST.q='';go('stu')"><span class="ic" style="background:${a[2]}">${a[1]}</span><span class="tx"><b>${a[3]}</b><small>${a[4]}</small></span><span class="n">${n}</span><span class="go">›</span></button>`).join(""):`<div class="empty">🎉 Şu an dikkat gerektiren bir durum yok.</div>`}</div></div></div>
- <div class="grid g111"><div class="card"><div class="ch"><h3>🏆 Bu haftanın en çalışkanları</h3><span class="sp"></span><span class="lnk" onclick="ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')">Tümü ›</span></div><div class="rank">${top.length?top.map((o,i)=>`<button onclick="openStu('${o.x.u}')"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="who"><span class="avt">${o.x.s.av||"🦊"}</span><span><b>${esc(o.x.s.n||o.x.u)}</b><small>@${esc(o.x.u)}</small></span></span><span class="vl" style="color:var(--g)">+${num(o.w)} XP</span></button>`).join(""):`<div class="empty">Bu hafta henüz çalışan yok.</div>`}</div></div>
- <div class="card"><div class="ch"><h3>📚 Ünite ortalamaları</h3><small>tüm öğrenciler</small></div><div class="ubars">${UNITS.map((U,i)=>`<div><span>${i+1}. ${U.n}</span><i><u style="width:${uavg[i]}%;background:${U.c}"></u></i><b>%${uavg[i]}</b></div>`).join("")}</div></div>
- <div class="card"><div class="ch"><h3>❗ En çok zorlanılan kelimeler</h3><span class="help" title="Öğrencilerin “Yanlışlarım” listesinde en sık yer alan kelimeler">?</span></div>${hard.length?`<div class="chips">${hard.map(([id,n])=>`<span class="chip"><b>${esc(BYID[id].en)}</b><small>${esc(BYID[id].tr)}</small><em>${n} öğrenci</em></span>`).join("")}</div>`:`<div class="empty">Henüz veri yok.</div>`}</div></div>
+ <div class="card" data-k="al"><div class="ch"><h3>⚠️ İlgilenmen gerekenler</h3></div><div class="alerts">${AL.length?AL.map(({a,n})=>`<button class="al" onclick="ST.flt='${a[0]}';ST.q='';go('stu')"><span class="ic" style="background:${a[2]}">${a[1]}</span><span class="tx"><b>${a[3]}</b><small>${a[4]}</small></span><span class="n">${n}</span><span class="go">›</span></button>`).join(""):`<div class="empty">🎉 Şu an dikkat gerektiren bir durum yok.</div>`}</div></div></div>
+ <div class="grid g111"><div class="card" data-k="top"><div class="ch"><h3>🏆 Bu haftanın en çalışkanları</h3><span class="sp"></span><span class="lnk" onclick="ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')">Tümü ›</span></div><div class="rank">${top.length?top.map((o,i)=>`<button onclick="openStu('${o.x.u}')"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="who"><span class="avt">${o.x.s.av||"🦊"}</span><span><b>${esc(o.x.s.n||o.x.u)}</b><small>@${esc(o.x.u)}</small></span></span><span class="vl" style="color:var(--g)">+${num(o.w)} XP</span></button>`).join(""):`<div class="empty">Bu hafta henüz çalışan yok.</div>`}</div></div>
+ <div class="card" data-k="uni"><div class="ch"><h3>📚 Ünite ortalamaları</h3><small>tüm öğrenciler</small></div><div class="ubars">${UNITS.map((U,i)=>`<div><span>${i+1}. ${U.n}</span><i><u style="width:${uavg[i]}%;background:${U.c}"></u></i><b>%${uavg[i]}</b></div>`).join("")}</div></div>
+ <div class="card" data-k="hard"><div class="ch"><h3>❗ En çok zorlanılan kelimeler</h3><span class="help" title="Öğrencilerin “Yanlışlarım” listesinde en sık yer alan kelimeler">?</span></div>${hard.length?`<div class="chips">${hard.map(([id,n])=>`<span class="chip"><b>${esc(BYID[id].en)}</b><small>${esc(BYID[id].tr)}</small><em>${n} öğrenci</em></span>`).join("")}</div>`:`<div class="empty">Henüz veri yok.</div>`}</div></div>
  <p class="note">Veriler öğrencilerin son eşitlemesine göredir. Bir kutuya dokunarak ilgili öğrenci listesini açabilirsin.</p>`;
+ if(MOB()){const tp=document.createElement("div");tp.innerHTML=body;const C={};tp.querySelectorAll("[data-k]").forEach(c=>C[c.dataset.k]=c.outerHTML);
+  const SEG=[["al","⚠️","Dikkat",AL.reduce((a,o)=>a+o.n,0)],["act","📈","Aktivite"],["top","🏆","Sıralama"],["uni","📚","Üniteler"],["hard","❗","Kelimeler"]];if(!C[ST.dt])ST.dt="al";
+  shell({t:"Genel Bakış",ms:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}),body:tp.querySelector(".kpis").outerHTML+`<div class="seg">${SEG.map(([k,i,t,n])=>`<button class="${ST.dt===k?"on":""}" onclick="ST.dt='${k}';render()"><span>${i}${n?`<em>${n}</em>`:""}</span>${t}</button>`).join("")}</div>${C[ST.dt]}`});return}
  shell({t:"Genel Bakış",sub:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),body,act:`<button class="btn g" onclick="excel()">📊 Excel raporu</button>`})}
 /* ---------- öğrenciler ---------- */
 function viewStu(){shell({t:"Öğrenciler",sub:`${ST.list.length} kayıtlı öğrenci · satıra dokunarak ayrıntıları aç`,ms:`${ST.list.length} öğrenci · ${ago(ST.at)}`,
@@ -431,8 +606,8 @@ function exStats(e){const R=ST.list.map(x=>({x,b:(x.s.eb||{})[e.id]})).filter(o=
 const pcol=v=>v>=70?"#22c55e":v>=40?"#f59e0b":"#ef4444";
 function viewExam(){const G=EXD.groups;if(!ST.eg||!G.find(g=>g.id===ST.eg))ST.eg=G[0]&&G[0].id;const g=G.find(z=>z.id===ST.eg);let tot=0;G.forEach(z=>z.exams.forEach(e=>tot+=exStats(e).n));
  const body=!g?`<div class="card empty">Deneme bulunamadı.</div>`:`${G.length>1?(MOB()?`<select class="sortsel" style="width:100%;max-width:none;margin-bottom:10px;font-size:15px;padding:11px" onchange="ST.eg=this.value;render()">${G.map(z=>`<option value="${z.id}" ${z.id===ST.eg?"selected":""}>${z.e||"📘"} ${esc(z.t)} (${z.exams.length})</option>`).join("")}</select>`:`<div class="fchips">${G.map(z=>`<button class="fchip ${z.id===ST.eg?"on":""}" onclick="ST.eg='${z.id}';render()">${z.e||"📘"} ${esc(z.t)}<b>${z.exams.length}</b></button>`).join("")}</div>`):""}
- <div class="exgrid">${g.exams.map(e=>{const S=exStats(e);return `<button class="exc ${S.n?"":"none"}" onclick="openExam('${e.id}')"><div class="h"><b>${esc(e.t)}</b><small>${e.qs.length} soru</small></div>
-  ${S.n?`<div class="nums"><div><b>${S.n}</b><small>Çözen</small></div><div><b>${fmt(S.avg)}</b><small>Ort. net</small></div><div><b>${fmt(S.max)}</b><small>En yüksek</small></div></div><div class="pb"><i><u style="width:${S.p}%;background:${pcol(S.p)}"></u></i><b>%${S.p} başarı</b></div>`:`<small style="color:var(--mut)">Henüz çözen yok</small>`}</button>`}).join("")}</div>
+ ${MOB()?`<div class="exrows">${g.exams.map(e=>{const S=exStats(e);return `<button class="exrow ${S.n?"":"none"}" onclick="openExam('${e.id}')"><span class="ring" style="--p:${S.n?S.p:0};--c:${S.n?pcol(S.p):"#d4d4dc"}"><b>${S.n?"%"+S.p:"—"}</b></span><div><b>${esc(e.t)}</b><small>${S.n?`${S.n} çözen · ort. ${fmt(S.avg)} net · en iyi ${fmt(S.max)}`:`Henüz çözen yok · ${e.qs.length} soru`}</small></div><i>›</i></button>`}).join("")}</div>`:`<div class="exgrid">${g.exams.map(e=>{const S=exStats(e);return `<button class="exc ${S.n?"":"none"}" onclick="openExam('${e.id}')"><div class="h"><b>${esc(e.t)}</b><small>${e.qs.length} soru</small></div>
+  ${S.n?`<div class="nums"><div><b>${S.n}</b><small>Çözen</small></div><div><b>${fmt(S.avg)}</b><small>Ort. net</small></div><div><b>${fmt(S.max)}</b><small>En yüksek</small></div></div><div class="pb"><i><u style="width:${S.p}%;background:${pcol(S.p)}"></u></i><b>%${S.p} başarı</b></div>`:`<small style="color:var(--mut)">Henüz çözen yok</small>`}</button>`}).join("")}</div>`}
  <p class="note">Net = doğru − yanlış ÷ 3 · Her öğrencinin en iyi denemesi hesaba katılır. Kutuya dokunarak kimin ne yaptığını gör.</p>`;
  shell({t:"Denemeler",sub:`LGS denemeleri · toplam ${tot} çözüm`,body})}
 function examDetail(id){let e,g;EXD.groups.forEach(z=>z.exams.forEach(y=>{if(y.id===id){e=y;g=z}}));if(!e)return `<div class="empty">Deneme bulunamadı.</div>`;const S=exStats(e);
@@ -442,18 +617,16 @@ function examDetail(id){let e,g;EXD.groups.forEach(z=>z.exams.forEach(y=>{if(y.i
  <div class="card"><div class="ch"><h3>Sonuçlar</h3><small>en iyi denemelerine göre</small></div>${R.length?`<div class="rank">${R.map((o,i)=>`<button onclick="openStu('${o.x.u}','den')"><span class="rk">${i+1}</span><span class="who"><span class="avt">${o.x.s.av||"🦊"}</span><span><b>${esc(o.x.s.n||o.x.u)}</b><small>${o.b[0]} D · ${o.b[1]} Y · ${e.qs.length-o.b[0]-o.b[1]} B${o.b[3]>1?` · ${o.b[3]} kez`:""}</small></span></span><span class="vl" style="color:${pcol(o.net/e.qs.length*100)}">${fmt(o.net)} net</span></button>`).join("")}</div>`:`<div class="empty">Henüz çözen yok.</div>`}</div>
  ${not.length?`<div class="card" style="margin-top:12px"><div class="ch"><h3>Henüz çözmeyenler</h3><small>${not.length} öğrenci</small></div><div class="chips">${not.map(x=>`<span class="chip" style="flex-direction:row;gap:6px;align-items:center;cursor:pointer" onclick="openStu('${x.u}')">${x.s.av||"🦊"} <b>${esc(x.s.n||x.u)}</b></span>`).join("")}</div></div>`:""}`}
 /* ---------- ayarlar ---------- */
-function viewAcct(){const em=(sess()||{}).em||"",st=isStandalone(),oc=ST.orph.length+ST.onames.length;
- shell({t:"Ayarlar",sub:"Yönetici hesabı, uygulama ve veri işlemleri",body:`<div class="grid g11"><div class="card"><div class="ch"><h3>🛡️ Yönetici</h3></div>
-  <div class="row"><span class="ic">👤</span><div class="tx"><b>${esc(em)}</b><small>Ana yönetici</small></div></div>
-  <div class="row"><span class="ic">🔄</span><div class="tx"><b>Veriler</b><small>${ago(ST.at)} güncellendi · ${ST.list.length} öğrenci</small></div><button class="btn" onclick="refresh()">Yenile</button></div>
-  <div class="row"><span class="ic">📲</span><div class="tx"><b>Ana ekrana ekle</b><small>${st?"✅ Uygulama olarak açık":"Paneli telefonda ya da tablette uygulama gibi aç"}</small></div>${st?"":`<button class="btn pri" onclick="install()">Ekle</button>`}</div>
-  <div class="row"><span class="ic" style="background:var(--rl)">🚪</span><div class="tx"><b>Çıkış yap</b><small>Bu cihazda oturumu kapat</small></div><button class="btn r" onclick="askLogout()">Çıkış</button></div></div>
- <div class="card"><div class="ch"><h3>🗂️ Veri işlemleri</h3></div>
-  <div class="row"><span class="ic" style="background:var(--gl)">📊</span><div class="tx"><b>Excel raporu</b><small>Tüm öğrencilerin ilerlemesi tek dosyada</small></div><button class="btn g" onclick="excel()">İndir</button></div>
-  <div class="row"><span class="ic" style="background:var(--rl)">🗑️</span><div class="tx"><b>Hesap silme</b><small>Bir ya da birden çok öğrenci hesabını sil</small></div><button class="btn r" onclick="go('stu');selMode()">Seç</button></div>
-  <div class="row"><span class="ic" style="background:var(--yl)">🧹</span><div class="tx"><b>Veri temizliği</b><small>${oc?`${ST.orph.length} eski eşitleme kaydı · ${ST.onames.length} boşta kullanıcı adı`:"✅ Artık kayıt yok"}</small></div>${oc?`<button class="btn" onclick="cleanOrph()">Temizle</button>`:""}</div>
-  <div class="row"><span class="ic">🎮</span><div class="tx"><b>Öğrenci uygulaması</b><small>Word Quest 8'i aç</small></div><a class="btn" href="./">Aç</a></div></div></div>
- <p class="note">Panel adresi: <b>${esc(location.origin+location.pathname)}</b></p>`})}
+function viewAcct(){const em=(sess()||{}).em||"",st=isStandalone(),oc=ST.orph.length+ST.onames.length,dr=hasDraft();
+ const row=(ic,bg,t,sub,right,fn)=>`<${fn?`button onclick="${fn}"`:"div"} class="srw${fn?" tap":""}"><span class="ic" style="background:${bg}">${ic}</span><span class="tx"><b>${t}</b><small>${sub}</small></span>${right||(fn?`<i class="chev">›</i>`:"")}</${fn?"button":"div"}>`;
+ const grp=(t,rows)=>`<section class="sgrp"><h4>${t}</h4><div class="sbox">${rows}</div></section>`;
+ shell({t:"Ayarlar",sub:"Yönetici hesabı, veriler ve uygulama",body:`<div class="sgrid"><div>
+ ${grp("Yönetici",row("👤","var(--pl)",esc(em),"Ana yönetici · tüm yetkiler")+row("🚪","var(--rl)","Çıkış yap","Bu cihazda oturumu kapat","","askLogout()"))}
+ ${grp("İçerik",row("📚","var(--bl)","Kelime yönetimi",`${W.length} kelime${dr?" · ⚠️ yayınlanmamış değişiklik":" · liste güncel"}`,"","go('words')")+row("📊","var(--gl)","Kelime listesini Excel'e aktar","10 ünite · tüm anlamlar ve cümleler","","wordsExcel()"))}
+ </div><div>
+ ${grp("Öğrenci verileri",row("🔄","var(--pl)","Verileri yenile",`${ago(ST.at)} güncellendi · ${ST.list.length} öğrenci`,"","refresh()")+row("📈","var(--gl)","Öğrenci raporu (Excel)","Tüm öğrencilerin ilerlemesi","","excel()")+row("🗑️","var(--rl)","Hesap sil","Bir ya da birden çok öğrenci hesabı","","go('stu');selMode()")+row("🧹","var(--yl)","Veri temizliği",oc?`${oc} artık kayıt var`:"✅ Artık kayıt yok","",oc?"cleanOrph()":""))}
+ ${grp("Uygulama",row("📲","var(--pl)","Ana ekrana ekle",st?"✅ Uygulama olarak açık":"Paneli uygulama gibi aç","",st?"":"install()")+row("🎮","var(--bl)","Öğrenci uygulamasını aç","Word Quest 8","","location.href='./'")+row("🔗","var(--line2)","Panel adresi",esc(location.host+location.pathname),""))}
+ </div></div>`})}
 
 async function delAcc(x){const a=await api("sync/"+x.id,{m:"DELETE"});if(!a.ok)throw new Error("del");await api("names/"+x.u,{m:"DELETE"}).catch(()=>{})}
 async function cleanOrph(){const n=ST.orph.length+ST.onames.length;if(!n)return;if(!await confirmBox({icon:"🧹",title:"Artık kayıtlar temizlensin mi?",text:`Hiçbir öğrenciye bağlı olmayan ${ST.orph.length} eski eşitleme kaydı ve ${ST.onames.length} boşta kalan kullanıcı adı silinecek. Öğrenci hesaplarına dokunulmaz.`,yes:"Temizle"}))return;
@@ -476,7 +649,7 @@ async function excel(){if(!ST.list||!ST.list.length){toast("Henüz öğrenci yok
  ws.views=[{state:"frozen",ySplit:3,xSplit:2,showGridLines:false}];ws.autoFilter={from:{row:3,column:1},to:{row:3,column:hd.length}};
  const buf=await wb.xlsx.writeBuffer();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=`Word-Quest-8-Ogrenci-Raporu-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();a.remove();toast("✅ Rapor indirildi")}catch(e){toast("❌ Excel hazırlanamadı. İnternetini kontrol et.")}}
 /* ---------- başlat ---------- */
-(async function start(){const h=decodeURIComponent(location.hash.slice(1));let open=null;if(h.startsWith("ogrenci/")){ST.view="stu";open=["stu",h.slice(8)]}else if(h.startsWith("deneme/")){ST.view="exam";open=["exam",h.slice(7)]}else if(["dash","stu","exam","acct"].includes(h))ST.view=h;
+(async function start(){const h=decodeURIComponent(location.hash.slice(1));let open=null;if(h.startsWith("ogrenci/")){ST.view="stu";open=["stu",h.slice(8)]}else if(h.startsWith("deneme/")){ST.view="exam";open=["exam",h.slice(7)]}else if(["dash","stu","exam","words","acct"].includes(h))ST.view=h;
  history.replaceState(null,"","#"+ST.view);await loadStatic();if(!sess()){renderLogin();return}try{await token()}catch(e){}await render();if(open&&ST.list){open[0]==="stu"?(ST.list.find(x=>x.u===open[1])&&openStu(open[1])):openExam(open[1])}})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
