@@ -436,7 +436,9 @@ let liveBusy=false;
 let bumpT=null;
 function bumpSoon(){clearTimeout(bumpT);bumpT=setTimeout(bump,700)}
 async function bump(){const v=Date.now();ST.myV=v;ST.sv=v;try{await api("admin/state",{m:"PATCH",b:JSON.stringify({fields:{v:{integerValue:String(v)}}})})}catch(e){}}
-async function stateV(){try{const r=await api("admin/state");if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return +((j.fields||{}).v||{}).integerValue||0}catch(e){return null}}
+function admPerm(){if(!ST.admErr){ST.admErr=1;toast("⚠️ Cihazlar arası eşitleme kapalı: Firebase kurallarına <b>admin</b> bloğu eklenmemiş",6000)}document.querySelectorAll(".upd").forEach(e=>e.innerHTML=updTxt())}
+function updTxt(){return ST.admErr?`<span title="Firebase kurallarına admin bloğunu ekle" style="color:#b45309;font-weight:700">⚠️ Cihazlar arası eşitleme kapalı</span>`:`<i class="live"></i>Canlı · ${ago(ST.at)}`}
+async function stateV(){try{const r=await api("admin/state");if(ST.admErr){ST.admErr=0;document.querySelectorAll(".upd").forEach(e=>e.innerHTML=updTxt())}if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return +((j.fields||{}).v||{}).integerValue||0}catch(e){if(e.message==="perm")admPerm();return null}}
 let drT=null;
 function pushDraftSoon(){clearTimeout(drT);drT=setTimeout(pushDraft,1500)}
 async function pushDraft(){const d=readJSON(DKEY);try{if(d&&validUnits(d.units))await api("admin/draft",{m:"PATCH",b:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},t:{integerValue:String(d.t||Date.now())}}})});else await api("admin/draft",{m:"DELETE"});bump()}catch(e){}}
@@ -459,7 +461,7 @@ async function livePoll(){if(liveBusy||ST.busy||!ST.list||!sess()||document.visi
   ST.at=Date.now();
   if(ch){if(news.length)toast(news.length>1?`🆕 ${news.length} yeni öğrenci katıldı`:`🆕 @${esc(news[0])} katıldı`,3000);liveRender()}else liveStamp()}
  catch(e){}finally{liveBusy=false}}
-function liveStamp(){document.querySelectorAll(".upd").forEach(e=>e.innerHTML=`<i class="live"></i>Canlı · ${ago(ST.at)}`)}
+function liveStamp(){document.querySelectorAll(".upd").forEach(e=>e.innerHTML=updTxt())}
 function liveRender(){const a=document.activeElement;const typing=a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT");
  if(document.querySelector(".modal"))return liveStamp();
  if(ST.view==="stu"&&$("#tb")){fillStu();document.querySelectorAll(".nav em,.bnav em").forEach(e=>e.textContent=ST.list.length);liveStamp()}else if(!typing){const y=scrollY;render().then(()=>scrollTo(0,y))}
@@ -642,7 +644,7 @@ function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.v
  root.innerHTML=`<div class="app"><aside class="side"><div class="brand"><img src="imza.webp" alt=""><div><b>Word Quest 8</b><small>Yönetim Paneli</small></div></div>
   ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">İçerik ve yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
   <div class="sidefoot"><div class="me"><span>👤</span><div><b>${esc(em)}</b><small>Yönetici</small></div></div></div></aside>
- <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span>${onPill()}<span class="upd"><i class="live"></i>Canlı · ${ago(ST.at)}</span>${reqBell()}<button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
+ <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span>${onPill()}<span class="upd">${updTxt()}</span>${reqBell()}<button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
  <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>Word Quest 8</b><small>Yönetim Paneli</small></div>${reqBell()}${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
  <div class="page"><div class="ph"><div><h2>${o.t}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:""}</div><span class="sp"></span><div class="acts">${o.act||""}</div></div>${o.body}</div></div></div>
  <nav class="bnav">${NAV.map(([k,i,t,s])=>`<button class="${v===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${s}${k==="stu"&&n?`<em>${n}</em>`:""}</button>`).join("")}</nav>`}
