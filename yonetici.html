@@ -342,6 +342,15 @@ body{font-size:14px}
 .rqn{background:var(--pll);border-radius:10px;padding:8px 10px;margin:10px 0 8px;font-size:13.5px}.rqn.mut{color:var(--mut);font-style:italic}
 .rqa{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2);margin-bottom:10px}.rqa em{font-style:normal;margin-left:4px}
 .rw2{display:flex;gap:8px}.rw2 .btn{flex:1}.rw2 .btn.r{flex:0 0 auto}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;margin-bottom:14px}
+.kpis .kpi{border:0;border-radius:0;border-right:1px solid var(--line2);padding:12px 16px;flex-direction:row;align-items:center;gap:12px;box-shadow:none!important}
+.kpis .kpi:last-child{border-right:0}.kpis .kpi:hover{background:var(--pll)}
+.kpis .kpi>i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--pll);display:grid;place-items:center;font-size:17px;flex:none}
+.kv{display:flex;flex-direction:column;min-width:0;gap:0}.kv b{font-size:22px;line-height:1.1;font-weight:750}.kt{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kt .sh{display:none}
+.kv small{font-size:11.5px;color:var(--mut)}.kv small.up{color:var(--g);font-weight:700}.kv small.dn{color:var(--r);font-weight:700}
+@media(max-width:899px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis .kpi{padding:10px 8px;flex-direction:column;align-items:center;text-align:center;gap:4px}.kpis .kpi>i{width:30px;height:30px;font-size:15px}.kv{align-items:center}.kv b{font-size:19px}.kt .lg{display:none}.kt .sh{display:inline}}
+@media(max-width:767px){.kpis{margin-bottom:10px}.kpis .kpi{padding:8px 4px}.kpis .kpi>i{display:none}.kv b{font-size:18px}.kt{font-size:11px}.kv small{font-size:10.5px}}
 @media(min-width:768px){.abar,.bnav{display:none!important}}
 </style>
 </head>
@@ -615,9 +624,9 @@ function viewDash(){const L=ST.list,t=today(),N=L.length;
  const top=L.map(x=>({x,w:week(x)})).filter(o=>o.w>0).sort((a,b)=>b.w-a.w).slice(0,5);
  const uavg=UNITS.map((U,i)=>Math.round(L.reduce((a,x)=>a+((x.s.u||[])[i]||0),0)/N));
  const wc={};L.forEach(x=>(x.s.wl||[]).forEach(id=>wc[id]=(wc[id]||0)+1));const hard=Object.entries(wc).filter(([id])=>BYID[id]).sort((a,b)=>b[1]-a[1]).slice(0,MOB()?10:14);
- const kpi=(i,t,v,s,f,cls)=>`<button class="kpi" onclick="${f}"><span class="t"><i>${i}</i>${t}</span><b>${v}</b><small class="${cls||""}">${s}</small></button>`;
- const body=`<div class="kpis">${kpi("👥","Kayıtlı öğrenci",N,"bulut hesabı olan","ST.flt='all';go('stu')")}${kpi("🟢","Bugün çalışan",a1,`öğrencilerin %${pc(a1)}'i`,"ST.flt='d1';go('stu')")}${kpi("📅","Bu hafta çalışan",a7,`öğrencilerin %${pc(a7)}'i`,"ST.flt='d7';go('stu')")}
-  ${kpi("⚡","Bu hafta toplam XP",num(wk),chg===null?"geçen hafta veri yok":`${chg>=0?"▲":"▼"} %${Math.abs(chg)} geçen haftaya göre`,"ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')",chg===null?"":chg>=0?"up":"dn")}</div>
+ const kpi=(i,t,ts,v,s,f,cls)=>`<button class="kpi" onclick="${f}"><i>${i}</i><span class="kv"><b>${v}</b><span class="kt"><span class="lg">${t}</span><span class="sh">${ts}</span></span><small class="${cls||""}">${s}</small></span></button>`;
+ const body=`<div class="kpis">${kpi("👥","Kayıtlı öğrenci","Öğrenci",N,"toplam hesap","ST.flt='all';go('stu')")}${kpi("🟢","Bugün çalışan","Bugün",a1,`%${pc(a1)}`,"ST.flt='d1';go('stu')")}${kpi("📅","Bu hafta çalışan","Bu hafta",a7,`%${pc(a7)}`,"ST.flt='d7';go('stu')")}
+  ${kpi("⚡","Haftalık XP","XP",num(wk),chg===null?"—":`${chg>=0?"▲":"▼"} %${Math.abs(chg)}`,"ST.sort='wk';ST.dir=-1;ST.flt='all';go('stu')",chg===null?"":chg>=0?"up":"dn")}</div>
  <div class="grid g21"><div class="card" data-k="act"><div class="ch"><h3>Günlük çalışan öğrenci sayısı</h3><small>son 14 gün</small></div>
   <div class="chart">${days.map((d,i)=>`<div title="${dn(d)}: ${act[i]} öğrenci"><i class="${d===t?"t":""}" style="height:${Math.round(act[i]/mx*100)}%">${act[i]?`<span>${act[i]}</span>`:""}</i><small>${d===t?"Bugün":dn(d)}</small></div>`).join("")}</div>
   <div class="mstat"><div><b>${avg7}</b><small>Günlük ort. (7 gün)</small></div><div><b>${num(wk)}</b><small>Bu hafta XP</small></div><div><b>${num(wkp)}</b><small>Geçen hafta XP</small></div></div></div>
