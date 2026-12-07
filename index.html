@@ -1472,6 +1472,20 @@ textarea.winp{resize:vertical;font-family:inherit}
 .nplocal{display:block;width:100%;margin-top:2px;background:none;color:#6b7280;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;padding:6px}
 @media(min-width:768px){#app.r-np .np{justify-content:center}.npavs button{font-size:26px}}
 @media(max-height:700px){.np{gap:10px}.npcard{padding:14px 14px 8px}.npavs{gap:4px}.npavs button{font-size:20px}.cspinin,.csuin{padding:8px 10px!important}.npcard .csjoinbtn{padding:9px}.npav{width:54px;height:54px;font-size:32px}.npht h1{font-size:21px}.npavs button{font-size:23px;border-radius:12px}.npbtn{padding:12px;margin-top:12px}.nplbl:not(:first-child),.npwho+.nplbl{margin-top:10px}}
+
+.cslock{z-index:10000;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(20,10,50,.6)}
+.cslock .mbox{padding:0;overflow:hidden;max-width:400px;text-align:center}
+.lkh{padding:22px 20px 18px;color:#fff}.lkh.r{background:linear-gradient(135deg,#ef4444,#be185d)}.lkh.y{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.lkh .lki{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:34px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.lkh h3{margin:4px 0 4px;font-size:21px;color:#fff}.lkh p{margin:0;font-size:14px;opacity:.95;color:#fff}
+.lkb{padding:16px 18px 14px;text-align:left}
+.lkinfo{background:#f5f3ff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:#4c1d95;margin-bottom:12px}
+.lkl{display:block;font-size:12.5px;font-weight:800;color:#6b7280;margin:10px 0 6px}
+.lkpins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lkpins .cspinin,.lkb .cspinin{margin-top:0}
+.lkb .csmsg{margin:8px 0 0;min-height:0}.lkb .csmsg:empty{display:none}.lkb .csuhint{margin:6px 2px 0}
+.lkgo{width:100%;margin-top:14px}
+.lklink{display:block;width:100%;margin-top:8px;background:none;font:inherit;font-size:13.5px;color:#6d28d9;font-weight:600;padding:6px;text-align:center}.lklink.sm{font-size:12.5px;color:#6b7280;text-decoration:underline}
+.fpol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:14px;line-height:1.6;color:var(--ink)}
 .csmsg{min-height:20px;color:#dc2626;font-weight:700;font-size:13.5px;margin:8px 0}
 .csx{width:100%;margin-top:8px;background:#f3f4f6;color:#374151}
 .csjoinbtn{display:block;width:100%;margin-top:10px;background:#f5f3ff;color:#5b21b6;border-radius:14px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600}
@@ -1671,7 +1685,7 @@ async function createProfile(local){const u=$("#cun").value,v=u,msg=$("#csm");ms
  if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);
  SFX.win();confetti(80);go("home");
  csModal(`<div class="csico">🎉</div><h3>Hesabın hazır!</h3><div class="cscode">@${u}</div><p class="cstx">Başka bir cihazda <b>Hesabım var · Giriş yap</b>'a bu kullanıcı adını ve şifreni yaz.<br><b>Şifreni unutma</b> ve kimseyle paylaşma.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Tamam</button>`)}
-function csNudge(){if(!S||S.sync||!navigator.onLine)return;const t=today();if(S.csAsk&&t-S.csAsk<3)return;S.csAsk=t;csApplying=true;save();csApplying=false;
+function csNudge(){if(S&&S.lock&&!S.sync){setTimeout(csLock,300);return}if(!S||S.sync||!navigator.onLine)return;const t=today();if(S.csAsk&&t-S.csAsk<3)return;S.csAsk=t;csApplying=true;save();csApplying=false;
  setTimeout(()=>{if(!S||S.sync||document.querySelector(".modal"))return;const m=csModal(`<div class="csico">☁️</div><h3>Bulut hesabı oluştur</h3><p class="cstx">Kendine bir kullanıcı adı ve şifre belirle; ilerlemen kaybolmasın, tabletinden ve telefonundan aynı yerden devam et.</p><button class="next" style="width:100%" id="nyes">✨ Hesap oluştur</button><button class="tool csx" id="nno">Daha sonra</button>`);
   m.querySelector("#nyes").onclick=()=>{m.remove();csCreate()};m.querySelector("#nno").onclick=()=>m.remove()},1200)}
 async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
@@ -2054,7 +2068,7 @@ function csUser(v){return String(v||"").toLocaleLowerCase("tr").replace(/ç/g,"c
 const gP=(o,p)=>p.reduce((x,k)=>x&&x[k],o),sP=(o,p,v)=>{let x=o;for(let i=0;i<p.length-1;i++){x[p[i]]=x[p[i]]||{};x=x[p[i]]}x[p[p.length-1]]=v};
 function csSum(st,av){const s0=S;S=Object.assign(defState(),st);try{const ex=S.ex||{res:{}};const done=Object.values(ex.res||{}).filter(a=>a&&a.length);
   return{n:S.name,av:av||"🦊",xp:S.xp,lv:lvlOf(S.xp),sk:S.streak,la:S.last,le:learnedCount(),ma:W.filter(w=>box(w.id)>=5).length,wr:Object.keys(S.wrong||{}).length,u:[...Array(10).keys()].map(u=>unitPct(u)),cu:S.curUnit||0,ex:done.length,eq:ex.tot||0,bd:Object.keys(S.badges||{}).length,h:S.hist||{},wl:Object.keys(S.wrong||{}).slice(0,40),eb:(()=>{const o={};Object.entries(ex.res||{}).forEach(([id,a])=>{if(a&&a.length){const b=a.reduce((p,q)=>exNet(q)>exNet(p)?q:p);o[id]=[b.ok,b.bad,b.n||0,a.length]}});return o})(),t:Date.now()}}finally{S=s0}}
-function csStrip(o){const c=JSON.parse(JSON.stringify(o));delete c.sync;return c}
+function csStrip(o){const c=JSON.parse(JSON.stringify(o));delete c.sync;delete c.lock;return c}
 function csBase(o){const b={};CS_CNT.forEach(p=>b[p.join(".")]=gP(o,p)||0);b.today=o.today;b.todayXp=o.todayXp||0;return b}
 function csMerge(L,R,base){base=base||{};const M=JSON.parse(JSON.stringify(R)),lNew=(L._upd||0)>=(R._upd||0);
  ["name","goal","set","curUnit","curSince","curAsk"].forEach(k=>{if(lNew&&L[k]!==undefined)M[k]=JSON.parse(JSON.stringify(L[k]))});
@@ -2079,10 +2093,39 @@ function csSet(st){csStat=st;const el=document.getElementById("csst");if(el)el.o
 function csSoon(ms){clearTimeout(csTimer);csTimer=setTimeout(()=>csNow(),ms||15000)}
 function csBlocked(){return ["game","exam"].includes(route&&route[0])}
 async function csGone(){const u=S.sync.u;let nm=null;try{nm=await fsGet(u,"names")}catch(e){csSet("err");return}
- clearTimeout(csTimer);delete S.sync;save();csStat="idle";if(route[0]==="settings")render();document.querySelectorAll(".modal.csm").forEach(m=>m.remove());SFX.bad();
- const m=nm?csModal(`<div class="csico">🔑</div><h3>Şifren değiştirildi</h3><p class="cstx"><b>@${esc(u)}</b> hesabının şifresi öğretmenin tarafından değiştirildi. Yeni şifreni öğretmeninden öğrenip yeniden giriş yap.</p><button class="next" style="width:100%" id="cg1">🔑 Giriş yap</button><button class="tool csx" onclick="this.closest('.modal').remove()">Sonra</button>`)
- :csModal(`<div class="csico">🚫</div><h3>Hesabın silindi</h3><p class="cstx"><b>@${esc(u)}</b> hesabı öğretmenin tarafından silindi. Bu cihazdaki ilerlemen yerinde duruyor ama artık eşitlenmiyor.<br>İstersen yeni bir hesap oluşturup devam edebilirsin.</p><button class="next" style="width:100%" id="cg1">✨ Yeni hesap oluştur</button><button class="tool csx" onclick="this.closest('.modal').remove()">Tamam</button>`);
- m.querySelector("#cg1").onclick=()=>{m.remove();nm?csJoin(false):csCreate()}}
+ clearTimeout(csTimer);delete S.sync;S.lock={k:nm?"pin":"gone",u};save();csStat="idle";SFX.bad();csLock()}
+async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:"?currentDocument.exists=false",b:JSON.stringify({fields:{t:{integerValue:String(Date.now())}}})});
+ if(r.status===409||r.status===400)return "taken";if(!r.ok)throw new Error("net");
+ const id=await csHash(u,a);S.sync={id,u,at:0,linked:0,base:{}};csApplying=true;save();csApplying=false;
+ let ok=false;try{const ut=await fsPut(id,{s:csStrip(S),av:curProf().av},null,u);ok=ut&&ut!=="conflict"}catch(e){}
+ if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);return true}
+function csRename(u){const p=curProf();if(p){p.name=u;savePP()}S.name=u}
+function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").forEach(m=>m.remove());const L=S.lock,old=L.u,mode=L.mode||(L.k==="pin"?"in":"new");
+ const m=document.createElement("div");m.className="modal csm cslock";
+ const head=L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
+  :`<div class="lkh y"><div class="lki">🔑</div><h3>Şifren değiştirildi</h3><p><b>@${esc(old)}</b> hesabının şifresi öğretmenin tarafından yenilendi.</p></div>`;
+ const info=L.k==="gone"?`<div class="lkinfo">💾 Bu cihazdaki ilerlemen (XP, kelimeler, rozetler) <b>kaybolmadı</b>. Devam etmek için yeni bir kullanıcı adı belirle; ilerlemen yeni hesabına taşınır.</div>`
+  :`<div class="lkinfo">Yeni şifreni öğretmeninden öğren ve aşağıya yaz. İlerlemen yerinde duruyor.</div>`;
+ const fNew=`<label class="lkl">Yeni kullanıcı adın</label>${csUserIn(true)}<label class="lkl">4 haneli şifren</label><div class="lkpins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div><p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Hesabı oluştur ve devam et</button><button class="lklink" id="lksw">Başka bir hesabım var · <b>Giriş yap</b></button>`;
+ const fIn=`<label class="lkl">Kullanıcı adın</label>${csUserIn(false)}<label class="lkl">Şifren</label>${csPinIn("cp1","4 haneli şifre")}<p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Giriş yap ve devam et</button><button class="lklink" id="lkfp">🤔 Şifremi bilmiyorum</button>${L.k==="gone"?`<button class="lklink" id="lksw">‹ Yeni hesap oluştur</button>`:""}`;
+ m.innerHTML=`<div class="mbox">${head}<div class="lkb">${info}${mode==="new"?fNew:fIn}${P.list.length>1?`<button class="lklink sm" onclick="this.closest('.modal').remove();switchProfile()">Başka oyuncu seç</button>`:""}</div></div>`;
+ document.body.appendChild(m);
+ if(mode==="in"&&L.k==="pin")$("#cun").value=old;
+ const sw=m.querySelector("#lksw");if(sw)sw.onclick=()=>{L.mode=mode==="new"?"in":"new";csLock()};
+ const fp=m.querySelector("#lkfp");if(fp)fp.onclick=csForgot;
+ m.querySelector("#lkgo").onclick=async()=>{const msg=$("#csm"),btn=$("#lkgo"),u=$("#cun").value,a=$("#cp1").value;msg.textContent="";
+  if(!/^[a-z0-9_]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı (harf, rakam, _).";return}if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";return}
+  if(mode==="new"&&a!==$("#cp2").value){msg.textContent="İki şifre aynı değil.";return}if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}
+  const t=btn.textContent;btn.disabled=true;btn.textContent="Lütfen bekle…";
+  try{if(mode==="new"){const r=await csRegister(u,a);if(r==="taken"){btn.disabled=false;btn.textContent=t;msg.textContent="Bu kullanıcı adı alınmış, başka bir tane dene.";return}}
+   else{const id=await csHash(u,a);const rem=await fsGet(id);if(!rem||!rem.data||!rem.data.s){const nm=await fsGet(u,"names");btn.disabled=false;btn.textContent=t;msg.textContent=nm?"Şifre hatalı.":"Böyle bir kullanıcı adı yok.";return}
+    S.sync={id,u,at:0,linked:1,base:{}};csApplying=true;save();csApplying=false;await csNow()}
+   delete S.lock;csRename(u);csApplying=true;save();csApplying=false;m.remove();SFX.win();confetti(60);render();
+   csModal(`<div class="csico">🎉</div><h3>Hazırsın!</h3><div class="cscode" style="font-size:28px">@${esc(u)}</div><p class="cstx">${mode==="new"?"Yeni hesabın açıldı ve ilerlemen taşındı.":"Giriş yapıldı, ilerlemen eşitlendi."} Diğer cihazlarında da bu kullanıcı adı ve şifreyle giriş yap.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Devam et</button>`)}
+  catch(e){btn.disabled=false;btn.textContent=t;msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
+function csForgot(){const m=document.createElement("div");m.className="modal csm";m.style.zIndex=10001;m.innerHTML=`<div class="mbox"><div class="csico">🤔</div><h3>Şifreni mi unuttun?</h3><p class="cstx" style="text-align:left">Şifreler gizli tutulur, uygulama şifreni gösteremez. Şöyle yap:</p>
+ <ol class="fpol"><li><b>Öğretmenine</b> kullanıcı adını söyle.</li><li>Öğretmenin yönetim panelinden sana <b>yeni bir şifre</b> verir.</li><li>Yeni şifrenle buradan giriş yap. İlerlemen <b>silinmez</b>.</li></ol>
+ <p class="cstx" style="font-size:12.5px">💡 Hesabının açık olduğu cihazlarda şifre sorulmaz; şifre yalnızca yeni bir cihazda giriş yaparken gerekir.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Anladım</button></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
 async function csNow(manual){if(!S||!S.sync||!S.sync.id)return false;if(csBusy){if(manual)toast("⏳ Eşitleme sürüyor…");return false}
  if(!navigator.onLine){csSet("off");if(manual)toast("📶 İnternet yok. Bağlanınca kendiliğinden eşitlenecek.",2800);return false}
  if(csBlocked()&&!manual){csSoon(8000);return false}
@@ -2125,7 +2168,7 @@ function csCreate(){const m=csModal(`<div class="csico">☁️</div><h3>Hesap ol
 function csJoin(newProfile){const m=csModal(`<div class="csico">🔑</div><h3>Giriş yap</h3><p class="cstx">Kullanıcı adını ve şifreni yaz.</p>
  ${csUserIn(false)}${csPinIn("cp1","Şifre (4 rakam)")}
  ${!newProfile&&learnedCount()+S.xp>0?`<p class="cstx" style="font-size:12.5px;margin-top:10px">ℹ️ Bu cihazdaki ilerlemen kaybolmaz, ikisi birleştirilir.</p>`:""}
- <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Giriş yap</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
+ <p class="csmsg" id="csm"></p><button class="next" style="width:100%" id="csgo">Giriş yap</button><button class="lklink" onclick="csForgot()">🤔 Şifremi unuttum</button><button class="tool csx" onclick="this.closest('.modal').remove()">Vazgeç</button>`);
  m.querySelector("#csgo").onclick=async()=>{const u=$("#cun").value,pin=$("#cp1").value,msg=$("#csm");if(u.length<3){msg.textContent="Kullanıcı adını yaz.";return}if(!/^\d{4}$/.test(pin)){msg.textContent="Şifre 4 rakam olmalı.";return}
   if(!navigator.onLine){msg.textContent="İnternet bağlantısı gerekli.";return}const btn=$("#csgo");btn.disabled=true;btn.textContent="Giriş yapılıyor…";
   try{const id=await csHash(u,pin);const rem=await fsGet(id);
@@ -2133,7 +2176,7 @@ function csJoin(newProfile){const m=csModal(`<div class="csico">🔑</div><h3>Gi
    if(newProfile){const ex=P.list.find(p=>{const st=readProf(p.id);return st.sync&&st.sync.id===id});if(ex){m.remove();selectProfile(ex.id);return}
     const r=rem.data.s;let nm=r.name||u;if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===nm.toLocaleLowerCase("tr")))nm=nm+" 2";
     const pid="p"+Date.now();P.list.push({id:pid,name:nm,av:rem.data.av||"🦊"});P.active=pid;savePP();S=Object.assign(defState(),r);S.name=nm;S.sync={id,u,at:0,linked:1,base:csBase(r)};csApplying=true;save();csApplying=false;rollDay()}
-   else{S.sync={id,u,at:0,linked:1,base:{}};csApplying=true;save();csApplying=false}
+   else{S.sync={id,u,at:0,linked:1,base:{}};delete S.lock;csApplying=true;save();csApplying=false}
    const ok=await csNow();m.remove();SFX.win();confetti(60);toast(ok?"☁️ Giriş yapıldı! İlerlemen eşitlendi.":"☁️ Giriş yapıldı. Eşitleme birazdan tamamlanacak.",3000);go(newProfile?"home":route[0])}
   catch(e){console.warn(e);btn.disabled=false;btn.textContent="Giriş yap";msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
 async function csUnlink(){if(!await askConfirm({icon:"🚪",title:"Bu cihazda oturum kapatılsın mı?",text:"Bu cihazdaki ilerleme yerinde kalır ama artık diğer cihazlarla eşitlenmez. İstediğin zaman kullanıcı adın ve şifrenle yeniden giriş yapabilirsin.",yes:"Oturumu kapat"}))return;clearTimeout(csTimer);delete S.sync;save();csStat="idle";render()}
