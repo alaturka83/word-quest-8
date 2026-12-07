@@ -276,6 +276,48 @@ body{font-size:14px}
 @media(max-width:1199px){.wunits{grid-template-columns:repeat(5,minmax(0,1fr))}.wgrid{grid-template-columns:minmax(0,1fr)}.wgrid aside{display:grid;grid-template-columns:1fr 1fr}.wgrid main{order:-1}}
 @media(max-width:767px){.sgrid{grid-template-columns:minmax(0,1fr);gap:0}.wgrid aside{grid-template-columns:minmax(0,1fr)}.wadd{display:none}.wfab{display:inline-flex}
  .wrows{max-height:calc(100dvh - 330px);min-height:240px}.wlist{padding:12px}.wunits{gap:4px}.wunits button{padding:6px 2px}.wunits span{display:none}.wst{padding:10px 12px}.wst .btn{padding:8px 10px}}
+
+.slc{background:#fff;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.lhd{padding:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);background:#fcfcfe}
+.lr1{display:flex;gap:8px;align-items:center}
+.lsrch{flex:1;position:relative;min-width:0}.lsrch:before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.55}
+.lsrch input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 33px;font-size:14px;outline:none;background:#fff;-webkit-appearance:none}.lsrch input:focus{border-color:var(--p2);box-shadow:0 0 0 3px var(--pl)}
+.lsort{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 4px 0 10px;font-size:12.5px;color:var(--mut);font-weight:600}
+.lsort select{border:0;background:none;padding:9px 4px;font-weight:650;font-size:13.5px;color:var(--ink);outline:none}
+.segc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:var(--line2);border-radius:11px;padding:3px}
+.segc button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2);min-width:0}
+.segc button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.segc button i{width:8px;height:8px;border-radius:50%;flex:none}
+.segc button b{font-size:11.5px;background:rgba(0,0,0,.06);border-radius:99px;padding:0 7px}
+.segc button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.segc button.on b{background:var(--pl);color:var(--p)}
+.lwarn{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lwarn:empty{display:none}.lwl{font-size:12px;font-weight:700;color:var(--mut);margin-right:2px}
+.lwarn button{font-size:12.5px;font-weight:600;border:1px dashed #e5c07b;background:#fffbeb;color:#92400e;border-radius:99px;padding:4px 10px}.lwarn button b{margin-left:2px}
+.lwarn button.on{background:#92400e;border-color:#92400e;color:#fff;border-style:solid}
+.slc .tbl,.slc .rows{border:0;border-radius:0}
+.lft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);background:#fcfcfe}
+.lleg{display:flex;align-items:center;gap:5px}.lleg i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}
+.selb.on{background:var(--p);color:#fff;border-color:var(--p)}
+.dhero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#f5f3ff,#fdf4ff);border:1px solid #ece6ff;border-radius:16px;padding:14px;margin-bottom:12px}
+.dhero .avt{width:62px;height:62px;font-size:38px;border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(80,40,160,.12)}.dhero .avt i{width:15px;height:15px;border-width:3px}
+.dhero .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}.dhero .t b{font-size:19px;font-weight:750;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dhero .t small{color:var(--mut);font-size:12.5px}
+.dact{display:flex;flex-direction:column;gap:6px}
+.kst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kst>div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kst i{font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none}
+.kst span{min-width:0}.kst b{display:block;font-size:18px;font-weight:750}.kst small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring.sm{width:38px;height:38px}.ring.sm b{width:29px;height:29px;font-size:9.5px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:5px}.tabs button span{font-size:14px}.tabs button em{font-style:normal;font-size:10.5px;background:var(--line2);border-radius:99px;padding:0 6px;color:var(--ink2)}.tabs button.on em{background:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wkbig{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.wkbig b{font-size:28px;font-weight:800;letter-spacing:-.02em}.wkbig span{font-size:12.5px;color:var(--mut)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:54px}.spark div{flex:1;height:100%;display:flex;align-items:flex-end}.spark i{display:block;width:100%;border-radius:3px;background:#c4b5fd}.spark i.t{background:var(--p)}.spark i.z{background:var(--line2)}
+.sparkl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:4px}
+.cu{display:flex;align-items:center;gap:10px}.cun{width:38px;height:38px;border-radius:11px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}.cu>div{flex:1;min-width:0}.cu b{display:block;font-size:15px}.cu small{color:var(--mut);font-size:12px}.cu em{font-style:normal;font-weight:800;font-size:18px}
+.dnote{font-size:12.5px;font-weight:650;color:var(--r);margin:0 0 6px}.dnote.ok{color:var(--g)}
+.inl{display:flex;flex-direction:column}.inl div{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13.5px;line-height:1.45}.inl div:last-child{border-bottom:0}.inl span{font-size:16px;flex:none}.inl p{margin:0}
+.li .ring{width:40px;height:40px}.li .ring b{width:31px;height:31px;font-size:10px}
+@media(max-width:767px){.lhd{padding:10px}.lsort{max-width:128px;padding:0 2px 0 4px}.lsort select{max-width:120px;font-size:13px}.lsort span,.lbt{display:none}.segc button{flex-direction:column;gap:1px;padding:6px 2px;font-size:11.5px}.segc button i{display:none}.lleg{display:none}
+ .ph{display:flex;margin-bottom:10px}.ph h2{font-size:19px}.ph .sub{font-size:12px;margin-top:1px}.ph .acts{display:none}
+ .dgrid{grid-template-columns:minmax(0,1fr)}.dhero{padding:12px;gap:12px}.dhero .avt{width:54px;height:54px;font-size:32px}.dact{flex-direction:row}.kst{gap:6px}.kst>div{padding:8px 10px;gap:8px}.kst i{width:34px;height:34px}.kst b{font-size:16px}
+ .tabs button{flex-direction:column;gap:0;font-size:11px;padding:6px 2px}.tabs button em{position:absolute;margin:-26px 0 0 26px;background:var(--r);color:#fff}.tabs button{position:relative}}
 @media(min-width:768px){.abar,.bnav{display:none!important}}
 </style>
 </head>
@@ -487,7 +529,7 @@ function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.v
   ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">İçerik ve yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
   <div class="sidefoot"><div class="me"><span>👤</span><div><b>${esc(em)}</b><small>Yönetici</small></div></div></div></aside>
  <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd">${ago(ST.at)} güncellendi</span><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
- <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>${o.t}</b><small>${o.ms||ago(ST.at)+" güncellendi"}</small></div>${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
+ <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>Word Quest 8</b><small>Yönetim Paneli</small></div>${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
  <div class="page"><div class="ph"><div><h2>${o.t}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:""}</div><span class="sp"></span><div class="acts">${o.act||""}</div></div>${o.body}</div></div></div>
  <nav class="bnav">${NAV.map(([k,i,t,s])=>`<button class="${v===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${s}${k==="stu"&&n?`<em>${n}</em>`:""}</button>`).join("")}</nav>`}
 function gSearch(v){ST.q=v;if(ST.view!=="stu"){go("stu");const g=$("#gq");if(g){g.focus();g.setSelectionRange(v.length,v.length)}}else{const q=$("#q");if(q)q.value=v;fillStu()}}
@@ -522,19 +564,27 @@ function viewDash(){const L=ST.list,t=today(),N=L.length;
  <p class="note">Veriler öğrencilerin son eşitlemesine göredir. Bir kutuya dokunarak ilgili öğrenci listesini açabilirsin.</p>`;
  if(MOB()){const tp=document.createElement("div");tp.innerHTML=body;const C={};tp.querySelectorAll("[data-k]").forEach(c=>C[c.dataset.k]=c.outerHTML);
   const SEG=[["al","⚠️","Dikkat",AL.reduce((a,o)=>a+o.n,0)],["act","📈","Aktivite"],["top","🏆","Sıralama"],["uni","📚","Üniteler"],["hard","❗","Kelimeler"]];if(!C[ST.dt])ST.dt="al";
-  shell({t:"Genel Bakış",ms:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}),body:tp.querySelector(".kpis").outerHTML+`<div class="seg">${SEG.map(([k,i,t,n])=>`<button class="${ST.dt===k?"on":""}" onclick="ST.dt='${k}';render()"><span>${i}${n?`<em>${n}</em>`:""}</span>${t}</button>`).join("")}</div>${C[ST.dt]}`});return}
+  shell({t:"Genel Bakış",sub:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}),body:tp.querySelector(".kpis").outerHTML+`<div class="seg">${SEG.map(([k,i,t,n])=>`<button class="${ST.dt===k?"on":""}" onclick="ST.dt='${k}';render()"><span>${i}${n?`<em>${n}</em>`:""}</span>${t}</button>`).join("")}</div>${C[ST.dt]}`});return}
  shell({t:"Genel Bakış",sub:new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),body,act:`<button class="btn g" onclick="excel()">📊 Excel raporu</button>`})}
 /* ---------- öğrenciler ---------- */
-function viewStu(){shell({t:"Öğrenciler",sub:`${ST.list.length} kayıtlı öğrenci · satıra dokunarak ayrıntıları aç`,ms:`${ST.list.length} öğrenci · ${ago(ST.at)}`,
- act:`<button class="btn ghost selb" onclick="selMode()">☑️ Seç</button><button class="btn g" onclick="excel()">📊 Excel</button>`,
- body:`<div class="tools"><input class="search" id="q" type="search" placeholder="🔍 Ad ya da kullanıcı adı" value="${esc(ST.q)}" oninput="ST.q=this.value;fillStu()" enterkeyhint="search">
- <select class="sortsel" id="ss" onchange="ST.sort=this.value;ST.dir=this.value==='n'?1:-1;fillStu()" aria-label="Sırala">${SORTS.map(([k,t])=>`<option value="${k}">↕ ${t}</option>`).join("")}</select><button class="btn ghost selb" onclick="selMode()" aria-label="Seç">☑️</button><div class="fchips" id="fc"></div></div><div class="tbl"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div><div class="rows" id="rw"></div>
- <div class="selbar" id="sb"></div><p class="note">🟢 son 24 saat · 🟡 son 7 gün · 🔴 7 günden uzun süredir çalışmadı</p>`});
- if(innerWidth>=768)document.querySelector(".tools .search").style.display="none",document.querySelector(".tools .selb").style.display="none";else document.querySelector(".ph .selb")&&0;fillStu()}
+function viewStu(){shell({t:"Öğrenciler",sub:`${ST.list.length} kayıtlı öğrenci · ayrıntı için öğrenciye dokun`,
+ act:`<button class="btn g" onclick="excel()">📊 Excel'e aktar</button>`,
+ body:`<div class="slc"><div class="lhd">
+  <div class="lr1"><div class="lsrch"><input id="q" type="search" placeholder="Ad ya da kullanıcı adı ara" value="${esc(ST.q)}" oninput="ST.q=this.value;fillStu()" enterkeyhint="search"></div>
+  <label class="lsort"><span>Sırala</span><select id="ss" onchange="ST.sort=this.value;ST.dir=this.value==='n'?1:-1;fillStu()">${SORTS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></label>
+  <button class="btn ghost selb" onclick="selMode()" title="Birden çok öğrenci seç">☑️<span class="lbt"> Seç</span></button></div>
+  <div class="segc" id="fc"></div><div class="lwarn" id="fx"></div></div>
+ <div class="tbl"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div><div class="rows" id="rw"></div>
+ <div class="lft" id="lft"></div></div>
+ <div class="selbar" id="sb"></div>`});fillStu()}
 function sortBy(k){if(ST.sort===k)ST.dir*=-1;else{ST.sort=k;ST.dir=k==="n"?1:-1}fillStu()}
 function fillStu(){const q=ST.q.trim().toLocaleLowerCase("tr");const base=ST.list.filter(x=>!q||x.u.includes(q.replace(/\s+/g,"_"))||(x.s.n||"").toLocaleLowerCase("tr").includes(q));
  const f=FLT.find(z=>z[0]===ST.flt)||FLT[0];const L=base.filter(f[2]).sort((a,b)=>{const va=sval(a,ST.sort),vb=sval(b,ST.sort);return (va>vb?1:va<vb?-1:0)*ST.dir});ST.vis=L.map(x=>x.u);
- $("#fc").innerHTML=FLT.map(([k,t,fn,always])=>{const c=base.filter(fn).length;return always||c||ST.flt===k?`<button class="fchip ${ST.flt===k?"on":""}" onclick="ST.flt='${k}';fillStu()">${t}<b>${c}</b></button>`:""}).join("");
+ const SL={all:["Tümü",""],d1:["Bugün","g"],d7:["Bu hafta","y"],idle:["7+ gün yok","r"]},WL={drop:["📉","Bu hafta düşenler"],zero:["🆕","Hiç çalışmayan"],behind:["📚","Ünitede geride"]};
+ $("#fc").innerHTML=FLT.filter(z=>z[3]).map(([k,t,fn])=>`<button class="${ST.flt===k?"on":""}" onclick="ST.flt='${k}';fillStu()">${SL[k][1]?`<i class="d${SL[k][1]}"></i>`:""}<span>${SL[k][0]}</span><b>${base.filter(fn).length}</b></button>`).join("");
+ const wx=FLT.filter(z=>!z[3]).map(([k,t,fn])=>({k,c:base.filter(fn).length})).filter(o=>o.c||ST.flt===o.k);
+ $("#fx").innerHTML=wx.length?`<span class="lwl">Dikkat:</span>${wx.map(o=>`<button class="${ST.flt===o.k?"on":""}" onclick="ST.flt=ST.flt==='${o.k}'?'all':'${o.k}';fillStu()">${WL[o.k][0]} ${WL[o.k][1]} <b>${o.c}</b>${ST.flt===o.k?" ✕":""}</button>`).join("")}`:"";
+ const lf=$("#lft");if(lf)lf.innerHTML=`<span>${L.length===ST.list.length?`${L.length} öğrenci`:`${L.length} / ${ST.list.length} öğrenci gösteriliyor`}</span><span class="lleg"><i class="dg"></i>24 saat <i class="dy"></i>7 gün <i class="dr"></i>7+ gün</span>`;
  const ss=$("#ss");if(ss)ss.value=ST.sort;
  const SEL=ST.sel,ck=x=>SEL?`<span class="ck ${SEL.has(x.u)?"on":""}">${SEL.has(x.u)?"✓":""}</span>`:"",clk=x=>SEL?`selTog('${x.u}')`:`openStu('${x.u}')`,cur=ST.dr&&ST.dr.k==="stu"?ST.dr.u:"";
  const COLS=[["n","Öğrenci"],["last","Son çalışma","c"],["wk","Bu hafta","c"],["xp","Toplam XP","c"],["lv","Seviye","c"],["sk","Seri","c"],["le","Öğrenilen kelime"],["ex","Deneme","c"]];
@@ -581,24 +631,35 @@ function insights(x){const s=x.s,o=[],d=daysAgo(x),wk=week(x),wkp=week(x,7),ad=a
  if(s.wr)o.push(["❗",`Yanlışlar listesinde tekrar bekleyen <b>${s.wr} kelime</b> var.`]);
  if(s.ex){const bests=Object.values(s.eb||{}).map(b=>exNet(b[0],b[1]));o.push(["📝",`<b>${s.ex} deneme</b> çözdü${bests.length?`, en iyi neti <b>${fmt(Math.max(...bests))}</b>`:""}.`])}
  else o.push(["📝","Henüz deneme çözmedi."]);return o}
-function stuDetail(x,tab){const s=x.s,u=x.u,wk=week(x);
- const TABS=[["ozet","Özet"],["cal","Çalışma"],["uni","Üniteler"],["kel","Kelimeler"],["den","Denemeler"]];
+function spark(x,n){const t=today(),h=x.s.h||{},d=[...Array(n)].map((_,i)=>t-n+1+i),v=d.map(k=>h[k]||0),mx=Math.max(1,...v);
+ return `<div class="spark">${d.map((k,i)=>`<div title="${new Date(k*DAY).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}: ${v[i]} XP"><i class="${k===t?"t":""} ${v[i]?"":"z"}" style="height:${Math.max(6,Math.round(v[i]/mx*100))}%"></i></div>`).join("")}</div><div class="sparkl"><span>${n} gün önce</span><span>bugün</span></div>`}
+function stStatus(x){const d=daysAgo(x);return d<1?["g","🟢 Bugün aktif"]:d<7?["y",`🟡 ${ago(x.upd)} aktifti`]:["r",`🔴 ${Math.floor(d)} gündür girmiyor`]}
+function stuDetail(x,tab){const s=x.s,u=x.u,wk=week(x),wkp=week(x,7),st=stStatus(x),pl=pctL(x);
+ const bests=Object.values(s.eb||{}).map(b=>exNet(b[0],b[1])),best=bests.length?Math.max(...bests):null;
+ const TABS=[["ozet","📋","Özet"],["cal","📅","Çalışma"],["uni","📚","Üniteler"],["kel","🔤","Kelimeler",s.wr],["den","📝","Denemeler",s.ex]];
  let body="";
- if(tab==="ozet")body=`<div class="ins">${insights(x).map(([i,t])=>`<div><span>${i}</span><p style="margin:0">${t}</p></div>`).join("")}</div>
-  <div class="card" style="margin-top:12px"><div class="ch"><h3>Hesap işlemleri</h3></div><div class="row" style="padding-top:0"><span class="ic">🔑</span><div class="tx"><b>Yeni şifre ver</b><small>Şifresini unuttuysa; ilerlemesi korunur</small></div><button class="btn" onclick="resetPin('${u}')">Değiştir</button></div>
-  <div class="row"><span class="ic" style="background:var(--rl)">🗑️</span><div class="tx"><b>Hesabı sil</b><small>Buluttaki kaydı ve kullanıcı adını siler</small></div><button class="btn r" onclick="delStu('${u}')">Sil</button></div></div>`;
+ if(tab==="ozet"){const c=wkp?Math.round((wk-wkp)/wkp*100):null,cu=s.cu||0,cp=cu?((s.u||[])[cu-1]||0):0,low=cu?UNITS.map((U,i)=>({U,i,p:(s.u||[])[i]||0})).slice(0,cu).filter(z=>z.p<50):[];
+  body=`<div class="dgrid"><div class="card"><div class="ch"><h3>Bu hafta</h3><span class="sp"></span>${c===null?"":`<span class="tag ${c>=0?"g":"r"}">${c>=0?"▲":"▼"} %${Math.abs(c)}</span>`}</div>
+   <div class="wkbig"><b style="color:${wk?"var(--g)":"var(--mut)"}">${wk?"+"+num(wk):"0"}</b><span>XP · geçen hafta ${num(wkp)}</span></div>${spark(x,14)}
+   <div class="mstat"><div><b>${actDays(x,7)}/7</b><small>Bu hafta aktif gün</small></div><div><b>${actDays(x,14)}/14</b><small>Son 14 gün</small></div><div><b>${s.sk?"🔥 "+s.sk:"—"}</b><small>Seri</small></div></div></div>
+  <div class="card"><div class="ch"><h3>Okuldaki ünite</h3></div>${cu?`<div class="cu"><span class="cun" style="background:${UNITS[cu-1].c}">${cu}</span><div><b>${UNITS[cu-1].n}</b><small>${UNITS[cu-1].tr}</small></div><em>%${cp}</em></div><div class="pb" style="margin:8px 0 10px"><i style="height:8px"><u style="width:${cp}%;background:${UNITS[cu-1].c}"></u></i></div>
+   ${low.length?`<p class="dnote">⚠️ Geride kaldığı üniteler:</p><div class="chips">${low.map(z=>`<span class="chip" style="flex-direction:row;gap:6px"><b>${z.i+1}. ${z.U.n}</b><small style="color:var(--r);font-weight:700">%${z.p}</small></span>`).join("")}</div>`:`<p class="dnote ok">🎯 İşlenen ünitelerin hepsinde %50'nin üzerinde.</p>`}`:`<div class="empty">Öğrenci okulda hangi ünitede olduğunu henüz seçmemiş.</div>`}</div></div>
+  <div class="card" style="margin-top:12px"><div class="ch"><h3>Durum özeti</h3></div><div class="inl">${insights(x).map(([i,t])=>`<div><span>${i}</span><p>${t}</p></div>`).join("")}</div></div>`}
  else if(tab==="cal")body=`<div class="card"><div class="ch"><h3>Çalışma takvimi</h3><small>son 5 hafta · kutudaki sayı o günün XP'si</small></div>${heatmap(s.h)}
-  <div class="mstat"><div><b style="color:var(--g)">${num(wk)}</b><small>Bu hafta XP</small></div><div><b>${num(week(x,7))}</b><small>Geçen hafta XP</small></div><div><b>${actDays(x,14)}/14</b><small>Aktif gün</small></div></div></div>`;
+  <div class="mstat"><div><b style="color:var(--g)">${num(wk)}</b><small>Bu hafta XP</small></div><div><b>${num(wkp)}</b><small>Geçen hafta XP</small></div><div><b>${actDays(x,14)}/14</b><small>Aktif gün</small></div></div></div>`;
  else if(tab==="uni")body=`<div class="card"><div class="ch"><h3>Ünite ilerlemesi</h3><small>${s.cu?`📍 okulda ${s.cu}. ünite`:"okuldaki ünite seçilmemiş"}</small></div><div class="ubars">${UNITS.map((U,i)=>`<div class="${s.cu===i+1?"cur":""}"><span>${i+1}. ${U.n}${s.cu===i+1?" 📍":""}</span><i><u style="width:${(s.u||[])[i]||0}%;background:${U.c}"></u></i><b>%${(s.u||[])[i]||0}</b></div>`).join("")}</div>
   <p class="note" style="text-align:left">Yüzde, ünitedeki kelimelerin ne kadarının öğrenildiğini gösterir.</p></div>`;
  else if(tab==="kel"){const wl=(s.wl||[]).filter(id=>BYID[id]);body=`<div class="tiles"><div class="tile"><small>Öğrenilen</small><b>${s.le||0}</b></div><div class="tile"><small>Usta seviyesi</small><b>${s.ma||0}</b></div><div class="tile"><small>Tekrar bekleyen</small><b style="color:${s.wr?"var(--r)":"inherit"}">${s.wr||0}</b></div></div>
   <div class="card"><div class="ch"><h3>Zorlandığı kelimeler</h3><small>“Yanlışlarım” listesinden</small></div>${wl.length?`<div class="chips">${wl.map(id=>`<span class="chip"><b>${esc(BYID[id].en)}</b><small>${esc(BYID[id].tr)}</small></span>`).join("")}</div>`:`<div class="empty">🎉 Tekrar bekleyen kelime yok.</div>`}</div>`}
  else{const eb=s.eb||{},rows=[];EXD.groups.forEach(g=>g.exams.forEach(e=>{const b=eb[e.id];if(b)rows.push({g,e,b})}));
-  body=`<div class="card"><div class="ch"><h3>LGS denemeleri</h3><small>${s.ex||0} deneme · en iyi sonuçlar</small></div>${rows.length?`<div class="lst">${rows.map(o=>`<div class="li"><span>${o.g.e||"📘"}</span><div><b>${esc(o.e.t)}</b><small>${esc(o.g.t)} · ${o.b[3]} kez çözdü</small></div><em>${fmt(exNet(o.b[0],o.b[1]))} net<small>${o.b[0]} D · ${o.b[1]} Y / ${o.e.qs.length}</small></em></div>`).join("")}</div>`:`<div class="empty">Henüz deneme çözmemiş.</div>`}</div>`}
- return `<div class="prof"><span class="avt">${s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div class="t"><b>${esc(s.n||u)}</b><small>@${esc(u)}${x.dev?" · "+esc(x.dev):""}<br>Son eşitleme: ${ago(x.upd)}</small></div></div>
- <div class="tiles"><div class="tile"><small>Seviye</small><b>${s.lv||1}</b></div><div class="tile"><small>Toplam XP</small><b>${num(s.xp)}</b></div><div class="tile"><small>Seri</small><b>${s.sk?"🔥 "+s.sk:"—"}</b></div>
- <div class="tile"><small>Öğrenilen kelime</small><b>${s.le||0}<small style="display:inline;font-size:12px"> /${WTOT}</small></b></div><div class="tile"><small>Bu hafta</small><b style="color:${wk?"var(--g)":"inherit"}">${wk?"+"+num(wk):"—"}</b></div><div class="tile"><small>Rozet</small><b>${s.bd||0}</b></div></div>
- <div class="tabs">${TABS.map(([k,t])=>`<button class="${tab===k?"on":""}" onclick="setTab('${k}')">${t}</button>`).join("")}</div>${body}`}
+  body=`<div class="card"><div class="ch"><h3>LGS denemeleri</h3><small>${s.ex||0} deneme · en iyi sonuçlar</small></div>${rows.length?`<div class="lst">${rows.map(o=>{const n=exNet(o.b[0],o.b[1]),pp=Math.max(0,Math.round(n/o.e.qs.length*100));return `<div class="li"><span class="ring" style="--p:${pp};--c:${pcol(pp)}"><b>%${pp}</b></span><div><b>${esc(o.e.t)}</b><small>${esc(o.g.t)} · ${o.b[3]} kez çözdü</small></div><em>${fmt(n)} net<small>${o.b[0]} D · ${o.b[1]} Y / ${o.e.qs.length}</small></em></div>`}).join("")}</div>`:`<div class="empty">Henüz deneme çözmemiş.</div>`}</div>`}
+ return `<div class="dhero"><span class="avt">${s.av||"🦊"}<i class="d${dot(x.upd)}"></i></span><div class="t"><b>${esc(s.n||u)}</b><small>@${esc(u)}${x.dev?" · "+esc(x.dev):""}</small><span class="tag ${st[0]}">${st[1]}</span></div>
+  <div class="dact"><button class="btn ghost sm" onclick="resetPin('${u}')" title="Yeni şifre ver">🔑<span class="lbt"> Şifre ver</span></button><button class="btn r sm" onclick="delStu('${u}')" title="Hesabı sil">🗑️<span class="lbt"> Sil</span></button></div></div>
+ <div class="kst"><div><i style="background:var(--pl)">⭐</i><span><b>${s.lv||1}</b><small>Seviye · ${num(s.xp)} XP</small></span></div>
+  <div><span class="ring sm" style="--p:${pl};--c:#22c55e"><b>%${pl}</b></span><span><b>${s.le||0}</b><small>kelime öğrendi</small></span></div>
+  <div><i style="background:var(--yl)">🔥</i><span><b>${s.sk||0}</b><small>günlük seri</small></span></div>
+  <div><i style="background:var(--bl)">📝</i><span><b>${best===null?"—":fmt(best)}</b><small>${s.ex?`en iyi net · ${s.ex} deneme`:"deneme yok"}</small></span></div></div>
+ <div class="tabs">${TABS.map(([k,i,t,n])=>`<button class="${tab===k?"on":""}" onclick="setTab('${k}')"><span>${i}</span>${t}${n?`<em>${n}</em>`:""}</button>`).join("")}</div>${body}`}
 async function delStu(u){const x=ST.list.find(y=>y.u===u);if(!await confirmBox({icon:"🗑️",danger:1,title:`@${esc(u)} silinsin mi?`,text:"Buluttaki kaydı ve kullanıcı adı silinir. Öğrenci uygulamayı açtığında “Hesabın silindi” uyarısı görür; cihazındaki ilerleme yerinde kalır. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;
  try{await delAcc(x);ST.list=ST.list.filter(y=>y!==x);closeDrawer();render();toast("🗑️ Hesap silindi")}catch(e){toast(e&&e.message==="perm"?"🚫 Yetki yok":"❌ Silinemedi")}}
 /* ---------- denemeler ---------- */

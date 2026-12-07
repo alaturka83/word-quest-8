@@ -1886,7 +1886,7 @@ function renderSettings(){const n=lvlOf(S.xp),[a,b]=lvlRange(n),pct=Math.round((
   ${row("✨","#fef3c7","Açılış ekranı","Uygulama açılırken 3 saniyelik karşılama",`<button class="sw ${localStorage.getItem("wq8_splash")!=="off"?"on":""}" onclick="try{localStorage.getItem('wq8_splash')==='off'?localStorage.removeItem('wq8_splash'):localStorage.setItem('wq8_splash','off')}catch(e){};render()" aria-label="Açılış ekranı"></button>`)}</section>`;
  const danger=`<details class="stcard stdanger o5 t-m"><summary><span>⚠️</span>Tehlikeli işlemler<i>▾</i></summary>
   ${row("↺","#fee2e2","İlerlemeyi sıfırla",`${esc(S.name)} sıfırdan başlar`,`<button class="stbtn r" onclick="askConfirm({icon:'↺',danger:1,title:'İlerleme sıfırlansın mı?',text:'Bu oyuncunun XP, rozet ve kelime ilerlemesi silinir. Geri alınamaz.',yes:'Sıfırla'}).then(ok=>{if(ok){const n=S.name;S=defState();S.name=n;save();go('home')}})">Sıfırla</button>`)}
-  ${row("🗑️","#fee2e2","Bu oyuncuyu sil","Profil ve ilerlemesi tamamen silinir",`<button class="stbtn r" onclick="deleteProfile()">Sil</button>`)}</details>`;
+  ${row("🗑️","#fee2e2","Hesabımı sil",S.sync?`@${esc(S.sync.u)} hesabı ve tüm ilerlemen kalıcı olarak silinir`:"Bu oyuncu ve tüm ilerlemesi silinir",`<button class="stbtn r" onclick="deleteAccount()">Sil</button>`)}</details>`;
  const tabs=[["l","🎯","Öğrenme"],["s","🔊","Ses"],["b","☁️","Bulut"],["m","⚙️","Diğer"]];
  const nav=`<nav class="sttabs">${tabs.map(([k,i,t])=>`<button class="${stTab===k?"on":""}" onclick="stTab='${k}';render()"><span>${i}</span>${t}</button>`).join("")}</nav>`;
  app.innerHTML=topBar("Ayarlar")+`<div class="stwrap tab-${stTab}">${prof}${nav}<div class="stcols"><div class="stcol">${learn}${teacher}</div><div class="stcol">${sound}</div><div class="stcol st3">${backup}${danger}</div></div><p class="note">Word Quest 8 · ${W.length} kelime · 10 ünite</p></div>`}
@@ -2090,7 +2090,7 @@ function csSet(st){csStat=st;const el=document.getElementById("csst");if(el)el.o
 function csSoon(ms){clearTimeout(csTimer);csTimer=setTimeout(()=>csNow(),ms||15000)}
 function csBlocked(){return ["game","exam"].includes(route&&route[0])}
 async function csGone(){const u=S.sync.u;let nm=null;try{nm=await fsGet(u,"names")}catch(e){csSet("err");return}
- clearTimeout(csTimer);delete S.sync;S.lock={k:nm?"pin":"gone",u};save();csStat="idle";SFX.bad();csLock()}
+ clearTimeout(csTimer);if(!nm){const st=S.set,n=S.name;S=defState();S.name=n;if(st)S.set=st}delete S.sync;S.lock={k:nm?"pin":"gone",u};save();csStat="idle";SFX.bad();csLock()}
 async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:"?currentDocument.exists=false",b:JSON.stringify({fields:{t:{integerValue:String(Date.now())}}})});
  if(r.status===409||r.status===400)return "taken";if(!r.ok)throw new Error("net");
  const id=await csHash(u,a);S.sync={id,u,at:0,linked:0,base:{}};csApplying=true;save();csApplying=false;
@@ -2101,7 +2101,7 @@ function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").
  const m=document.createElement("div");m.className="modal csm cslock";
  const head=L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
   :`<div class="lkh y"><div class="lki">🔑</div><h3>Şifren değiştirildi</h3><p><b>@${esc(old)}</b> hesabının şifresi öğretmenin tarafından yenilendi.</p></div>`;
- const info=L.k==="gone"?`<div class="lkinfo">💾 Bu cihazdaki ilerlemen (XP, kelimeler, rozetler) <b>kaybolmadı</b>. Devam etmek için yeni bir kullanıcı adı belirle; ilerlemen yeni hesabına taşınır.</div>`
+ const info=L.k==="gone"?`<div class="lkinfo">Bu hesaba ait ilerleme silindi. Devam etmek için yeni bir kullanıcı adı ve şifre belirle; <b>sıfırdan</b> başlayacaksın.</div>`
   :`<div class="lkinfo">Yeni şifreni öğretmeninden öğren ve aşağıya yaz. İlerlemen yerinde duruyor.</div>`;
  const fNew=`<label class="lkl">Yeni kullanıcı adın</label>${csUserIn(true)}<label class="lkl">4 haneli şifren</label><div class="lkpins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div><p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Hesabı oluştur ve devam et</button><button class="lklink" id="lksw">Başka bir hesabım var · <b>Giriş yap</b></button>`;
  const fIn=`<label class="lkl">Kullanıcı adın</label>${csUserIn(false)}<label class="lkl">Şifren</label>${csPinIn("cp1","4 haneli şifre")}<p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Giriş yap ve devam et</button><button class="lklink" id="lkfp">🤔 Şifremi bilmiyorum</button>${L.k==="gone"?`<button class="lklink" id="lksw">‹ Yeni hesap oluştur</button>`:""}`;
@@ -2118,7 +2118,7 @@ function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").
    else{const id=await csHash(u,a);const rem=await fsGet(id);if(!rem||!rem.data||!rem.data.s){const nm=await fsGet(u,"names");btn.disabled=false;btn.textContent=t;msg.textContent=nm?"Şifre hatalı.":"Böyle bir kullanıcı adı yok.";return}
     S.sync={id,u,at:0,linked:1,base:{}};csApplying=true;save();csApplying=false;await csNow()}
    delete S.lock;csRename(u);csApplying=true;save();csApplying=false;m.remove();SFX.win();confetti(60);render();
-   csModal(`<div class="csico">🎉</div><h3>Hazırsın!</h3><div class="cscode" style="font-size:28px">@${esc(u)}</div><p class="cstx">${mode==="new"?"Yeni hesabın açıldı ve ilerlemen taşındı.":"Giriş yapıldı, ilerlemen eşitlendi."} Diğer cihazlarında da bu kullanıcı adı ve şifreyle giriş yap.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Devam et</button>`)}
+   csModal(`<div class="csico">🎉</div><h3>Hazırsın!</h3><div class="cscode" style="font-size:28px">@${esc(u)}</div><p class="cstx">${mode==="new"?"Yeni hesabın açıldı. Bol şans!":"Giriş yapıldı, ilerlemen yüklendi."} Diğer cihazlarında da bu kullanıcı adı ve şifreyle giriş yap.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Devam et</button>`)}
   catch(e){btn.disabled=false;btn.textContent=t;msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
 function csForgot(){const m=document.createElement("div");m.className="modal csm";m.style.zIndex=10001;m.innerHTML=`<div class="mbox"><div class="csico">🤔</div><h3>Şifreni mi unuttun?</h3><p class="cstx" style="text-align:left">Şifreler gizli tutulur, uygulama şifreni gösteremez. Şöyle yap:</p>
  <ol class="fpol"><li><b>Öğretmenine</b> kullanıcı adını söyle.</li><li>Öğretmenin yönetim panelinden sana <b>yeni bir şifre</b> verir.</li><li>Yeni şifrenle buradan giriş yap. İlerlemen <b>silinmez</b>.</li></ol>
@@ -2176,14 +2176,20 @@ function csJoin(newProfile){const m=csModal(`<div class="csico">🔑</div><h3>Gi
    else{S.sync={id,u,at:0,linked:1,base:{}};delete S.lock;csApplying=true;save();csApplying=false}
    const ok=await csNow();m.remove();SFX.win();confetti(60);toast(ok?"☁️ Giriş yapıldı! İlerlemen eşitlendi.":"☁️ Giriş yapıldı. Eşitleme birazdan tamamlanacak.",3000);go(newProfile?"home":route[0])}
   catch(e){console.warn(e);btn.disabled=false;btn.textContent="Giriş yap";msg.textContent="Bağlanılamadı. İnternetini kontrol edip tekrar dene."}}}
+function dropLocal(){const p=curProf();clearTimeout(csTimer);try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
+async function csSignOut(){const u=S.sync.u;if(!await askConfirm({icon:"🚪",title:"Çıkış yapılsın mı?",text:`İlerlemen bulutta saklı kalır. Tekrar girmek için <b>@${esc(u)}</b> kullanıcı adın ve şifren gerekir.`,yes:"Çıkış yap"}))return;
+ if(!navigator.onLine){toast("📶 Çıkmadan önce ilerlemenin kaydedilmesi gerekiyor. İnternete bağlan.",3200);return}toast("☁️ İlerlemen kaydediliyor…",1500);const ok=await csNow();if(!ok){toast("⚠️ İlerleme kaydedilemedi, biraz sonra tekrar dene.",3200);return}dropLocal();toast("👋 Çıkış yapıldı",2000)}
+async function deleteAccount(){const on=S.sync&&S.sync.u;if(!await askConfirm({icon:"🗑️",danger:1,title:on?"Hesabın silinsin mi?":`${esc(S.name)} silinsin mi?`,text:on?`<b>@${esc(S.sync.u)}</b> hesabın, buluttaki ve bu cihazdaki <b>tüm ilerlemen</b> kalıcı olarak silinir. Bu işlem geri alınamaz.`:"Bu oyuncu ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;
+ if(on){if(!navigator.onLine){toast("📶 Hesabı silmek için internet gerekli.",3000);return}try{clearTimeout(csTimer);const r=await fsCall(S.sync.id,{m:"DELETE"});if(!r.ok&&r.status!==404)throw new Error(r.status)}catch(e){toast("⚠️ Hesap şu an silinemedi. Öğretmenine haber verebilirsin.",3600);return}}
+ dropLocal();toast("🗑️ Hesap silindi",2200)}
 async function csUnlink(){if(!await askConfirm({icon:"🚪",title:"Bu cihazda oturum kapatılsın mı?",text:"Bu cihazdaki ilerleme yerinde kalır ama artık diğer cihazlarla eşitlenmez. İstediğin zaman kullanıcı adın ve şifrenle yeniden giriş yapabilirsin.",yes:"Oturumu kapat"}))return;clearTimeout(csTimer);delete S.sync;save();csStat="idle";render()}
 function csCard(){const on=S.sync&&S.sync.id&&S.sync.u;
  if(!on)return `<section class="stcard o3 t-b cscard"><h3><span>☁️</span>Bulut Hesabı</h3><p class="stnote">Tabletinden ve telefonundan <b>aynı ilerlemeyle</b> devam et. Kendine bir kullanıcı adı belirle; kelimeler, XP, seri, rozetler ve deneme sonuçların kendiliğinden eşitlensin.</p>
-  <div class="sttiles"><button class="sttile p" onclick="csCreate()"><span>✨</span><b>Hesap oluştur</b><small>Kullanıcı adını belirle</small></button><button class="sttile b" onclick="csJoin(false)"><span>🔑</span><b>Giriş yap</b><small>Hesabım zaten var</small></button></div></section>`;
+  <div class="sttiles"><button class="sttile p" onclick="csCreate()" style="grid-column:1/-1"><span>✨</span><b>Bulut hesabı oluştur</b><small>Bu oyuncu şu an yalnızca bu cihazda kayıtlı</small></button></div></section>`;
  return `<section class="stcard o3 t-b cscard on"><h3><span>☁️</span>Bulut Hesabı <em class="cson">Açık</em></h3>
   <div class="csbox"><div><small>Kullanıcı adın</small><b class="cscodesm">@${esc(S.sync.u)}</b></div>${csStatHTML()}</div>
   ${S.sync.other?`<p class="stnote" style="margin-top:-2px">🔗 Diğer cihaz: <b>${esc(S.sync.other)}</b></p>`:""}
-  <div class="sttiles"><button class="sttile g" onclick="csNow(true)"><span>🔄</span><b>Şimdi eşitle</b><small>Normalde kendiliğinden olur</small></button><button class="sttile r" onclick="csUnlink()"><span>🚪</span><b>Oturumu kapat</b><small>Bu cihazda eşitlemeyi durdur</small></button></div></section>`}
+  <div class="sttiles"><button class="sttile g" onclick="csNow(true)"><span>🔄</span><b>Şimdi eşitle</b><small>Normalde kendiliğinden olur</small></button><button class="sttile r" onclick="csSignOut()"><span>🚪</span><b>Çıkış yap</b><small>Bu cihazdan çık · ilerlemen bulutta kalır</small></button></div></section>`}
 
 function backup(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`wordquest-${(S.name||"oyuncu").replace(/[^\wçğıöşüÇĞİÖŞÜ-]/g,"")}-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d.xp!=="number")throw 0;S=Object.assign(defState(),d);if(S.name){curProf().name=S.name;savePP()}save();toast("✅ Yedek yüklendi");go("home")}catch(e){toast("❌ Dosya okunamadı")}};r.readAsText(f)}
