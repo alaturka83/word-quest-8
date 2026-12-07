@@ -318,6 +318,20 @@ body{font-size:14px}
  .ph{display:flex;margin-bottom:10px}.ph h2{font-size:19px}.ph .sub{font-size:12px;margin-top:1px}.ph .acts{display:none}
  .dgrid{grid-template-columns:minmax(0,1fr)}.dhero{padding:12px;gap:12px}.dhero .avt{width:54px;height:54px;font-size:32px}.dact{flex-direction:row}.kst{gap:6px}.kst>div{padding:8px 10px;gap:8px}.kst i{width:34px;height:34px}.kst b{font-size:16px}
  .tabs button{flex-direction:column;gap:0;font-size:11px;padding:6px 2px}.tabs button em{position:absolute;margin:-26px 0 0 26px;background:var(--r);color:#fff}.tabs button{position:relative}}
+
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:middle;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:lv 2s infinite}
+@keyframes lv{70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.ahead{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px;margin-bottom:16px}
+.ahead .av{width:42px;height:42px;border-radius:50%;background:var(--pl);display:grid;place-items:center;font-size:20px;flex:none}.ahead>div{flex:1;min-width:0}
+.ahead b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ahead small{color:var(--mut);font-size:12px}
+.ah4{margin:0 0 8px 2px;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:18px}
+.atile{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-width:0;transition:border-color .15s,box-shadow .15s}
+.atile:hover:not(:disabled){border-color:var(--p2);box-shadow:0 0 0 3px var(--pl)}.atile:disabled{opacity:.6;cursor:default}
+.atile .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin-bottom:6px;position:relative}
+.atile .ic em{position:absolute;top:-5px;right:-7px;font-style:normal;background:var(--r);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 5px;min-width:17px;text-align:center}
+.atile b{font-size:13.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atile small{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:767px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.atile{padding:10px 8px;align-items:center;text-align:center}.atile .ic{margin-bottom:4px;width:36px;height:36px}.atile b{font-size:12px;white-space:normal;line-height:1.2}.atile small{font-size:10.5px}.ahead{margin-bottom:12px}}
 @media(min-width:768px){.abar,.bnav{display:none!important}}
 </style>
 </head>
@@ -386,7 +400,24 @@ async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?p
  const us=new Set(out.map(x=>x.u));ST.list=out;ST.orph=orph;ST.onames=nm.filter(n=>!us.has(n));ST.at=Date.now()}
 async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.querySelectorAll(".rf");b.forEach(x=>x.classList.add("spinning"));
  try{await loadList();ST.err="";if(!silent)toast("🔄 Güncellendi",1400)}catch(e){if(!silent)toast(e.message==="net"?"📶 Bağlanılamadı":"❌ Yenilenemedi");if(e.message==="login"){logout();return}}finally{ST.busy=false}render()}
-addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list&&Date.now()-ST.at>180000)refresh(true)});
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list){if(Date.now()-ST.at>180000)refresh(true);else livePoll()}});
+let liveBusy=false;
+async function livePoll(){if(liveBusy||ST.busy||!ST.list||!sess()||document.visibilityState!=="visible"||!navigator.onLine)return;liveBusy=true;
+ try{const max=ST.list.reduce((a,x)=>Math.max(a,x.upd||0),0),t=await token();if(!t)return;
+  const r=await fetch(FS.replace(/\/$/,"")+":runQuery",{method:"POST",cache:"no-store",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"sync"}],where:{fieldFilter:{field:{fieldPath:"upd"},op:"GREATER_THAN",value:{integerValue:String(max)}}},select:{fields:["u","sum","upd","dev"].map(f=>({fieldPath:f}))},limit:300}})});
+  if(!r.ok)return;const j=await r.json();const news=[];let ch=0;
+  (j||[]).forEach(o=>{const d=o.document;if(!d)return;const f=d.fields||{};if(!f.u)return;let sm={};try{sm=JSON.parse(f.sum.stringValue)}catch(e){}
+   const id=d.name.split("/").pop(),rec={id,u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s:sm};
+   const k=ST.list.findIndex(x=>x.id===id||x.u===rec.u);if(k<0){ST.list.push(rec);news.push(rec.u)}else ST.list[k]=rec;ch++});
+  ST.at=Date.now();
+  if(ch){if(news.length)toast(news.length>1?`🆕 ${news.length} yeni öğrenci katıldı`:`🆕 @${esc(news[0])} katıldı`,3000);liveRender()}else liveStamp()}
+ catch(e){}finally{liveBusy=false}}
+function liveStamp(){document.querySelectorAll(".upd").forEach(e=>e.innerHTML=`<i class="live"></i>Canlı · ${ago(ST.at)}`)}
+function liveRender(){const a=document.activeElement;const typing=a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT");
+ if(document.querySelector(".modal"))return liveStamp();
+ if(ST.view==="stu"&&$("#tb")){fillStu();document.querySelectorAll(".nav em,.bnav em").forEach(e=>e.textContent=ST.list.length);liveStamp()}else if(!typing){const y=scrollY;render().then(()=>scrollTo(0,y))}
+ if(ST.dr&&ST.dr.k==="stu"){ST.dr.keep=1;renderDrawer()}}
+setInterval(livePoll,15000);
 /* ---------- kelime yönetimi ---------- */
 const XU=[{c:["#8b5cf6","#6d28d9"]},{c:["#ec4899","#be185d"]},{c:["#f97316","#c2410c"]},{c:["#06b6d4","#0e7490"]},{c:["#3b82f6","#1d4ed8"]},{c:["#22c55e","#15803d"]},{c:["#eab308","#a16207"]},{c:["#14b8a6","#0f766e"]},{c:["#a855f7","#7e22ce"]},{c:["#ef4444","#b91c1c"]}].map((x,i)=>Object.assign({},UNITS[i],x));
 const DKEY="wq8_words_draft";let SRV=null;
@@ -528,7 +559,7 @@ function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.v
  root.innerHTML=`<div class="app"><aside class="side"><div class="brand"><img src="imza.webp" alt=""><div><b>Word Quest 8</b><small>Yönetim Paneli</small></div></div>
   ${NAV.map(([k,i,t,s],j)=>`${j===3?`<div class="navsec">İçerik ve yönetim</div>`:""}<button class="nav ${v===k?"on":""}" onclick="go('${k}')" title="${t}"><span>${i}</span><span class="nl" style="width:auto;font-size:inherit">${innerWidth<1200?s:t}</span>${k==="stu"?`<em>${n}</em>`:""}</button>`).join("")}
   <div class="sidefoot"><div class="me"><span>👤</span><div><b>${esc(em)}</b><small>Yönetici</small></div></div></div></aside>
- <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd">${ago(ST.at)} güncellendi</span><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
+ <div class="main"><div class="topbar"><div class="gs"><input id="gq" type="search" placeholder="Öğrenci ara…" value="${esc(ST.q)}" oninput="gSearch(this.value)" autocomplete="off"></div><span class="sp"></span><span class="upd"><i class="live"></i>Canlı · ${ago(ST.at)}</span><button class="btn ghost" onclick="refresh()"><span class="rf">🔄</span> Yenile</button></div>
  <header class="abar"><img src="imza.webp" alt=""><div class="tt"><b>Word Quest 8</b><small>Yönetim Paneli</small></div>${o.mact||""}<button class="ab" onclick="refresh()" aria-label="Yenile"><span class="rf">🔄</span></button></header>
  <div class="page"><div class="ph"><div><h2>${o.t}</h2>${o.sub?`<div class="sub">${o.sub}</div>`:""}</div><span class="sp"></span><div class="acts">${o.act||""}</div></div>${o.body}</div></div></div>
  <nav class="bnav">${NAV.map(([k,i,t,s])=>`<button class="${v===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${s}${k==="stu"&&n?`<em>${n}</em>`:""}</button>`).join("")}</nav>`}
@@ -679,15 +710,20 @@ function examDetail(id){let e,g;EXD.groups.forEach(z=>z.exams.forEach(y=>{if(y.i
  ${not.length?`<div class="card" style="margin-top:12px"><div class="ch"><h3>Henüz çözmeyenler</h3><small>${not.length} öğrenci</small></div><div class="chips">${not.map(x=>`<span class="chip" style="flex-direction:row;gap:6px;align-items:center;cursor:pointer" onclick="openStu('${x.u}')">${x.s.av||"🦊"} <b>${esc(x.s.n||x.u)}</b></span>`).join("")}</div></div>`:""}`}
 /* ---------- ayarlar ---------- */
 function viewAcct(){const em=(sess()||{}).em||"",st=isStandalone(),oc=ST.orph.length+ST.onames.length,dr=hasDraft();
- const row=(ic,bg,t,sub,right,fn)=>`<${fn?`button onclick="${fn}"`:"div"} class="srw${fn?" tap":""}"><span class="ic" style="background:${bg}">${ic}</span><span class="tx"><b>${t}</b><small>${sub}</small></span>${right||(fn?`<i class="chev">›</i>`:"")}</${fn?"button":"div"}>`;
- const grp=(t,rows)=>`<section class="sgrp"><h4>${t}</h4><div class="sbox">${rows}</div></section>`;
- shell({t:"Ayarlar",sub:"Yönetici hesabı, veriler ve uygulama",body:`<div class="sgrid"><div>
- ${grp("Yönetici",row("👤","var(--pl)",esc(em),"Ana yönetici · tüm yetkiler")+row("🚪","var(--rl)","Çıkış yap","Bu cihazda oturumu kapat","","askLogout()"))}
- ${grp("İçerik",row("📚","var(--bl)","Kelime yönetimi",`${W.length} kelime${dr?" · ⚠️ yayınlanmamış değişiklik":" · liste güncel"}`,"","go('words')")+row("📊","var(--gl)","Kelime listesini Excel'e aktar","10 ünite · tüm anlamlar ve cümleler","","wordsExcel()"))}
- </div><div>
- ${grp("Öğrenci verileri",row("🔄","var(--pl)","Verileri yenile",`${ago(ST.at)} güncellendi · ${ST.list.length} öğrenci`,"","refresh()")+row("📈","var(--gl)","Öğrenci raporu (Excel)","Tüm öğrencilerin ilerlemesi","","excel()")+row("🗑️","var(--rl)","Hesap sil","Bir ya da birden çok öğrenci hesabı","","go('stu');selMode()")+row("🧹","var(--yl)","Veri temizliği",oc?`${oc} artık kayıt var`:"✅ Artık kayıt yok","",oc?"cleanOrph()":""))}
- ${grp("Uygulama",row("📲","var(--pl)","Ana ekrana ekle",st?"✅ Uygulama olarak açık":"Paneli uygulama gibi aç","",st?"":"install()")+row("🎮","var(--bl)","Öğrenci uygulamasını aç","Word Quest 8","","location.href='./'")+row("🔗","var(--line2)","Panel adresi",esc(location.host+location.pathname),""))}
- </div></div>`})}
+ const tile=(ic,bg,t,sub,fn,badge)=>`<button class="atile" onclick="${fn}" ${fn?"":"disabled"}><span class="ic" style="background:${bg}">${ic}${badge?`<em>${badge}</em>`:""}</span><b>${t}</b><small>${sub}</small></button>`;
+ shell({t:"Ayarlar",sub:"Yönetici hesabı, içerik ve veri işlemleri",body:`
+ <div class="ahead"><span class="av">👤</span><div><b>${esc(em)}</b><small>Ana yönetici · ${ST.list.length} öğrenci · <i class="live"></i>canlı</small></div><button class="btn r" onclick="askLogout()">🚪<span class="lbt"> Çıkış</span></button></div>
+ <h4 class="ah4">İçerik</h4><div class="agrid">
+  ${tile("📚","var(--bl)","Kelime yönetimi",dr?"⚠️ yayınlanmadı":`${W.length} kelime`,"go('words')",dr?"!":"")}
+  ${tile("📊","var(--gl)","Kelime Excel'i","10 ünite · .xlsx","wordsExcel()")}
+  ${tile("🎮","var(--pl)","Öğrenci uygulaması","Word Quest 8'i aç","location.href='./'")}</div>
+ <h4 class="ah4">Öğrenci verileri</h4><div class="agrid">
+  ${tile("📈","var(--gl)","Öğrenci raporu","Excel · tüm öğrenciler","excel()")}
+  ${tile("🔄","var(--pl)","Yenile",ago(ST.at),"refresh()")}
+  ${tile("🗑️","var(--rl)","Hesap sil","Birden çok seçilebilir","go('stu');selMode()")}
+  ${tile("🧹","var(--yl)","Veri temizliği",oc?`${oc} artık kayıt`:"✅ Temiz",oc?"cleanOrph()":"",oc||"")}
+  ${st?"":tile("📲","var(--pl)","Ana ekrana ekle","Uygulama gibi aç","install()")}</div>
+ <p class="note">Panel adresi: <b>${esc(location.host+location.pathname)}</b></p>`})}
 
 async function delAcc(x){const a=await api("sync/"+x.id,{m:"DELETE"});if(!a.ok)throw new Error("del");await api("names/"+x.u,{m:"DELETE"}).catch(()=>{})}
 async function cleanOrph(){const n=ST.orph.length+ST.onames.length;if(!n)return;if(!await confirmBox({icon:"🧹",title:"Artık kayıtlar temizlensin mi?",text:`Hiçbir öğrenciye bağlı olmayan ${ST.orph.length} eski eşitleme kaydı ve ${ST.onames.length} boşta kalan kullanıcı adı silinecek. Öğrenci hesaplarına dokunulmaz.`,yes:"Temizle"}))return;
