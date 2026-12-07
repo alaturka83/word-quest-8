@@ -1707,13 +1707,13 @@ async function createProfile(local){if(local)return guestStart();const u=csUser(
  if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);
  SFX.win();confetti(80);go("home");
  csModal(`<div class="csico">🎉</div><h3>Hesabın hazır!</h3><div class="cscode">@${u}</div><p class="cstx">Başka bir cihazda <b>Hesabım var · Giriş yap</b>'a bu kullanıcı adını ve şifreni yaz.<br><b>Şifreni unutma</b> ve kimseyle paylaşma.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Tamam</button>`)}
-function csNudge(){if(!S||S.sync||S.guest)return;if(S.lock){setTimeout(csLock,300);return}if(!navigator.onLine)return;S.lock={k:"local",u:""};csApplying=true;save();csApplying=false;setTimeout(csLock,300)}
+function csNudge(){if(!S||S.sync||S.guest)return;if(S.lock&&S.lock.k==="gone"){const u=S.lock.u;setTimeout(()=>csGoneShow([u]),200);return}if(S.lock){setTimeout(csLock,300);return}if(!navigator.onLine)return;S.lock={k:"local",u:""};csApplying=true;save();csApplying=false;setTimeout(csLock,300)}
 /* ---------- çevrimiçi durumu ---------- */
 function devId(){let d=localStorage.getItem("wq8_did");if(!d||d.length!==32){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");try{localStorage.setItem("wq8_did",d)}catch(e){}}return d}
 function rDesc(){if(!S)return "Oyuncu seçiyor";const r=route||["home"],U=x=>UNITS[x]?`${+x+1}. ${UNITS[x].n}`:"";return ({home:"Ana sayfada",unit:`${U(r[1])} ünitesinde`,list:`${U(r[1])} kelime listesinde`,game:"Oyun oynuyor",exam:"LGS denemesi çözüyor",mix:"Karışık tekrarda",wrong:"Yanlışlarını tekrar ediyor",badges:"Rozetlerine bakıyor",settings:"Ayarlarda",voices:"Ayarlarda"})[r[0]]||"Uygulamada"}
 let hbAt=0,hbT=null;
 async function hb(off){if(!location.protocol.startsWith("http")||!navigator.onLine)return;if(!off&&document.visibilityState!=="visible")return;hbAt=Date.now();
- try{const p=S?curProf():{};const f={t:{integerValue:String(off?0:Date.now())},g:{integerValue:S&&!S.sync?"1":"0"},n:{stringValue:S?String(S.name||"").slice(0,24):""},av:{stringValue:(p&&p.av)||"🦊"},u:{stringValue:S&&S.sync&&S.sync.u||""},dev:{stringValue:csDev()},xp:{integerValue:String(S?S.xp||0:0)},le:{integerValue:String(S?learnedCount():0)},r:{stringValue:rDesc()}};
+ try{if(!S||S.lock)off=1;const p=S?curProf():{};const f={t:{integerValue:String(off?0:Date.now())},g:{integerValue:S&&!S.sync?"1":"0"},n:{stringValue:S?String(S.name||"").slice(0,24):""},av:{stringValue:(p&&p.av)||"🦊"},u:{stringValue:S&&S.sync&&S.sync.u||""},dev:{stringValue:csDev()},xp:{integerValue:String(S?S.xp||0:0)},le:{integerValue:String(S?learnedCount():0)},r:{stringValue:rDesc()}};
   await fsCall(devId(),{coll:"live",m:"PATCH",b:JSON.stringify({fields:f})})}catch(e){}}
 function hbSoon(){clearTimeout(hbT);hbT=setTimeout(()=>{if(Date.now()-hbAt>2500)hb();else hbSoon()},1500)}
 setInterval(()=>hb(),60000);
@@ -2144,7 +2144,7 @@ async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:
  let ok=false;try{const ut=await fsPut(id,{s:csStrip(S),av:curProf().av},null,u);ok=ut&&ut!=="conflict"}catch(e){}
  if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok"}else csSoon(3000);delete S.guest;csApplying=true;save();csApplying=false;return true}
 function csRename(u){u=cap(u);const p=curProf();if(p){p.name=u;savePP()}S.name=u}
-function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").forEach(m=>m.remove());const L=S.lock,old=L.u,mode=L.mode||(L.k==="pin"?"in":"new");
+function csLock(){if(!S||!S.lock)return;if(S.lock.k==="gone"){csGoneShow([S.lock.u]);return}document.querySelectorAll(".modal.csm").forEach(m=>m.remove());const L=S.lock,old=L.u,mode=L.mode||(L.k==="pin"?"in":"new");
  const m=document.createElement("div");m.className="modal csm cslock";
  const head=L.k==="local"?`<div class="lkh p"><div class="lki">☁️</div><h3>Bulut hesabı gerekli</h3><p>Devam etmek için bir kullanıcı adı ve şifre belirle.</p></div>`:L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
   :`<div class="lkh y"><div class="lki">🔑</div><h3>Şifren değiştirildi</h3><p><b>@${esc(old)}</b> hesabının şifresi öğretmenin tarafından yenilendi.</p></div>`;
