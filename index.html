@@ -1707,6 +1707,16 @@ async function createProfile(local){if(local)return guestStart();const u=csUser(
  SFX.win();confetti(80);go("home");
  csModal(`<div class="csico">🎉</div><h3>Hesabın hazır!</h3><div class="cscode">@${u}</div><p class="cstx">Başka bir cihazda <b>Hesabım var · Giriş yap</b>'a bu kullanıcı adını ve şifreni yaz.<br><b>Şifreni unutma</b> ve kimseyle paylaşma.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Tamam</button>`)}
 function csNudge(){if(!S||S.sync||S.guest)return;if(S.lock){setTimeout(csLock,300);return}if(!navigator.onLine)return;S.lock={k:"local",u:""};csApplying=true;save();csApplying=false;setTimeout(csLock,300)}
+/* ---------- çevrimiçi durumu ---------- */
+function devId(){let d=localStorage.getItem("wq8_did");if(!d||d.length!==32){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");try{localStorage.setItem("wq8_did",d)}catch(e){}}return d}
+function rDesc(){if(!S)return "Oyuncu seçiyor";const r=route||["home"],U=x=>UNITS[x]?`${+x+1}. ${UNITS[x].n}`:"";return ({home:"Ana sayfada",unit:`${U(r[1])} ünitesinde`,list:`${U(r[1])} kelime listesinde`,game:"Oyun oynuyor",exam:"LGS denemesi çözüyor",mix:"Karışık tekrarda",wrong:"Yanlışlarını tekrar ediyor",badges:"Rozetlerine bakıyor",settings:"Ayarlarda",voices:"Ayarlarda"})[r[0]]||"Uygulamada"}
+let hbAt=0,hbT=null;
+async function hb(off){if(!location.protocol.startsWith("http")||!navigator.onLine)return;if(!off&&document.visibilityState!=="visible")return;hbAt=Date.now();
+ try{const p=S?curProf():{};const f={t:{integerValue:String(off?0:Date.now())},g:{integerValue:S&&!S.sync?"1":"0"},n:{stringValue:S?String(S.name||"").slice(0,24):""},av:{stringValue:(p&&p.av)||"🦊"},u:{stringValue:S&&S.sync&&S.sync.u||""},dev:{stringValue:csDev()},xp:{integerValue:String(S?S.xp||0:0)},le:{integerValue:String(S?learnedCount():0)},r:{stringValue:rDesc()}};
+  await fsCall(devId(),{coll:"live",m:"PATCH",b:JSON.stringify({fields:f})})}catch(e){}}
+function hbSoon(){clearTimeout(hbT);hbT=setTimeout(()=>{if(Date.now()-hbAt>2500)hb();else hbSoon()},1500)}
+setInterval(()=>hb(),60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")hb();else hb(1)});
 async function csAudit(){if(!navigator.onLine||!P.list.length)return;const gone=[];
  for(const p of P.list.slice()){const st=readProf(p.id);if(!st.sync||!st.sync.u||!st.sync.linked||!st.sync.id)continue;
   try{const rem=await fsGet(st.sync.id);if(rem)continue;const nm=await fsGet(st.sync.u,"names");
@@ -1781,7 +1791,7 @@ function askConfirm(o){return new Promise(res=>{const m=document.createElement("
  m.innerHTML=`<div class="cbox ${o.danger?"danger":""}"><div class="cic">${o.icon||"❓"}</div><h3>${o.title||"Emin misin?"}</h3>${o.text?`<p>${o.text}</p>`:""}<div class="cbtns"><button class="cno">${o.no||"Vazgeç"}</button><button class="cyes">${o.yes||"Tamam"}</button></div></div>`;
  const done=v=>{m.classList.add("out");setTimeout(()=>m.remove(),180);document.removeEventListener("keydown",kd);res(v)};const kd=e=>{if(e.key==="Escape")done(false);if(e.key==="Enter")done(true)};
  m.querySelector(".cno").onclick=()=>done(false);m.querySelector(".cyes").onclick=()=>done(true);m.onclick=e=>{if(e.target===m)done(false)};document.addEventListener("keydown",kd);document.body.appendChild(m);SFX.tap();buzz(15)})}
-let bdgBack=null;function go(...r){stopSpeech();if(r[0]==="badges"&&route&&route[0]!=="badges")bdgBack=route.slice();route=r;render();scrollTo(0,0)}
+let bdgBack=null;function go(...r){stopSpeech();if(r[0]==="badges"&&route&&route[0]!=="badges")bdgBack=route.slice();route=r;render();scrollTo(0,0);hbSoon()}
 async function back(){stopSpeech();if(document.querySelector(".cmodal"))return;const zz=document.querySelector(".exzoom");if(zz){zz.remove();return}if(route[0]==="exam"&&EX){const gid=EX.gid;if(EX.retry){if(!await askConfirm({icon:"🚪",title:"Tekrar çözümden çıkılsın mı?",text:"Bu tekrar çözüm kaydedilmez.",no:"Devam et 💪",yes:"Çık"}))return}else{if(!await askConfirm({icon:"⏸️",title:"Denemeye ara mı veriyorsun?",text:"Cevapların kaydedildi. Deneme Merkezi'nden <b>kaldığın yerden devam</b> edebilirsin."+(EX.mode==="exam"?"<br>⏱️ Süren de durdurulur.":""),no:"Devam et 💪",yes:"Ara ver"}))return;exPersist()}clearInterval(exTimer);EX=null;go("exgroup",gid);return}if(route[0]==="exres"){go("exgroup",(exById(route[1])||{g:{id:""}}).g.id);return}if(route[0]==="badges"&&bdgBack&&bdgBack[0]!=="home"){const r=bdgBack;bdgBack=null;go(...r);return}if(route[0]==="exams"){if(exOpen&&innerWidth<1000){exOpen=false;renderExams();scrollTo(0,0);return}go("home");return}if(route[0]==="voices"||route[0]==="words"){go("settings");return}if(route[0]==="list"){go("unit",route[1]);return}if(route[0]==="game"&&G&&!G.done){const left=G.total-G.i;if(!await askConfirm({icon:"🚪",title:"Turdan çıkmak istiyor musun?",text:`Şu ana kadarki ilerlemen kaydedildi.${left>0?`<br>Bitirmene <b>${left}</b> adım kaldı; bitirirsen ekstra XP kazanırsın!`:""}`,no:"Devam et 💪",yes:"Çık"}))return;if(G)G.done=true}go(...(route[0]==="game"||route[0]==="list"?(G&&G.from?G.from:["home"]):["home"]))}
 history.replaceState({},"");addEventListener("popstate",()=>{history.pushState({},"");if(route[0]!=="home")back()});history.pushState({},"");
 
@@ -2652,7 +2662,7 @@ async function ensureData(){const need=[];
  return W.length>0&&EXD.groups.length>0}
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
- if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();await csReqBoot();if(document.querySelector(".rqwait"))return;if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
+ if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();hb();await csReqBoot();if(document.querySelector(".rqwait"))return;if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
