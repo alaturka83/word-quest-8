@@ -1475,7 +1475,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 
 .cslock{z-index:10000;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(20,10,50,.6)}
 .cslock .mbox{padding:0;overflow:hidden;max-width:400px;text-align:center}
-.lkh{padding:22px 20px 18px;color:#fff}.lkh.r{background:linear-gradient(135deg,#ef4444,#be185d)}.lkh.y{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.lkh{padding:22px 20px 18px;color:#fff}.lkh.r{background:linear-gradient(135deg,#ef4444,#be185d)}.lkh.y{background:linear-gradient(135deg,#f59e0b,#ea580c)}.lkh.p{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .lkh .lki{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:34px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
 .lkh h3{margin:4px 0 4px;font-size:21px;color:#fff}.lkh p{margin:0;font-size:14px;opacity:.95;color:#fff}
 .lkb{padding:16px 18px 14px;text-align:left}
@@ -1664,7 +1664,7 @@ function renderNewProfile(){app.className="r-np";const keep=["cun","cp1","cp2"].
   <p class="csmsg" id="csm"></p>
   <button class="next npbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button>
   <button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>
-  <div class="nplinks"><button class="nplocal" onclick="createProfile(true)">İnternet yok mu? Hesapsız başla</button>${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
+  <div class="nplinks">${navigator.onLine?"":`<button class="nplocal" onclick="createProfile(true)">İnternet yok · Hesapsız başla</button>`}${P.list.length?`<button class="nplocal" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div></div>`;
  ["cun","cp1","cp2"].forEach((i,k)=>{if(keep[k])$("#"+i).value=keep[k]});if(keep[0])csCheckName();else if(innerWidth>900)setTimeout(()=>$("#cun")&&$("#cun").focus(),60)}
 function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");a.textContent=newAv;a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
 function renderNewProfileKeep(){renderNewProfile()}
@@ -1683,9 +1683,15 @@ async function createProfile(local){const u=$("#cun").value,v=u,msg=$("#csm");ms
  if(ok){S.sync.linked=1;S.sync.at=Date.now();S.sync.base=csBase(S);csStat="ok";csApplying=true;save();csApplying=false}else csSoon(3000);
  SFX.win();confetti(80);go("home");
  csModal(`<div class="csico">🎉</div><h3>Hesabın hazır!</h3><div class="cscode">@${u}</div><p class="cstx">Başka bir cihazda <b>Hesabım var · Giriş yap</b>'a bu kullanıcı adını ve şifreni yaz.<br><b>Şifreni unutma</b> ve kimseyle paylaşma.</p><button class="next" style="width:100%" onclick="this.closest('.modal').remove()">Tamam</button>`)}
-function csNudge(){if(S&&S.lock&&!S.sync){setTimeout(csLock,300);return}if(!S||S.sync||!navigator.onLine)return;const t=today();if(S.csAsk&&t-S.csAsk<3)return;S.csAsk=t;csApplying=true;save();csApplying=false;
- setTimeout(()=>{if(!S||S.sync||document.querySelector(".modal"))return;const m=csModal(`<div class="csico">☁️</div><h3>Bulut hesabı oluştur</h3><p class="cstx">Kendine bir kullanıcı adı ve şifre belirle; ilerlemen kaybolmasın, tabletinden ve telefonundan aynı yerden devam et.</p><button class="next" style="width:100%" id="nyes">✨ Hesap oluştur</button><button class="tool csx" id="nno">Daha sonra</button>`);
-  m.querySelector("#nyes").onclick=()=>{m.remove();csCreate()};m.querySelector("#nno").onclick=()=>m.remove()},1200)}
+function csNudge(){if(!S||S.sync)return;if(S.lock){setTimeout(csLock,300);return}if(!navigator.onLine)return;S.lock={k:"local",u:""};csApplying=true;save();csApplying=false;setTimeout(csLock,300)}
+async function csAudit(){if(!navigator.onLine||!P.list.length)return;const gone=[];
+ for(const p of P.list.slice()){const st=readProf(p.id);if(!st.sync||!st.sync.u||!st.sync.linked||!st.sync.id)continue;
+  try{const rem=await fsGet(st.sync.id);if(rem)continue;const nm=await fsGet(st.sync.u,"names");
+   if(nm){st.lock={k:"pin",u:st.sync.u};delete st.sync;try{localStorage.setItem("wq8_p_"+p.id,JSON.stringify(st))}catch(e){}if(P.active===p.id){S.lock=st.lock;delete S.sync}}
+   else{gone.push(st.sync.u);try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);if(P.active===p.id){P.active=null;S=null;route=["home"]}}}catch(e){}}
+ savePP();if(gone.length){clearTimeout(csTimer);render();SFX.bad();
+  const m=document.createElement("div");m.className="modal csm cslock";m.innerHTML=`<div class="mbox"><div class="lkh r"><div class="lki">🚫</div><h3>${gone.length>1?"Hesaplar silindi":"Hesabın silindi"}</h3><p>${gone.map(u=>"<b>@"+esc(u)+"</b>").join(", ")} öğretmenin tarafından kaldırıldı.</p></div><div class="lkb"><div class="lkinfo">Bu hesaba ait ilerleme bu cihazdan da silindi. Yeni bir kullanıcı adı belirleyerek <b>sıfırdan</b> başlayabilirsin.</div><button class="next lkgo" onclick="this.closest('.modal').remove()">Tamam</button></div></div>`;document.body.appendChild(m)}
+ return gone.length}
 async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function ws(id){return S.w[id]||{b:0,d:0}}
@@ -2099,12 +2105,12 @@ async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:
 function csRename(u){const p=curProf();if(p){p.name=u;savePP()}S.name=u}
 function csLock(){if(!S||!S.lock)return;document.querySelectorAll(".modal.csm").forEach(m=>m.remove());const L=S.lock,old=L.u,mode=L.mode||(L.k==="pin"?"in":"new");
  const m=document.createElement("div");m.className="modal csm cslock";
- const head=L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
+ const head=L.k==="local"?`<div class="lkh p"><div class="lki">☁️</div><h3>Bulut hesabı gerekli</h3><p>Devam etmek için bir kullanıcı adı ve şifre belirle.</p></div>`:L.k==="gone"?`<div class="lkh r"><div class="lki">🚫</div><h3>Hesabın silindi</h3><p><b>@${esc(old)}</b> hesabı öğretmenin tarafından kaldırıldı.</p></div>`
   :`<div class="lkh y"><div class="lki">🔑</div><h3>Şifren değiştirildi</h3><p><b>@${esc(old)}</b> hesabının şifresi öğretmenin tarafından yenilendi.</p></div>`;
- const info=L.k==="gone"?`<div class="lkinfo">Bu hesaba ait ilerleme silindi. Devam etmek için yeni bir kullanıcı adı ve şifre belirle; <b>sıfırdan</b> başlayacaksın.</div>`
+ const info=L.k==="local"?`<div class="lkinfo">💾 Bu cihazdaki ilerlemen <b>korunur</b> ve yeni hesabına taşınır. Tabletinden ya da telefonundan aynı hesapla devam edebilirsin.</div>`:L.k==="gone"?`<div class="lkinfo">Bu hesaba ait ilerleme silindi. Devam etmek için yeni bir kullanıcı adı ve şifre belirle; <b>sıfırdan</b> başlayacaksın.</div>`
   :`<div class="lkinfo">Yeni şifreni öğretmeninden öğren ve aşağıya yaz. İlerlemen yerinde duruyor.</div>`;
  const fNew=`<label class="lkl">Yeni kullanıcı adın</label>${csUserIn(true)}<label class="lkl">4 haneli şifren</label><div class="lkpins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div><p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Hesabı oluştur ve devam et</button><button class="lklink" id="lksw">Başka bir hesabım var · <b>Giriş yap</b></button>`;
- const fIn=`<label class="lkl">Kullanıcı adın</label>${csUserIn(false)}<label class="lkl">Şifren</label>${csPinIn("cp1","4 haneli şifre")}<p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Giriş yap ve devam et</button><button class="lklink" id="lkfp">🤔 Şifremi bilmiyorum</button>${L.k==="gone"?`<button class="lklink" id="lksw">‹ Yeni hesap oluştur</button>`:""}`;
+ const fIn=`<label class="lkl">Kullanıcı adın</label>${csUserIn(false)}<label class="lkl">Şifren</label>${csPinIn("cp1","4 haneli şifre")}<p class="csmsg" id="csm"></p><button class="next lkgo" id="lkgo">Giriş yap ve devam et</button><button class="lklink" id="lkfp">🤔 Şifremi bilmiyorum</button>${L.k!=="pin"?`<button class="lklink" id="lksw">‹ Yeni hesap oluştur</button>`:""}`;
  m.innerHTML=`<div class="mbox">${head}<div class="lkb">${info}${mode==="new"?fNew:fIn}${P.list.length>1?`<button class="lklink sm" onclick="this.closest('.modal').remove();switchProfile()">Başka oyuncu seç</button>`:""}</div></div>`;
  document.body.appendChild(m);
  if(mode==="in"&&L.k==="pin")$("#cun").value=old;
@@ -2590,7 +2596,7 @@ async function ensureData(){const need=[];
  return W.length>0&&EXD.groups.length>0}
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
- if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);if(S&&S.sync)setTimeout(()=>csNow(),1200);else if(S)setTimeout(csNudge,(localStorage.getItem("wq8_splash")==="off"?0:4200))})();
+ if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
