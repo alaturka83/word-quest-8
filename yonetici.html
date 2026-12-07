@@ -394,7 +394,7 @@ async function token(force){let a=sess();if(!a||!a.ref)return null;if(!force&&a.
  let r;try{r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(a.ref)})}catch(e){throw new Error("net")}
  if(!r.ok){if(r.status===400||r.status===401||r.status===403)localStorage.removeItem("wq8_fbadm");return null}
  const j=await r.json();a={tok:j.id_token,ref:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000,em:a.em};localStorage.setItem("wq8_fbadm",JSON.stringify(a));return a.tok}
-async function api(path,opt={},retry){const t=await token();if(!t)throw new Error("login");let r;try{r=await fetch(FS+path,{method:opt.m||"GET",cache:"no-store",headers:Object.assign({Authorization:"Bearer "+t},opt.b?{"Content-Type":"application/json"}:{}),body:opt.b})}catch(e){throw new Error("net")}
+async function api(path,opt={},retry){if(opt.m&&opt.m!=="GET"&&!/^admin\//.test(path))bumpSoon();const t=await token();if(!t)throw new Error("login");let r;try{r=await fetch(FS+path,{method:opt.m||"GET",cache:"no-store",headers:Object.assign({Authorization:"Bearer "+t},opt.b?{"Content-Type":"application/json"}:{}),body:opt.b})}catch(e){throw new Error("net")}
  if(r.status===401&&!retry){await token(true);return api(path,opt,1)}if(r.status===403)throw new Error("perm");return r}
 function logout(){localStorage.removeItem("wq8_fbadm");Object.assign(ST,{list:null,at:0,view:"dash",arg:null,q:"",flt:"all",err:""});renderLogin()}
 async function askLogout(){if(await confirmBox({icon:"🚪",title:"Çıkış yapılsın mı?",text:"Tekrar girmek için e-posta ve şifren gerekecek.",yes:"Çıkış yap"}))logout()}
@@ -423,7 +423,7 @@ function renderLogin(msg){root.innerHTML=`<div class="login"><div class="lcard">
   catch(e){go.disabled=false;go.textContent="Giriş yap";er.textContent="Bağlanılamadı. İnternetini kontrol et."}}}
 /* ---------- veri ---------- */
 async function loadStatic(){try{const [k,d]=await Promise.all([fetch("kelimeler.json",{cache:"no-store"}).then(r=>r.json()),fetch("denemeler.json").then(r=>r.json())]);
- if(validUnits(k.units))SRV=k.units;const dr=readJSON(DKEY);setWords(dr&&validUnits(dr.units)?dr.units:(SRV||[]));EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
+ if(validUnits(k.units))SRV=k.units;let dr=readJSON(DKEY);if(dr&&SRV&&JSON.stringify(dr.units)===JSON.stringify(SRV)){localStorage.removeItem(DKEY);dr=null;if(sess())pushDraftSoon()}setWords(dr&&validUnits(dr.units)?dr.units:(SRV||[]));EXD=d&&d.groups?d:{groups:[]}}catch(e){}}
 async function loadList(){let out=[],orph=[],tok="";do{const r=await api("sync?pageSize=300&mask.fieldPaths=u&mask.fieldPaths=sum&mask.fieldPaths=upd&mask.fieldPaths=dev"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)throw new Error("net");const j=await r.json();
  (j.documents||[]).forEach(d=>{const f=d.fields||{};if(!f.u){orph.push(d.name.split("/").pop());return}let s={};try{s=JSON.parse(f.sum.stringValue)}catch(e){}s.n=cap(s.n||f.u.stringValue);out.push({id:d.name.split("/").pop(),u:f.u.stringValue,upd:+(f.upd||{}).integerValue||0,dev:(f.dev||{}).stringValue||"",s})});tok=j.nextPageToken||""}while(tok);
  let nm=[];tok="";try{do{const r=await api("names?pageSize=300&mask.fieldPaths=t"+(tok?"&pageToken="+encodeURIComponent(tok):""));if(!r.ok)break;const j=await r.json();(j.documents||[]).forEach(d=>nm.push(d.name.split("/").pop()));tok=j.nextPageToken||""}while(tok)}catch(e){}
@@ -432,8 +432,23 @@ async function refresh(silent){if(ST.busy)return;ST.busy=true;const b=document.q
  try{await loadList();ST.err="";if(!silent)toast("🔄 Güncellendi",1400)}catch(e){if(!silent)toast(e.message==="net"?"📶 Bağlanılamadı":"❌ Yenilenemedi");if(e.message==="login"){logout();return}}finally{ST.busy=false}render()}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ST.list){if(Date.now()-ST.at>180000)refresh(true);else livePoll()}});
 let liveBusy=false;
+/* ---------- yönetici cihazları arası eşitleme ---------- */
+let bumpT=null;
+function bumpSoon(){clearTimeout(bumpT);bumpT=setTimeout(bump,700)}
+async function bump(){const v=Date.now();ST.myV=v;ST.sv=v;try{await api("admin/state",{m:"PATCH",b:JSON.stringify({fields:{v:{integerValue:String(v)}}})})}catch(e){}}
+async function stateV(){try{const r=await api("admin/state");if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return +((j.fields||{}).v||{}).integerValue||0}catch(e){return null}}
+let drT=null;
+function pushDraftSoon(){clearTimeout(drT);drT=setTimeout(pushDraft,1500)}
+async function pushDraft(){const d=readJSON(DKEY);try{if(d&&validUnits(d.units))await api("admin/draft",{m:"PATCH",b:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},t:{integerValue:String(d.t||Date.now())}}})});else await api("admin/draft",{m:"DELETE"});bump()}catch(e){}}
+async function pullDraft(initial){try{const r=await api("admin/draft");const loc=readJSON(DKEY);
+ if(r.status===404){if(loc&&validUnits(loc.units)){if(initial)pushDraft();else{localStorage.removeItem(DKEY);if(SRV)setWords(SRV);return true}}return false}
+ if(!r.ok)return false;const j=await r.json(),f=j.fields||{},rt=+(f.t||{}).integerValue||0;if(loc&&(loc.t||0)>=rt)return false;
+ const d=JSON.parse((f.d||{}).stringValue||"null");if(!d||!validUnits(d.units))return false;localStorage.setItem(DKEY,JSON.stringify(d));setWords(d.units);return true}catch(e){return false}}
+async function syncAdmin(){const v=await stateV();if(v===null)return;if(ST.sv==null){ST.sv=v;return}if(v===ST.sv)return;ST.sv=v;if(v===ST.myV)return;
+ const dch=await pullDraft();await loadList();if(ST.dr&&ST.dr.k==="stu"&&!ST.list.find(x=>x.u===ST.dr.u))closeDrawer();
+ const a=document.activeElement;if(!document.querySelector(".modal")&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();toast(dch?"🔄 Kelime listesi başka bir cihazda değişti, güncellendi":"🔄 Başka bir cihazdaki değişiklikler alındı",2500)}
 async function livePoll(){if(liveBusy||ST.busy||!ST.list||!sess()||document.visibilityState!=="visible"||!navigator.onLine)return;liveBusy=true;
- try{const max=ST.list.reduce((a,x)=>Math.max(a,x.upd||0),0),t=await token();if(!t)return;
+ try{await syncAdmin();const max=ST.list.reduce((a,x)=>Math.max(a,x.upd||0),0),t=await token();if(!t)return;
   const r=await fetch(FS.replace(/\/$/,"")+":runQuery",{method:"POST",cache:"no-store",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"sync"}],where:{fieldFilter:{field:{fieldPath:"upd"},op:"GREATER_THAN",value:{integerValue:String(max)}}},select:{fields:["u","sum","upd","dev"].map(f=>({fieldPath:f}))},limit:300}})});
   if(!r.ok)return;const j=await r.json();const news=[];let ch=0;
   (j||[]).forEach(o=>{const d=o.document;if(!d)return;const f=d.fields||{};if(!f.u)return;let sm={};try{sm=JSON.parse(f.sum.stringValue)}catch(e){}sm.n=cap(sm.n||f.u.stringValue);
@@ -449,7 +464,7 @@ function liveRender(){const a=document.activeElement;const typing=a&&(a.tagName=
  if(document.querySelector(".modal"))return liveStamp();
  if(ST.view==="stu"&&$("#tb")){fillStu();document.querySelectorAll(".nav em,.bnav em").forEach(e=>e.textContent=ST.list.length);liveStamp()}else if(!typing){const y=scrollY;render().then(()=>scrollTo(0,y))}
  if(ST.dr&&ST.dr.k==="stu"){ST.dr.keep=1;renderDrawer()}}
-setInterval(livePoll,15000);
+setInterval(livePoll,8000);addEventListener("focus",()=>setTimeout(livePoll,200));
 /* ---------- kelime yönetimi ---------- */
 const XU=[{c:["#8b5cf6","#6d28d9"]},{c:["#ec4899","#be185d"]},{c:["#f97316","#c2410c"]},{c:["#06b6d4","#0e7490"]},{c:["#3b82f6","#1d4ed8"]},{c:["#22c55e","#15803d"]},{c:["#eab308","#a16207"]},{c:["#14b8a6","#0f766e"]},{c:["#a855f7","#7e22ce"]},{c:["#ef4444","#b91c1c"]}].map((x,i)=>Object.assign({},UNITS[i],x));
 const DKEY="wq8_words_draft";let SRV=null;
@@ -459,7 +474,7 @@ function validUnits(x){return Array.isArray(x)&&x.length===10&&x.every(L=>Array.
 function setWords(units){W=[];BYID={};units.forEach((L,u)=>L.forEach(w=>{const o={id:w.id,u,en:w.en,tr:w.tr};if(w.ex){o.ex=w.ex;o.exTr=w.exTr||"";o.dis=Array.isArray(w.dis)?w.dis.slice(0,3):[]}W.push(o);BYID[o.id]=o}));WTOT=W.length||WTOT}
 function curUnits(){const out=[[],[],[],[],[],[],[],[],[],[]];W.forEach(w=>{const o={id:w.id,en:w.en,tr:w.tr};if(w.ex){o.ex=w.ex;o.exTr=w.exTr;o.dis=w.dis}out[w.u].push(o)});return out}
 function hasDraft(){const d=readJSON(DKEY);return !!(d&&validUnits(d.units))}
-function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({version:2,updated:new Date().toISOString().slice(0,10),units:curUnits()}))}catch(e){toast("Kaydedilemedi")}}
+function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({version:2,updated:new Date().toISOString().slice(0,10),t:Date.now(),units:curUnits()}));pushDraftSoon()}catch(e){toast("Kaydedilemedi")}}
 function newId(u){return u+"-n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 const normEn=x=>x.toLowerCase().replace(/\s+/g," ").trim(),clean=x=>String(x||"").trim().replace(/\s+/g," ");
 function dupInfo(en,exceptId){const n=normEn(en);return W.filter(w=>w.id!==exceptId&&normEn(w.en)===n)}
@@ -501,7 +516,7 @@ function wAddForm(){return WK.bulk?`<div class="wf"><small>Her satıra bir kelim
 function wReAdd(){const m=document.querySelector(".modal .wed");if(m){m.innerHTML=`<h3>➕ ${WK.u+1}. üniteye kelime ekle</h3>${wAddForm()}`;return}const b=$("#wadd");if(b)b.innerHTML=wAddForm()}
 function wPublish(){const j={version:2,updated:new Date().toISOString().slice(0,10),count:W.length,units:curUnits()};const b=new Blob([JSON.stringify(j,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kelimeler.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);WK.help=true;render();toast("⬇️ kelimeler.json indirildi")}
 function wImport(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result);if(!validUnits(j.units))throw 0;if(!await confirmBox({icon:"📂",title:"Liste yüklensin mi?",text:`${j.units.flat().length} kelimelik liste şu anki listenin yerine geçecek (taslak olarak).`,yes:"Yükle"}))return;setWords(j.units);saveDraft();render();toast("✅ Liste yüklendi")}catch(e){toast("❌ Geçerli bir kelimeler.json değil")}};r.readAsText(f);inp.value=""}
-async function wDrop(){if(!await confirmBox({icon:"↺",danger:1,title:"Değişiklikler geri alınsın mı?",text:"Yayınlanmamış tüm değişiklikler silinir ve sitedeki liste kullanılır.",yes:"Geri al"}))return;localStorage.removeItem(DKEY);if(SRV)setWords(SRV);render();toast("↺ Geri alındı")}
+async function wDrop(){if(!await confirmBox({icon:"↺",danger:1,title:"Değişiklikler geri alınsın mı?",text:"Yayınlanmamış tüm değişiklikler silinir ve sitedeki liste kullanılır.",yes:"Geri al"}))return;localStorage.removeItem(DKEY);pushDraftSoon();if(SRV)setWords(SRV);render();toast("↺ Geri alındı")}
 function viewWords(){const draft=hasDraft(),df=draft?draftDiff():null,U=XU[WK.u],all=W.filter(w=>w.u===WK.u),nEx=all.filter(w=>w.ex).length,nNew=all.filter(w=>/-n/.test(w.id)).length;
  const status=draft?`<div class="wst warn"><span>📝</span><div><b>${df.total} değişiklik yayınlanmadı</b><small>${[df.add&&`${df.add} eklendi`,df.ed&&`${df.ed} düzenlendi`,df.del&&`${df.del} silindi`].filter(Boolean).join(" · ")||"liste değişti"} · öğrenciler henüz görmüyor</small></div><button class="btn pri" onclick="wPublish()">⬇️ Yayınla</button></div>`
   :`<div class="wst ok"><span>✅</span><div><b>Liste güncel</b><small>${W.length} kelime · öğrenciler bu listeyi görüyor</small></div></div>`;
@@ -633,6 +648,7 @@ function shell(o){const n=ST.list?ST.list.length:0,em=(sess()||{}).em||"",v=ST.v
  <nav class="bnav">${NAV.map(([k,i,t,s])=>`<button class="${v===k?"on":""}" onclick="go('${k}')"><span>${i}</span>${s}${k==="stu"&&n?`<em>${n}</em>`:""}</button>`).join("")}</nav>`}
 function gSearch(v){ST.q=v;if(ST.view!=="stu"){go("stu");const g=$("#gq");if(g){g.focus();g.setSelectionRange(v.length,v.length)}}else{const q=$("#q");if(q)q.value=v;fillStu()}}
 async function render(){if(!sess()){renderLogin();return}
+ if(!ST.list&&!ST.err&&ST.sv==null){stateV().then(v=>{if(v!==null&&ST.sv==null)ST.sv=v});pullDraft(true).then(c=>{if(c&&ST.view==="words")render()})}
  if(!ST.list&&!ST.err){root.innerHTML=`<div class="loading"><div><div class="spin"></div>Öğrenciler yükleniyor…</div></div>`;try{await loadList();ST.err=""}catch(e){ST.err=e.message}}
  if(ST.err==="login"){logout();renderLogin("Oturum süresi doldu, yeniden giriş yap.");return}
  if(ST.err){const t=ST.err==="perm"?["🚫","Bu hesabın yönetici yetkisi yok","Firestore güvenlik kurallarında yönetici UID'sinin doğru yazıldığından emin ol."]:["📶","Bağlanılamadı","İnternet bağlantını kontrol edip tekrar dene."];
