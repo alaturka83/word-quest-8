@@ -819,7 +819,7 @@ async function excel(){if(!ST.list||!ST.list.length){toast("Henüz öğrenci yok
 /* ---------- başlat ---------- */
 (async function start(){const h=decodeURIComponent(location.hash.slice(1));let open=null;if(h==="talepler")open=["req"];else if(h==="cevrimici")open=["live"];else if(h.startsWith("ogrenci/")){ST.view="stu";open=["stu",h.slice(8)]}else if(h.startsWith("deneme/")){ST.view="exam";open=["exam",h.slice(7)]}else if(["dash","stu","exam","words","acct"].includes(h))ST.view=h;
  history.replaceState(null,"","#"+ST.view);await loadStatic();if(!sess()){renderLogin();return}try{await token()}catch(e){}await render();if(open&&ST.list){open[0]==="req"?openReqs():open[0]==="live"?openLive():open[0]==="stu"?(ST.list.find(x=>x.u===open[1])&&openStu(open[1])):openExam(open[1])}})();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});setInterval(()=>r.update().catch(()=>{}),30*60000)}).catch(()=>{})}
 </script>
 </body>
 </html>

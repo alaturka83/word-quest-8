@@ -2663,7 +2663,7 @@ async function ensureData(){const need=[];
 (async function boot(){loadP();
  if(!await ensureData()){app.innerHTML=`<div class="bootmsg"><div style="font-size:52px">📶</div><b>İnternet bağlantısı gerekli</b><small>${location.protocol.startsWith("http")?"Uygulama ilk açılışta verileri indirmeli. Bağlantını kontrol edip tekrar dene.":"Uygulamayı site adresinden aç: alaturka83.github.io/word-quest-8"}</small><button class="next" style="margin-top:14px;max-width:220px" onclick="location.reload()">↻ Tekrar dene</button></div>`;return}
  if(P.active){load();rollDay()}render();syncWords();syncQs();setTimeout(syncExams,1500);setTimeout(async()=>{await csAudit();hb();await csReqBoot();if(document.querySelector(".rqwait"))return;if(S&&S.sync)csNow();else if(S)csNudge()},(localStorage.getItem("wq8_splash")==="off"?600:4200))})();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});setInterval(()=>r.update().catch(()=>{}),30*60000)}).catch(()=>{})}
 </script>
 </body>
 </html>
