@@ -1438,7 +1438,36 @@ textarea.winp{resize:vertical;font-family:inherit}
 .cspin input,.csm #cp1{text-align:center;letter-spacing:.3em;font-size:22px;font-weight:800}
 .cscodein{text-align:center;font-size:26px!important;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
 .cscode{font-size:40px;font-weight:900;letter-spacing:.14em;color:#4c1d95;background:#f5f3ff;border:2px dashed #c4b5fd;border-radius:18px;padding:12px 8px;margin:8px 0 12px}
-.npcs{margin-top:16px;padding-top:14px;border-top:1px dashed #ddd6fe;text-align:left}.npcsh{margin:0;font-weight:800;color:#5b21b6;font-size:15px}.npcst{margin:2px 0 10px;font-size:12.5px;color:#6b7280;font-weight:600}.npcs .csmsg{margin:8px 0 0}.nplocal{display:block;width:100%;margin-top:8px;background:none;color:#6b7280;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;padding:6px}
+
+/* yeni oyuncu */
+#app.r-np{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;min-height:min(var(--ah,100dvh),100dvh);max-width:520px!important}
+.np{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 0}
+.nphero{display:flex;align-items:center;gap:14px;justify-content:center}
+.npav{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.25);flex:none}
+.npht h1{font-size:27px;font-weight:800;margin:0;line-height:1.1}.npht p{margin:4px 0 0;opacity:.85;font-weight:600;font-size:14px}
+.npsteps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
+.npsteps span{display:flex;align-items:center;gap:6px;opacity:.6}.npsteps span.on,.npsteps span.ok{opacity:1}
+.npsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:12px}
+.npsteps span.on i{background:#fff;color:#6d28d9}.npsteps span.ok i{background:#22c55e;color:#fff}
+.npsteps b{width:34px;height:2px;background:rgba(255,255,255,.35);border-radius:2px}
+.npcard{background:#fff;color:var(--ink);border-radius:26px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(20,10,60,.3);text-align:left;animation:npin .3s ease}
+@keyframes npin{from{opacity:0;transform:translateY(12px)}}
+.nplbl{display:block;font-size:13px;font-weight:800;color:#6b7280;margin:0 0 6px;letter-spacing:.02em}
+.nplbl:not(:first-child),.npwho+.nplbl{margin-top:14px}
+.npinp{text-align:left;font-weight:700;padding:12px 14px;font-size:17px}
+.npavs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.npavs button{aspect-ratio:1;font-size:27px;border-radius:14px;background:#f5f3ff;border:2px solid transparent;transition:transform .12s;display:grid;place-items:center;padding:0}
+.npavs button.on{background:#ede9fe;border-color:#7c3aed;transform:scale(1.06)}
+.npbtn{display:block;width:100%;margin-top:16px;padding:15px;font-size:17px}
+.npcard .csjoinbtn{margin-top:10px}
+.npwho{display:flex;align-items:center;gap:10px;background:#f5f3ff;border-radius:16px;padding:8px 10px}
+.npwho span{font-size:30px}.npwho b{flex:1;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.npwho button{background:#fff;color:#6d28d9;font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:7px 10px}
+.nppins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nppins .cspinin{margin-top:0}
+.npcard .csuhint{margin:6px 2px 0}.npcard .csmsg{margin:8px 0 0;min-height:0}.npcard .csmsg:empty{display:none}
+.npinfo{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;font-weight:600}
+.nplocal{display:block;width:100%;margin-top:6px;background:none;color:#6b7280;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;padding:6px}
+@media(max-height:700px){.np{gap:10px}.npav{width:64px;height:64px;font-size:40px}.npht h1{font-size:23px}.npavs button{font-size:23px;border-radius:12px}.npbtn{padding:12px;margin-top:12px}.nplbl:not(:first-child),.npwho+.nplbl{margin-top:10px}}
 .csmsg{min-height:20px;color:#dc2626;font-weight:700;font-size:13.5px;margin:8px 0}
 .csx{width:100%;margin-top:8px;background:#f3f4f6;color:#374151}
 .csjoinbtn{display:block;width:100%;margin-top:10px;background:#f5f3ff;color:#5b21b6;border-radius:14px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600}
@@ -1609,15 +1638,31 @@ function switchProfile(){P.active=null;savePP();S=null;route=["home"];render()}
 let newAv=AVATARS[0];
 function renderProfiles(){app.innerHTML=`<div style="padding-top:6vh;text-align:center"><div style="font-size:64px" class="pop">🎮</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">Kim oynuyor?</h1><p style="opacity:.9;font-weight:600">Word Quest 8 · Oyuncunu seç</p>
  <div class="badges" style="margin-top:20px">${P.list.map(p=>{const st=readProf(p.id);const n=lvlOf(st.xp);return `<button class="bdg" onclick="selectProfile('${p.id}')"><div class="e" style="font-size:48px">${p.av}</div><b style="font-size:16px">${esc(p.name)}</b><small>Seviye ${n} · ⭐ ${st.xp}</small><small>🔥 ${st.streak} gün</small></button>`}).join("")}
- ${P.list.length<8?`<button class="bdg" style="background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.5)" onclick="newAv=AVATARS[P.list.length%AVATARS.length];renderNewProfile()"><div class="e" style="font-size:48px">➕</div><b style="font-size:16px">Yeni Oyuncu</b><small style="color:#fff;opacity:.8">Profil ekle</small></button>`:""}</div></div>`}
-function renderNewProfile(){app.innerHTML=`<div style="padding-top:5vh;text-align:center"><div style="font-size:84px" class="pop" id="avbig">${newAv}</div><h1 style="font-size:30px;font-weight:700;margin-top:6px">${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p style="opacity:.9;font-weight:600">8. sınıf İngilizce kelime macerası<br>10 ünite · ${W.length} kelime</p>
-<div class="mbox" style="margin:20px auto 0"><h3>Adın ne?</h3><input id="nm" class="inp" maxlength="16" placeholder="Adını yaz">
-<p style="margin:14px 0 8px">Bir karakter seç</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${AVATARS.map(a=>`<button onclick="newAv='${a}';renderNewProfileKeep()" style="font-size:30px;padding:6px 0;border-radius:12px;background:${a===newAv?"#ede9fe":"transparent"};border:2px solid ${a===newAv?"#7c3aed":"transparent"}">${a}</button>`).join("")}</div>
-<div class="npcs"><p class="npcsh">☁️ Kullanıcı adın ve şifren</p><p class="npcst">Tabletinden ya da telefonundan bu bilgilerle girip kaldığın yerden devam edeceksin.</p>${csUserIn(true)}${csPinIn("cp1","Şifre (4 rakam)")}${csPinIn("cp2","Şifreyi tekrar yaz")}<p class="csmsg" id="csm"></p></div>
-<button class="next bigbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button><button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button><button class="nplocal" onclick="createProfile(true)">İnternet yok mu? Hesapsız başla</button>${P.list.length?`<button class="tool" style="margin-top:10px;background:#f3f4f6;color:#374151" onclick="renderProfiles()">Vazgeç</button>`:""}</div></div>`}
-function renderNewProfileKeep(){const k=["nm","cun","cp1","cp2"],v=k.map(i=>($("#"+i)||{}).value||"");renderNewProfile();k.forEach((i,j)=>{const e=$("#"+i);if(e)e.value=v[j]});if(v[1])csCheckName()}
-async function createProfile(local){const v=$("#nm").value.trim(),msg=$("#csm");if(!v){$("#nm").focus();toast("Önce adını yaz");return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}
- const mk=()=>{const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v};
+ ${P.list.length<8?`<button class="bdg" style="background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.5)" onclick="newAv=AVATARS[P.list.length%AVATARS.length];npStep=1;npName='';renderNewProfile()"><div class="e" style="font-size:48px">➕</div><b style="font-size:16px">Yeni Oyuncu</b><small style="color:#fff;opacity:.8">Profil ekle</small></button>`:""}</div></div>`}
+let npStep=1,npName="";
+function npHero(){return `<div class="nphero"><div class="npav pop" id="avbig">${newAv}</div><div class="npht"><h1>${P.list.length?"Yeni Oyuncu":"Word Quest 8"}</h1><p>8. sınıf İngilizce · ${W.length} kelime</p></div></div>
+ <div class="npsteps"><span class="${npStep===1?"on":"ok"}"><i>${npStep>1?"✓":"1"}</i>Profil</span><b></b><span class="${npStep===2?"on":""}"><i>2</i>Hesap</span></div>`}
+function renderNewProfile(){app.className="r-np";
+ if(npStep===2){const keep=["cun","cp1","cp2"].map(i=>{const e=document.getElementById(i);return e?e.value:""});app.innerHTML=`<div class="np">${npHero()}<div class="npcard">
+  <div class="npwho"><span>${newAv}</span><b>${esc(npName)}</b><button onclick="npStep=1;renderNewProfile()">‹ Değiştir</button></div>
+  <label class="nplbl">Kullanıcı adın</label>${csUserIn(true)}
+  <label class="nplbl">4 haneli şifren</label><div class="nppins">${csPinIn("cp1","Şifre")}${csPinIn("cp2","Tekrar")}</div>
+  <p class="csmsg" id="csm"></p>
+  <button class="next npbtn" id="npgo" onclick="createProfile()">Hesabı oluştur ve başla 🎮</button>
+  <p class="npinfo">🔒 Diğer cihazlarda bu kullanıcı adı ve şifreyle girersin.</p>
+  <button class="nplocal" onclick="createProfile(true)">İnternet yok mu? Hesapsız başla</button></div></div>`;
+  ["cun","cp1","cp2"].forEach((i,k)=>{if(keep[k])$("#"+i).value=keep[k]});if(keep[0])csCheckName();else if(innerWidth>900)setTimeout(()=>$("#cun")&&$("#cun").focus(),60);return}
+ app.innerHTML=`<div class="np">${npHero()}<div class="npcard">
+  <label class="nplbl">Adın ne?</label><input id="nm" class="inp npinp" maxlength="16" placeholder="Adını yaz" value="${esc(npName)}" oninput="npName=this.value" onkeydown="if(event.key==='Enter')npNext()">
+  <label class="nplbl">Karakterini seç</label><div class="npavs">${AVATARS.map(a=>`<button class="${a===newAv?"on":""}" onclick="newAv='${a}';npPick(this)">${a}</button>`).join("")}</div>
+  <button class="next npbtn" onclick="npNext()">Devam ›</button>
+  <button class="csjoinbtn" onclick="csJoin(true)">☁️ Hesabım var · <b>Giriş yap</b></button>
+  ${P.list.length?`<button class="nplocal" onclick="npStep=1;npName='';renderProfiles()">Vazgeç</button>`:""}</div></div>`}
+function npPick(el){document.querySelectorAll(".npavs button").forEach(b=>b.classList.toggle("on",b===el));const a=$("#avbig");a.textContent=newAv;a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
+function npNext(){const v=($("#nm").value||"").trim();if(!v){$("#nm").focus();toast("Önce adını yaz");return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}npName=v;npStep=2;SFX.tap&&SFX.tap();renderNewProfile()}
+function renderNewProfileKeep(){renderNewProfile()}
+async function createProfile(local){const v=npName.trim(),msg=$("#csm");if(!v){npStep=1;renderNewProfile();return}if(P.list.some(p=>p.name.toLocaleLowerCase("tr")===v.toLocaleLowerCase("tr"))){toast("Bu isimde bir oyuncu zaten var");return}
+ const mk=()=>{const id="p"+Date.now();P.list.push({id,name:v,av:newAv});P.active=id;savePP();S=defState();S.name=v;npStep=1;npName=""};
  if(local){if(!await askConfirm({icon:"📴",title:"Hesapsız başlansın mı?",text:"İlerlemen yalnızca bu cihazda kalır, diğer cihazlarla eşitlenmez. Daha sonra <b>Ayarlar › Bulut › Hesap oluştur</b> ile hesap açabilirsin.",yes:"Hesapsız başla"}))return;mk();save();SFX.win();confetti(80);go("home");return}
  const u=$("#cun").value,a=$("#cp1").value,b=$("#cp2").value;msg.textContent="";
  if(!/^[a-z0-9_]{3,16}$/.test(u)){msg.textContent="Kullanıcı adı 3–16 karakter olmalı.";$("#cun").focus();return}if(!/^\d{4}$/.test(a)){msg.textContent="Şifre 4 rakam olmalı.";$("#cp1").focus();return}if(a!==b){msg.textContent="İki şifre aynı değil.";$("#cp2").focus();return}
