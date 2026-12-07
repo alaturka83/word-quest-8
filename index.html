@@ -1483,7 +1483,7 @@ textarea.winp{resize:vertical;font-family:inherit}
 @media(min-width:768px){#app.r-np .np{justify-content:center}.npavs button{font-size:26px}}
 @media(max-height:700px){.np{gap:10px}.npcard{padding:14px 14px 8px}.npavs{gap:4px}.npavs button{font-size:20px}.cspinin,.csuin{padding:8px 10px!important}.npcard .csjoinbtn{padding:9px}.npav{width:54px;height:54px;font-size:32px}.npht h1{font-size:21px}.npavs button{font-size:23px;border-radius:12px}.npbtn{padding:12px;margin-top:12px}.nplbl:not(:first-child),.npwho+.nplbl{margin-top:10px}}
 
-.cslock{z-index:10000;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(20,10,50,.6)}
+.cslock{z-index:10000;background:radial-gradient(circle at 25% 15%,#4c1d95 0,transparent 55%),radial-gradient(circle at 85% 90%,#1e3a8a 0,transparent 50%),#1a1238}
 .cslock .mbox{padding:0;overflow:hidden;max-width:400px;text-align:center}
 .lkh{padding:22px 20px 18px;color:#fff}.lkh.r{background:linear-gradient(135deg,#ef4444,#be185d)}.lkh.y{background:linear-gradient(135deg,#f59e0b,#ea580c)}.lkh.p{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .lkh .lki{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:34px;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
@@ -1722,9 +1722,11 @@ async function csAudit(){if(!navigator.onLine||!P.list.length)return;const gone=
   try{const rem=await fsGet(st.sync.id);if(rem)continue;const nm=await fsGet(st.sync.u,"names");
    if(nm){st.lock={k:"pin",u:st.sync.u};delete st.sync;try{localStorage.setItem("wq8_p_"+p.id,JSON.stringify(st))}catch(e){}if(P.active===p.id){S.lock=st.lock;delete S.sync}}
    else{gone.push(st.sync.u);try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);if(P.active===p.id){P.active=null;S=null;route=["home"]}}}catch(e){}}
- savePP();if(gone.length){clearTimeout(csTimer);render();SFX.bad();
-  const m=document.createElement("div");m.className="modal csm cslock";m.innerHTML=`<div class="mbox"><div class="lkh r"><div class="lki">🚫</div><h3>${gone.length>1?"Hesaplar silindi":"Hesabın silindi"}</h3><p>${gone.map(u=>"<b>@"+esc(u)+"</b>").join(", ")} öğretmenin tarafından kaldırıldı.</p></div><div class="lkb"><div class="lkinfo">Bu hesaba ait ilerleme bu cihazdan da silindi. Yeni bir kullanıcı adı belirleyerek <b>sıfırdan</b> başlayabilirsin.</div><button class="next lkgo" onclick="this.closest('.modal').remove()">Tamam</button></div></div>`;document.body.appendChild(m)}
+ savePP();if(gone.length){clearTimeout(csTimer);render();csGoneModal(gone)}
  return gone.length}
+function csGoneShow(us){const p=curProf();try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];document.querySelectorAll(".modal").forEach(m=>m.remove());render();csGoneModal(us)}
+function csGoneModal(gone){SFX.bad();
+  const m=document.createElement("div");m.className="modal csm cslock";m.innerHTML=`<div class="mbox"><div class="lkh r"><div class="lki">🚫</div><h3>${gone.length>1?"Hesaplar silindi":"Hesabın silindi"}</h3><p>${gone.map(u=>"<b>@"+esc(u)+"</b>").join(", ")} öğretmenin tarafından kaldırıldı.</p></div><div class="lkb"><div class="lkinfo">Bu hesaba ait ilerleme bu cihazdan da silindi. Yeni bir kullanıcı adı belirleyerek <b>sıfırdan</b> başlayabilirsin.</div><button class="next lkgo" onclick="this.closest('.modal').remove()">Tamam</button></div></div>`;document.body.appendChild(m)}
 async function deleteProfile(){const p=curProf();if(!await askConfirm({icon:"🗑️",danger:1,title:`${esc(p.name)} silinsin mi?`,text:"Profil ve bütün ilerlemesi silinir. Bu işlem geri alınamaz.",yes:"Evet, sil"}))return;try{localStorage.removeItem("wq8_p_"+p.id)}catch(e){}P.list=P.list.filter(x=>x.id!==p.id);P.active=null;savePP();S=null;route=["home"];render()}
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function ws(id){return S.w[id]||{b:0,d:0}}
@@ -2131,7 +2133,7 @@ function csSet(st){csStat=st;const el=document.getElementById("csst");if(el)el.o
 function csSoon(ms){clearTimeout(csTimer);csTimer=setTimeout(()=>csNow(),ms||15000)}
 function csBlocked(){return ["game","exam"].includes(route&&route[0])}
 async function csGone(){const u=S.sync.u;let nm=null;try{nm=await fsGet(u,"names")}catch(e){csSet("err");return}
- clearTimeout(csTimer);if(!nm){const st=S.set,n=S.name;S=defState();S.name=n;if(st)S.set=st}delete S.sync;S.lock={k:nm?"pin":"gone",u};save();csStat="idle";SFX.bad();csLock()}
+ clearTimeout(csTimer);if(!nm){csGoneShow([u]);return}delete S.sync;S.lock={k:"pin",u};save();csStat="idle";SFX.bad();csLock()}
 async function csRegister(u,a){const r=await fsCall(u,{coll:"names",m:"PATCH",q:"?currentDocument.exists=false",b:JSON.stringify({fields:{t:{integerValue:String(Date.now())}}})});
  if(r.status===409||r.status===400)return "taken";if(!r.ok)throw new Error("net");
  const id=await csHash(u,a);S.sync={id,u,at:0,linked:0,base:{}};csApplying=true;save();csApplying=false;
@@ -2215,9 +2217,9 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function csAgo(t){if(!t)return "henüz eşitlenmedi";const s=Math.round((Date.now()-t)/1000);if(s<45)return "az önce";const m=Math.round(s/60);if(m<60)return m+" dk önce";const h=Math.round(m/60);if(h<24)return h+" saat önce";return new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}
 function csStatHTML(){const m={busy:["🔄","Eşitleniyor…","b"],ok:["✅","Eşitlendi · "+csAgo(S.sync&&S.sync.at),"g"],off:["📶","İnternet yok · bağlanınca eşitlenecek","y"],err:["⚠️","Eşitlenemedi · tekrar denenecek","r"],idle:["☁️","Son eşitleme: "+csAgo(S.sync&&S.sync.at),"g"]}[csStat]||["☁️","","g"];return `<span id="csst" class="csst ${m[2]}">${m[0]} ${m[1]}</span>`}
 function csModal(html){const m=document.createElement("div");m.className="modal csm";m.innerHTML=`<div class="mbox">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);const i=m.querySelector("input");if(i)setTimeout(()=>i.focus(),60);return m}
-const csPinIn=(id,ph)=>`<input id="${id}" class="inp cspinin" type="password" inputmode="numeric" maxlength="4" placeholder="${ph}" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')">`;
+const csPinIn=(id,ph)=>`<input id="${id}" class="inp cspinin" type="password" inputmode="numeric" maxlength="4" placeholder="${ph}" autocomplete="new-password" name="${id}_${Math.random().toString(36).slice(2,7)}" readonly onfocus="this.removeAttribute('readonly')" ontouchstart="this.removeAttribute('readonly')" oninput="this.value=this.value.replace(/\\D/g,'')">`;
 let csChkT=null;
-function csUserIn(check){return `<div class="csuwrap"><span>@</span><input id="cun" class="inp csuin" maxlength="24" placeholder="kullanıcı_adı" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-ck="${check?1:0}" oninput="csCheckName()" onblur="const v=csUser(this.value);if(v!==this.value)this.value=v"></div><p class="csuhint" id="cuh">${check?"3–16 karakter: harf (Türkçe olabilir), rakam ve _":""}</p>`}
+function csUserIn(check){return `<div class="csuwrap"><span>@</span><input id="cun" class="inp csuin" maxlength="24" placeholder="kullanıcı_adı" autocomplete="off" name="u_${Math.random().toString(36).slice(2,7)}" readonly onfocus="this.removeAttribute('readonly')" ontouchstart="this.removeAttribute('readonly')" autocorrect="off" autocapitalize="none" spellcheck="false" data-ck="${check?1:0}" oninput="csCheckName()" onblur="const v=csUser(this.value);if(v!==this.value)this.value=v"></div><p class="csuhint" id="cuh">${check?"3–16 karakter: harf (Türkçe olabilir), rakam ve _":""}</p>`}
 function csCheckName(){clearTimeout(csChkT);const el=F("cun"),h=F("cuh");if(!el||!h)return;const raw=el.value,v=csUser(raw),ck=el.dataset.ck==="1",pv=v&&v!==raw.trim()?` <b>→ @${esc(v)}</b>`:"";
  if(v.length<3){h.className="csuhint";h.innerHTML=(ck?"3–16 karakter: harf (Türkçe olabilir), rakam ve _":"")+(v?pv:"");return}
  if(!ck){h.className="csuhint";h.innerHTML=pv?"Giriş için kullanılacak:"+pv:"";return}
