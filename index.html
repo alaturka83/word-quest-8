@@ -1716,7 +1716,7 @@ async function hb(off){if(!location.protocol.startsWith("http")||!navigator.onLi
   await fsCall(devId(),{coll:"live",m:"PATCH",b:JSON.stringify({fields:f})})}catch(e){}}
 function hbSoon(){clearTimeout(hbT);hbT=setTimeout(()=>{if(Date.now()-hbAt>2500)hb();else hbSoon()},1500)}
 setInterval(()=>hb(),60000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")hb();else hb(1)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")hb()});
 async function csAudit(){if(!navigator.onLine||!P.list.length)return;const gone=[];
  for(const p of P.list.slice()){const st=readProf(p.id);if(!st.sync||!st.sync.u||!st.sync.linked||!st.sync.id)continue;
   try{const rem=await fsGet(st.sync.id);if(rem)continue;const nm=await fsGet(st.sync.u,"names");

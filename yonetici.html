@@ -579,11 +579,11 @@ async function wordsExcel(){if(window._xlBusy)return;window._xlBusy=1;toast("�
 /* ---------- çevrimiçi ---------- */
 const ONW=150000;
 async function loadLive(){try{const t=await token();if(!t)return;const r=await fetch(FS.replace(/\/$/,"")+":runQuery",{method:"POST",cache:"no-store",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"live"}],where:{fieldFilter:{field:{fieldPath:"t"},op:"GREATER_THAN",value:{integerValue:String(Date.now()-ONW)}}},limit:300}})});
- if(!r.ok)return;const j=await r.json();const g=(f,k)=>(f[k]||{}).stringValue||"",n=(f,k)=>+(f[k]||{}).integerValue||0;
+ if(!r.ok){ST.liveErr=r.status;return}ST.liveErr=0;const j=await r.json();const g=(f,k)=>(f[k]||{}).stringValue||"",n=(f,k)=>+(f[k]||{}).integerValue||0;
  ST.live=(j||[]).filter(o=>o.document).map(o=>{const f=o.document.fields||{};return{id:o.document.name.split("/").pop(),t:n(f,"t"),g:n(f,"g"),n:g(f,"n"),av:g(f,"av"),u:g(f,"u"),dev:g(f,"dev"),xp:n(f,"xp"),le:n(f,"le"),r:g(f,"r")}}).sort((a,b)=>a.g-b.g||b.t-a.t)}catch(e){}}
 const onl=()=>(ST.live||[]).filter(x=>Date.now()-x.t<ONW);
 const isOn=u=>onl().some(x=>x.u===u);
-function onPill(){const L=onl(),g=L.filter(x=>x.g).length;return `<button class="onp ${L.length?"on":""}" onclick="openLive()"><i></i>${L.length?`<b>${L.length}</b> çevrimiçi${g?`<span> · ${g} misafir</span>`:""}`:"Kimse çevrimiçi değil"}</button>`}
+function onPill(){const L=onl(),g=L.filter(x=>x.g).length;if(ST.liveErr)return `<button class="onp" onclick="loadLive().then(()=>document.querySelectorAll('.onp').forEach(b=>b.outerHTML=onPill()))" title="Firestore kurallarında live bloğunu kontrol et">⚠️ Çevrimiçi bilgisi alınamadı (${ST.liveErr})</button>`;return `<button class="onp ${L.length?"on":""}" onclick="openLive()"><i></i>${L.length?`<b>${L.length}</b> çevrimiçi${g?`<span> · ${g} misafir</span>`:""}`:"Kimse çevrimiçi değil"}</button>`}
 function openLive(){openDrawer({k:"live"})}
 function liveDetail(){const L=onl();if(!L.length)return `<div class="empty" style="padding:40px 10px"><div style="font-size:40px">🌙</div>Şu an uygulamada kimse yok.<br><small>Uygulamayı açık tutan herkes (misafirler dahil) burada görünür.</small></div>`;
  const st=L.filter(x=>!x.g),gs=L.filter(x=>x.g);const row=x=>`<${x.u?`button onclick="openStu('${esc(x.u)}')"`:"div"} class="lv"><span class="avt">${x.av||"🦊"}<i class="dg"></i></span><div><b>${esc(cap(x.n||x.u||"Oyuncu"))}${x.g?` <em class="tag y">misafir</em>`:""}</b><small>${x.u?"@"+esc(x.u)+" · ":""}${esc(x.dev)} · ${ago(x.t)}</small><small class="lr">📍 ${esc(x.r||"Uygulamada")}</small></div><div class="lvs"><b>${num(x.xp)} XP</b><small>${x.le} kelime</small></div></${x.u?"button":"div"}>`;
